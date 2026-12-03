@@ -3,212 +3,588 @@
     "title": "MultiVariants – One-Click Bulk Add to Cart for Shopify Variants",
     "description": "Let Shopify customers bulk-add multiple product variants to cart in one click. Boost B2B/B2C orders with Mix n Match, restrictions & quantity rules. Free plan."
   },
+  "a11y": {
+    "newTabAppStore": " (opens the Shopify App Store in a new tab)",
+    "newTab": "(opens in a new tab)",
+    "fiveStars": "5 stars",
+    "fiveOfFive": "5 out of 5 stars",
+    "mainNav": "Main",
+    "mobileNav": "Mobile",
+    "legalNav": "Legal"
+  },
+  "header": {
+    "demo": "Book a Demo",
+    "install": "Get the App"
+  },
   "hero": {
-    "aria": "Hero",
-    "badge": "Trusted by 13,000+ Shopify merchants",
-    "titleLead": "Bulk Variant Ordering",
-    "titleFor": "for",
-    "titleHighlight": "Shopify Stores",
-    "subtitle": "Let customers order multiple product variants in seconds with a simple order form. Perfect for B2B, wholesale, and variant-heavy stores.",
-    "ctaInstall": "Install App Free",
-    "ctaDemo": "View Demo",
-    "stats": {
-      "merchants": "Merchants",
-      "countries": "Countries",
-      "rating": "App Rating"
+    "pillBadge": "New",
+    "pill": "Tiered discounts and product options, now built in",
+    "titleOld": "Four Shopify apps.",
+    "titleNew": "Replaced by one.",
+    "lead": "Order restrictions, tiered discounts, product options and bulk orders in one Shopify app, with one setup and one dashboard. **Free plan available, 14-day trial on paid plans.**",
+    "ctaInstall": "Install app free",
+    "ctaDemo": "Try the live demo",
+    "trustRating": "**5.0** from 377 reviews",
+    "trustBfs": "Built for Shopify",
+    "trustTrial": "14-day free trial, cancel anytime",
+    "apps": [
+      {
+        "name": "Order restrictions",
+        "sub": "Min / max, increments",
+        "tag": "App 1"
+      },
+      {
+        "name": "Quantity discounts",
+        "sub": "Tiered pricing",
+        "tag": "App 2"
+      },
+      {
+        "name": "Product options",
+        "sub": "Swatches, add-ons",
+        "tag": "App 3"
+      },
+      {
+        "name": "Bulk order form",
+        "sub": "Variant grid ordering",
+        "tag": "App 4"
+      }
+    ],
+    "mock": {
+      "url": "storyland.myshopify.com/products/classic-hoodie",
+      "title": "Classic hoodie, bulk order",
+      "sub": "€10.00 per unit. MOQ 30, max 300.",
+      "tags": [
+        "Restrictions",
+        "Discount tiers",
+        "Product options",
+        "Bulk order"
+      ],
+      "limitsMet": "Order limits met",
+      "limitsNote": "120 units, between MOQ 30 and max 300",
+      "tier": "100+ pcs, 10% off",
+      "tierUnlocked": "Tier unlocked",
+      "customise": "Customise this order",
+      "checks": [
+        "Left chest",
+        "Full front",
+        "Printed design"
+      ],
+      "totalUnits": "Total units",
+      "total": "Total",
+      "was": "€1,200.00",
+      "now": "€1,080.00",
+      "add": "Add to cart and save 10%"
     },
-    "card": {
-      "productName": "Premium Cotton T-Shirt",
-      "perUnit": "$29.99 per unit",
-      "colSize": "Size",
-      "colBlack": "Black",
-      "colWhite": "White",
-      "colNavy": "Navy",
-      "total": "Total: 12 items",
-      "addAll": "Add All to Cart",
-      "badgeTitle": "10x Faster",
-      "badgeSub": "Than default Shopify"
+    "proof": {
+      "score": "5.0",
+      "rating": "377 reviews on the Shopify App Store",
+      "bfs": "Built for Shopify",
+      "bfsNote": "Meets Shopify's standards for speed and design",
+      "merchants": "13,000+",
+      "merchantsNote": "merchants",
+      "countries": "120+",
+      "countriesNote": "countries"
+    }
+  },
+  "grid": {
+    "colour": "Colour",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rows": [
+      "Pink",
+      "Red",
+      "Brown"
+    ],
+    "inStock": "80 in stock",
+    "low": "Only 15 left"
+  },
+  "logos": {
+    "heading": "Stores using MultiVariants",
+    "seeAll": "See all client stories"
+  },
+  "demo": {
+    "title": "Try all four on one order form",
+    "lead": "Switch tabs or toggle the tools on and off. Restrictions, tier discounts and product options all work together in the same order.",
+    "tabsAria": "MultiVariants tools",
+    "tabs": {
+      "rest": "Advanced restrictions",
+      "disc": "Tiered discounts",
+      "opt": "Product options",
+      "bulk": "Bulk order form"
+    },
+    "new": "New",
+    "live": "Live",
+    "tryIt": "try it",
+    "frameTitle": "Bulk order form with {f}",
+    "howLabel": "How it works",
+    "benLabel": "Benefits",
+    "flexLabel": "Flexibility",
+    "installTry": "Install free and try it",
+    "info": {
+      "rest": {
+        "t": "Advanced restrictions",
+        "f": "advanced restrictions applied",
+        "how": "Set minimum and maximum quantities, order increments and variant limits on the bulk order form. The quantity buttons follow your rules as buyers click, and Add to Cart unlocks only when the whole order is valid.",
+        "ben": "Stop unprofitable orders before checkout: no single-unit wholesale orders, no packs split the wrong way, no over-buying of limited stock.",
+        "flex": "Rules per product or per variant, minimum and maximum order value, enforcement on the cart page too, and CSV upload/download to edit rules in bulk by SKU or product name.",
+        "guide": "Read the setup guide"
+      },
+      "disc": {
+        "t": "Tiered discounts",
+        "f": "tiered discounts applied",
+        "how": "Tiers like 10+, 15+ and 25+ units apply to the whole bulk order, so every variant counts toward the tier. Buyers see the next tier, the discounted unit prices and their savings as they fill the form.",
+        "ben": "Bigger orders, automatically. Quantity breaks reward stocking up across sizes and colours, with no manual codes and no back-and-forth over price.",
+        "flex": "Trigger tiers on total quantity or total order value, take a percentage or a fixed amount off, and add as many tiers as you need. The highest qualifying tier applies.",
+        "guide": "Read the setup guide"
+      },
+      "opt": {
+        "t": "Product options",
+        "f": "product options applied",
+        "how": "Add custom fields to the bulk order: placement checkboxes, design choices and file uploads. Add-on prices apply to every item and roll into the total, alongside any limits and tier discounts.",
+        "ben": "Take personalised and branded bulk orders, like uniforms, merch and corporate gifts, without creating extra variants for every combination.",
+        "flex": "Dropdowns, text, number, date & time, image and colour swatches, buttons, checkboxes, radios and file uploads (SVG, PDF, PNG), each with optional add-on pricing.",
+        "guide": "Read the setup guide"
+      },
+      "bulk": {
+        "t": "Bulk order form, all combined",
+        "f": "all four tools combined",
+        "how": "Every variant sits in one order form, so buyers fill a whole order and add it to cart in one click. Restrictions, tier discounts and product options all work inside the same form. Switch them on and off above the form to see them combine.",
+        "ben": "Wholesale and repeat buyers order in seconds instead of adding variants one by one, with your rules, pricing and personalisation already applied.",
+        "flex": "Grid or list layout with 3, 4 or 5 products per row. Assign products by collection, vendor, type, tag or hand-pick, and limit access to logged-in customers, customer tags or specific customers.",
+        "guide": "Read the guide"
+      }
+    },
+    "store": {
+      "product": "Classic hoodie",
+      "storeName": "Storyland demo store, bulk order form",
+      "from": "from {price}",
+      "fromNote": "EUR, order every variant at once",
+      "fxAria": "Tools applied to this bulk order form",
+      "fxLabel": "Applied to this form",
+      "fx": {
+        "r": "Restrictions",
+        "d": "Tier discounts",
+        "o": "Product options"
+      },
+      "tiersTitle": "Buy more, save more",
+      "tiersNote": "(counts every variant in this order)",
+      "tierUnits": "{m}+ units",
+      "tierOff": "{pct}% off",
+      "fill": "Fill a sample order",
+      "clear": "Clear",
+      "oneClick": "One click adds every variant to cart",
+      "rows": {
+        "ns": {
+          "n": "Navy, S",
+          "chip": "Min 2, max 10 units"
+        },
+        "nm": {
+          "n": "Navy, M",
+          "chip": "Packs of 2"
+        },
+        "rl": {
+          "n": "Red, L",
+          "chip": "Max 6 per order"
+        },
+        "ps": {
+          "n": "Pink, S",
+          "chip": "Min 3 units"
+        },
+        "bm": {
+          "n": "Brown, M",
+          "chip": "Limit 1 per customer"
+        }
+      },
+      "decrease": "Decrease {n}",
+      "increase": "Increase {n}",
+      "each": "{price} each",
+      "customise": "Customise this order",
+      "customiseNote": "(applies to every item)",
+      "placement": "Print placement",
+      "places": {
+        "lc": "Left chest",
+        "ff": "Full front"
+      },
+      "style": "Design style",
+      "styles": {
+        "pr": "Printed design",
+        "em": "Embroidered design"
+      },
+      "upload": "Upload your logo or design",
+      "uploadNote": "(SVG, PDF or PNG)",
+      "chooseFile": "Choose a file",
+      "orDrop": "or drop it here",
+      "badType": "That file type isn't allowed",
+      "useTypes": "Use SVG, PDF or PNG",
+      "uploaded": "{kb} KB, uploaded",
+      "hints": {
+        "removedMax": "Removed: max {n} variants per order",
+        "adjusted": "Adjusted to the rule: {n}",
+        "maxVariants": "Max {n} variants per order",
+        "maxThis": "Max {n} for this variant",
+        "jumped": "Jumped to the minimum of {n}",
+        "packs": "Adds in packs of {n}",
+        "removedMin": "Removed: below the minimum of {n}",
+        "maxReached": "Max {n} reached"
+      },
+      "rbOkTitle": "Restriction met, ready to add",
+      "rbTitle": "Order restriction applied",
+      "rbOkSub": "{s} variants selected (allowed: {min} to {max})",
+      "rbSub": "Select {min} to {max} variants to unlock Add to Cart",
+      "rbCount": "of {min} min, {max} max",
+      "dEmpty": "Fill the form. Every variant counts toward the tier.",
+      "dNext": "Add **{n} more** (any variant) to unlock {pct}% off",
+      "dTop": "**Top tier unlocked: {pct}% off the whole order**",
+      "itemOne": "{n} item",
+      "itemMany": "{n} items",
+      "variantOne": "{n} variant",
+      "variantMany": "{n} variants",
+      "options": "Options: {parts} ({a} × {u})",
+      "file": "Design file: {name}",
+      "included": "included",
+      "tierDiscount": "Tier discount",
+      "noneYet": "none yet",
+      "total": "Total",
+      "addOk": "Add all to cart: {u} items, {tot}",
+      "addEmpty": "Fill the form to add to cart",
+      "addLocked": "Add to cart is locked by restrictions",
+      "added": "Added {u} items across {s} variants in one click (demo)."
+    }
+  },
+  "tools": {
+    "title": "Four ordering tools. One place to run them.",
+    "lead": "Each one could be its own app. In MultiVariants they share one setup, and you can mix them freely. You're never limited to one.",
+    "of": "{i} of 4",
+    "new": "New",
+    "sheets": {
+      "rest": {
+        "title": "Advanced restrictions",
+        "tag": "Only the orders you want",
+        "copy": "Set minimum and maximum quantities, order increments and variant limits. Add to Cart unlocks only when the order follows your rules.",
+        "ticks": [
+          "Rules per product or per variant",
+          "Min / max order value, checked on the cart page too",
+          "Bulk-edit rules with CSV upload"
+        ],
+        "link": "Try restrictions in the demo"
+      },
+      "disc": {
+        "title": "Tiered discounts",
+        "tag": "Bigger carts, automatically",
+        "copy": "Reward stocking up with tiers like 10+, 15+ and 25+ units. Shoppers see the next tier, their savings and the live total as quantities change.",
+        "ticks": [
+          "Trigger on quantity or order value",
+          "Percentage or fixed amount off",
+          "As many tiers as you need"
+        ],
+        "link": "Try discounts in the demo"
+      },
+      "opt": {
+        "title": "Product options",
+        "tag": "Personalise without extra variants",
+        "copy": "Add placements, add-ons, swatches and file uploads to any product. Add-on prices show beside each choice and roll straight into the total.",
+        "ticks": [
+          "Checkboxes, radios, swatches and buttons",
+          "Text, number, date and file upload fields",
+          "Optional add-on pricing per choice"
+        ],
+        "link": "Try options in the demo"
+      },
+      "bulk": {
+        "title": "Bulk order form",
+        "tag": "Wholesale-ready ordering",
+        "copy": "Buyers fill every colour and size from one grid and add it all to cart in a single click, with minimums, tier pricing and stock shown as they type.",
+        "ticks": [
+          "Grid or list layout, 3–5 products per row",
+          "Assign by collection, vendor, type or tag",
+          "Show it only to logged-in or tagged customers"
+        ],
+        "link": "Try the bulk form in the demo"
+      }
+    },
+    "specCap": "Product page, demo store",
+    "rest": {
+      "cap": "Classic hoodie, €10.00",
+      "lockTitle": "Order restriction applied",
+      "lockText": "Select minimum 3, maximum 5 variants to unlock Add to Cart",
+      "lockCount": "0 of 3",
+      "rows": [
+        {
+          "n": "Navy, S",
+          "chip": "Min 2, max 10 units"
+        },
+        {
+          "n": "Navy, M",
+          "chip": "Buy in multiples of 2"
+        },
+        {
+          "n": "Red, L",
+          "chip": "Max 6 per order"
+        },
+        {
+          "n": "Pink, M",
+          "chip": "Limit 1 per customer"
+        }
+      ],
+      "btn": "Add to Cart: select at least 3 variants"
+    },
+    "disc": {
+      "url": "storyland.myshopify.com/products/overshirt",
+      "title": "Discount Feature",
+      "was": "€10.00",
+      "now": "€9.00",
+      "label": "Bulk discounts",
+      "discount": "Discount",
+      "forQty": "For quantities",
+      "note": "*Discount is applied to each unit.",
+      "color": "Color",
+      "colors": [
+        "Rust",
+        "Olive",
+        "Sand"
+      ],
+      "size": "Size",
+      "sizes": [
+        "Small",
+        "Medium",
+        "Large"
+      ],
+      "progress": "Add {n} more to save {pct} on every unit.",
+      "cta": "Add to cart"
+    },
+    "opt": {
+      "url": "storyland.myshopify.com/products/softstyle-hoodie",
+      "title": "Product Options",
+      "price": "€7.20",
+      "locsLabel": "Select design locations",
+      "locs": [
+        {
+          "b": "Left chest",
+          "i": "+€1.50"
+        },
+        {
+          "b": "Right chest",
+          "i": "+€1.50"
+        },
+        {
+          "b": "Full front",
+          "i": "+€3.00"
+        },
+        {
+          "b": "Full back",
+          "i": "+€3.00"
+        }
+      ],
+      "typeLabel": "Customization type",
+      "types": [
+        {
+          "b": "Printed design",
+          "em": "(+€3.00)"
+        },
+        {
+          "b": "Embroidered design",
+          "em": "(+€4.50)"
+        }
+      ],
+      "upload": "Upload your logo or design",
+      "uploadTypes": "SVG, PDF or PNG",
+      "sumLabel": "Options per item",
+      "sum": "+€7.50"
+    },
+    "bulk": {
+      "cap": "Classic hoodie, MOQ 30, max 300",
+      "totalUnits": "Total units: {n}",
+      "tierUnlocked": "10% tier unlocked",
+      "was": "€1,200.00",
+      "now": "€1,080.00",
+      "btn": "Add to cart and save 10%"
+    },
+    "panel": {
+      "title": "Everything on the form",
+      "sub": "14 controls across four tools. Switch on only what you need.",
+      "cols": {
+        "rest": {
+          "title": "Restrictions",
+          "items": [
+            "Min and max quantities",
+            "Order increments",
+            "Variant rules",
+            "Customer eligibility",
+            "CSV upload and download"
+          ]
+        },
+        "disc": {
+          "title": "Tiered discounts",
+          "items": [
+            "Quantity tiers",
+            "Order-value tiers",
+            "Percentage or fixed off"
+          ]
+        },
+        "opt": {
+          "title": "Product options",
+          "items": [
+            "See options drawer",
+            "9 colour presets",
+            "Custom CSS"
+          ]
+        },
+        "bulk": {
+          "title": "Bulk order form",
+          "items": [
+            "Bulk orders",
+            "Grid and list layouts",
+            "Mobile admin"
+          ]
+        }
+      }
     }
   },
   "why": {
-    "eyebrow": "The Problem",
-    "title": "The Problem with Default Shopify Ordering",
-    "subtitle": "Shopify's default variant selector forces customers to add products one at a time. This frustrates bulk buyers and kills wholesale conversions.",
-    "withoutTitle": "Without MultiVariants",
-    "withTitle": "With MultiVariants",
-    "typicalExperience": "Typical experience:",
-    "mvExperience": "MultiVariants experience:",
-    "withoutNote": "Repeat for each variant... 😵",
-    "withNote": "Add all 6 items with one click! ✨",
-    "selectSteps": [
-      "Select Size ▼",
-      "Select Color ▼",
-      "Add 1 item"
+    "title": "Why stitch four apps together when one does it all?",
+    "lead": "Separate apps mean separate settings that don't know about each other. In MultiVariants, your rules, offers and pages are built to work as one.",
+    "old": {
+      "title": "The usual stack",
+      "badge": "4 apps",
+      "sub": "Four apps that don't talk to each other",
+      "cost": "About $41–$61",
+      "costNote": "a month in paid plans",
+      "apps": [
+        "An order limits app",
+        "A quantity discount app",
+        "A product options app",
+        "A bulk / wholesale order app"
+      ],
+      "appNote": "Its own setup and settings",
+      "list": [
+        "Four onboardings and four dashboards to learn",
+        "Rules and discounts configured in different places",
+        "No single preview of what shoppers actually see"
+      ]
+    },
+    "new": {
+      "title": "With MultiVariants",
+      "badge": "1 app",
+      "sub": "Your rules, offers and pages work as one",
+      "cost": "$29.99",
+      "costNote": "a month on Professional",
+      "tools": [
+        "Advanced restrictions",
+        "Tiered discounts",
+        "Product options",
+        "Bulk order form"
+      ],
+      "list": [
+        "One onboarding. Pick any feature, mix them freely.",
+        "Restrictions and discounts set right on the page they apply to",
+        "One live preview with limits and savings already applied"
+      ]
+    },
+    "foot": [
+      "**1** install",
+      "**1** setup",
+      "**1** dashboard"
     ],
-    "tableCols": [
-      "Size",
-      "Black",
-      "White",
-      "Navy"
-    ],
-    "withoutPoints": [
-      "Select variant, add to cart, repeat... for each item",
-      "20+ clicks to order 5 different sizes",
-      "Customers abandon bulk orders"
-    ],
-    "withPoints": [
-      "Add all variants in one simple table view",
-      "3 clicks to order any number of variants",
-      "Higher conversion, larger orders"
-    ]
+    "note": "Stack cost uses the cheapest paid plan that covers each job in popular Shopify App Store apps for order limits, quantity discounts, product options and bulk order forms, checked November 2026. Some of those apps also have free plans with usage caps. MultiVariants price is the Professional plan, which includes all four."
   },
-  "demo": {
-    "badge": "Live Demo",
-    "title": "Try the Variant Table",
-    "subtitle": "Experience how your customers will order. Click +/− or type quantities directly.",
-    "productName": "Premium Cotton T-Shirt",
-    "perUnit": "$29.99 per unit",
-    "sku": "SKU: PCT-001",
-    "totalItems": "Total Items",
-    "totalPrice": "Total Price",
-    "inStock": "In Stock",
-    "colSize": "Size",
-    "reset": "Reset",
-    "addAll": "Add All to Cart",
-    "liveNote": "This is a live demo. Try adding quantities to see the total update in real-time!",
-    "colors": [
-      "Black",
-      "White",
-      "Navy",
-      "Gray"
-    ]
+  "reviews": {
+    "eyebrow": "Merchant reviews",
+    "title": "Hear from merchants using MultiVariants",
+    "rate": "**5.0** from 377 reviews on the Shopify App Store",
+    "readFull": "Read the full review",
+    "all": "Read all 377 reviews on the Shopify App Store"
   },
-  "whyMv": {
-    "eyebrow": "Why MultiVariants?",
-    "title": "Variants Bulk Add to Cart for Shopify",
-    "subtitle": "Everything you need to streamline bulk ordering and grow your Shopify store's revenue.",
-    "cards": [
-      {
-        "title": "Allow Variants Bulk Add to Cart",
-        "desc": "Customers quickly buy products with variations in bulk. Add multiple colors, sizes, or other options to the cart with just one click — reducing cart abandonment dramatically."
+  "pricing": {
+    "title": "Start free. Upgrade as you grow.",
+    "lead": "Every paid plan starts with a 14-day free trial. Change plans or cancel any time from inside the app.",
+    "perMonth": "/mo",
+    "allFour": "All four tools",
+    "new": "New",
+    "soon": "Coming soon",
+    "plans": {
+      "starter": {
+        "price": "Free",
+        "note": "Free plan. Upgrade any time.",
+        "inc": "One-click bulk add to cart, a variant table with quantity inputs, live stock display, out-of-stock badges and support for up to 2,048 variants. 1 ruleset and email support.",
+        "cta": "Install free"
       },
-      {
-        "title": "Increase Sales and Conversion",
-        "desc": "Makes the bulk ordering process quick so customers can easily buy multiple product variants without hassle. Drives increased wholesale sales and revenue growth."
+      "standard": {
+        "price": "$12.99",
+        "note": "14-day free trial.",
+        "inc": "Everything in Starter, plus rules for specific products or groups, dropdown and grid layouts, ordering limited by customer tag or login, B2B catalog pricing, a global cart min/max, a sticky add to cart and live chat support. 20 rulesets.",
+        "cta": "Start free trial"
       },
-      {
-        "title": "Simple Installation",
-        "desc": "A top-notch app with a simple, hassle-free setup. MultiVariants works seamlessly with all top eCommerce platforms and integrates without a single line of coding."
+      "professional": {
+        "price": "$29.99",
+        "note": "14-day free trial.",
+        "inc": "Everything in Standard, plus min/max per variant or order total, quantity increments, mix and match, product options with file upload, volume discounts, swatches and custom CSS. 90 rulesets and 20 discount sets.",
+        "cta": "Start free trial"
       },
-      {
-        "title": "Multi-Language Support",
-        "desc": "MultiVariants makes international expansion easy with multi-language capabilities. Easily localize your store for customers worldwide and grow beyond borders."
-      }
-    ]
-  },
-  "integrations": {
-    "badge": "Integrations",
-    "title": "Works with Your Existing Setup",
-    "subtitle": "MultiVariants integrates seamlessly with all Shopify themes and popular page builders. No complex configuration needed.",
-    "items": [
-      {
-        "title": "All Shopify Themes",
-        "desc": "Works with any theme out of the box"
-      },
-      {
-        "title": "GemPages",
-        "desc": "Full compatibility with page builder"
-      },
-      {
-        "title": "PageFly",
-        "desc": "Seamless integration"
-      },
-      {
-        "title": "Shogun",
-        "desc": "Drag and drop ready"
-      }
-    ],
-    "cards": [
-      {
-        "title": "Easy Setup",
-        "desc": "Install and configure in under 5 minutes. No coding required."
-      },
-      {
-        "title": "Fast Performance",
-        "desc": "Optimized code that won't slow down your store."
-      },
-      {
-        "title": "Secure & Reliable",
-        "desc": "Built on Shopify's secure infrastructure with 99.9% uptime."
-      }
-    ]
-  },
-  "stats": {
-    "aria": "Key statistics",
-    "labels": [
-      "B2B and B2C Shopify Merchants",
-      "Countries Worldwide",
-      "5-Star Reviews"
-    ]
-  },
-  "features": {
-    "eyebrow": "Key Features",
-    "title": "Everything You Need to Sell More",
-    "subtitle": "MultiVariants enables easy bulk ordering for eCommerce through key features that increase conversions, value, and revenues.",
-    "liveDemo": "Live Demo",
-    "items": {
-      "mixMatch": {
-        "badge": "Mix n Match",
-        "title": "Let Your Customers Build Their Own Box",
-        "body": "Mix and Match allows clients to submit orders that meet minimum or maximum order limits. A great way to increase sales by enabling customers to create a more personalized shopping experience.",
-        "mockTitle": "Build Your Box",
-        "mockProduct": "Premium T-Shirt Bundle",
-        "mockProgress": "Total: 4 of 6 required",
-        "mockCta": "Add Box to Cart"
-      },
-      "restrictions": {
-        "badge": "Apply Multiple Restrictions",
-        "title": "Minimum Order Value Restriction",
-        "body": "Apply multiple restrictions to a single product page, including per product and per variant restrictions. Set maximum order quantities, enforce minimums per color or size, and prevent overselling effortlessly.",
-        "highlightLabel": "Example:",
-        "highlightText": "Max 5 T-shirts total, min 3 red. Customers must order 3 red + at least 2 of any other color.",
-        "mockTitle": "Order Restrictions",
-        "mockRows": [
-          "Red T-Shirt",
-          "Blue T-Shirt",
-          "Green T-Shirt",
-          "Total Order"
-        ]
-      },
-      "increments": {
-        "badge": "Incremental Quantity",
-        "title": "Add Incremental Quantity for Product Variants",
-        "body": "Set product quantity increments with the MultiVariants Professional plan. For a quantity of 12, specify increments of 12, 24, 36, 48, and 60. Perfect for bulk product sellers — prevents overselling of limited-stock items.",
-        "mockTitle": "Quantity Increments",
-        "mockProduct": "Case of Cans (qty)",
-        "mockStep": "Step: 12 · Range: 12 – 60"
+      "max": {
+        "price": "$63.99",
+        "note": "14-day free trial.",
+        "inc": "Everything in Professional, with room for big catalogs: 200 rulesets, 50 discount sets, 100 MB uploads with up to 10 files at once, and 100 GB of file storage kept for a year.",
+        "soon": "A dedicated B2B quick order page, a login lock for the whole store and catalogs per customer.",
+        "cta": "Start free trial"
       }
     },
-    "getApp": "Get the App on Shopify",
-    "liveDemoBtn": "Live Demo"
+    "note": "Monthly prices in USD. Save 20% with annual billing.",
+    "compare": "Compare every feature"
   },
-  "testimonials": {
-    "eyebrow": "Opinions That Matter",
-    "title": "We Are All Growing Together",
-    "ratingAria": "{rating} out of 5 stars from {count} reviews on the Shopify App Store",
-    "verifiedMerchant": "Verified merchant",
-    "starsAria": "5 out of 5 stars"
+  "faq": {
+    "title": "Questions, answered",
+    "items": [
+      {
+        "q": "Is there a free plan or a trial?",
+        "a": "Yes. Starter is free. Standard, Professional and Max each come with a 14-day free trial, and you can cancel any time by uninstalling the app."
+      },
+      {
+        "q": "Which plan do I need?",
+        "a": "Standard covers B2B layouts, catalog pricing and customer restrictions. Professional unlocks all four tools: advanced restrictions, tiered discounts, product options and the bulk order form. Max has everything in Professional with higher limits for large catalogs."
+      },
+      {
+        "q": "Do I have to use all four features?",
+        "a": "No. Pick one feature or several and mix them freely. They share one setup and one dashboard, and you can add more any time."
+      },
+      {
+        "q": "Will it work with my theme?",
+        "a": "Yes. MultiVariants works with all Shopify themes and with page builders like GemPages, PageFly and Shogun, without code changes."
+      },
+      {
+        "q": "Is there a yearly plan?",
+        "a": "Yes. Annual billing saves 20% on every paid plan."
+      },
+      {
+        "q": "How do I get help?",
+        "a": "Paid plans include live chat with our support team, and Starter includes email support. You can also {demo} to set things up together.",
+        "demo": "book a free demo call"
+      }
+    ]
   },
-  "blogs": {
-    "eyebrow": "Resources",
-    "title": "Latest News and Blogs",
-    "seeAll": "See All Blogs"
+  "last": {
+    "title": "Stop juggling apps. Run your ordering from one.",
+    "lead": "Order restrictions, tiered discounts, product options and bulk orders, installed once and managed in one place. **Free plan available, 14-day trial on paid plans.**",
+    "stepsTitle": "Get started in 3 steps",
+    "steps": [
+      "Install MultiVariants from the Shopify App Store",
+      "Start on the free plan, or try any paid plan free for 14 days",
+      "Create your first ruleset and switch on the tools you need"
+    ],
+    "install": "Install on Shopify",
+    "demo": "Book a demo",
+    "trust": "5.0 from 377 reviews. Built for Shopify."
   },
-  "cta": {
-    "badge": "Get Started Today",
-    "title": "Ready to Sell More with Bulk Variant Ordering?",
-    "subtitle": "Add one-click bulk add-to-cart to your Shopify store and watch your average order value grow — risk-free.",
-    "primary": "Get the App on Shopify",
-    "secondary": "View Pricing"
+  "mobileBar": {
+    "title": "Free plan available",
+    "sub": "14-day trial on paid plans"
+  },
+  "modal": {
+    "label": "Book a demo",
+    "iframeTitle": "Book a demo with the MultiVariants team",
+    "close": "Close"
   }
 }

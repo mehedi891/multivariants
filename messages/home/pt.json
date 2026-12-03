@@ -3,212 +3,588 @@
     "title": "MultiVariants – Adição em massa de variantes ao carrinho com um clique na Shopify",
     "description": "Deixe seus clientes Shopify adicionarem várias variantes ao carrinho com um clique. Aumente pedidos B2B/B2C com Mix n Match, restrições e regras de quantidade. Plano gratuito."
   },
+  "a11y": {
+    "newTabAppStore": " (abre a Shopify App Store em uma nova aba)",
+    "newTab": "(abre em uma nova aba)",
+    "fiveStars": "5 estrelas",
+    "fiveOfFive": "5 de 5 estrelas",
+    "mainNav": "Principal",
+    "mobileNav": "Celular",
+    "legalNav": "Legal"
+  },
+  "header": {
+    "demo": "Agendar demo",
+    "install": "Instalar app"
+  },
   "hero": {
-    "aria": "Destaque",
-    "badge": "Escolhido por mais de 13.000 lojistas Shopify",
-    "titleLead": "Pedidos em massa de variantes",
-    "titleFor": "para",
-    "titleHighlight": "lojas Shopify",
-    "subtitle": "Deixe seus clientes pedirem várias variantes de produto em segundos com um formulário simples. Ideal para B2B, atacado e lojas com muitas variantes.",
+    "pillBadge": "Novo",
+    "pill": "Descontos por faixa e opções de produto, agora integrados",
+    "titleOld": "Quatro apps Shopify.",
+    "titleNew": "Trocados por um.",
+    "lead": "Restrições de pedido, descontos por faixa, opções de produto e pedidos em massa em um só app Shopify, com uma configuração e um painel. **Plano gratuito disponível, teste de 14 dias nos planos pagos.**",
     "ctaInstall": "Instalar o app grátis",
-    "ctaDemo": "Ver demonstração",
-    "stats": {
-      "merchants": "Lojistas",
-      "countries": "Países",
-      "rating": "Nota do app"
+    "ctaDemo": "Testar a demo ao vivo",
+    "trustRating": "**5,0** em 377 avaliações",
+    "trustBfs": "Built for Shopify",
+    "trustTrial": "Teste grátis de 14 dias, cancele quando quiser",
+    "apps": [
+      {
+        "name": "Restrições de pedido",
+        "sub": "Mín. / máx., incrementos",
+        "tag": "App 1"
+      },
+      {
+        "name": "Desconto por volume",
+        "sub": "Preços por faixa",
+        "tag": "App 2"
+      },
+      {
+        "name": "Opções de produto",
+        "sub": "Amostras, adicionais",
+        "tag": "App 3"
+      },
+      {
+        "name": "Pedido em massa",
+        "sub": "Grade de variantes",
+        "tag": "App 4"
+      }
+    ],
+    "mock": {
+      "url": "storyland.myshopify.com/products/classic-hoodie",
+      "title": "Moletom clássico, pedido em massa",
+      "sub": "€10,00 por unidade. Pedido mínimo 30, máx. 300.",
+      "tags": [
+        "Restrições",
+        "Faixas de desconto",
+        "Opções de produto",
+        "Pedido em massa"
+      ],
+      "limitsMet": "Limites do pedido atendidos",
+      "limitsNote": "120 unidades, entre o mínimo de 30 e o máximo de 300",
+      "tier": "100+ peças, 10% de desconto",
+      "tierUnlocked": "Faixa desbloqueada",
+      "customise": "Personalize este pedido",
+      "checks": [
+        "Peito esquerdo",
+        "Frente inteira",
+        "Estampa impressa"
+      ],
+      "totalUnits": "Total de unidades",
+      "total": "Total",
+      "was": "€1.200,00",
+      "now": "€1.080,00",
+      "add": "Adicionar ao carrinho e economizar 10%"
     },
-    "card": {
-      "productName": "Camiseta de algodão premium",
-      "perUnit": "US$ 29,99 por unidade",
-      "colSize": "Tamanho",
-      "colBlack": "Preto",
-      "colWhite": "Branco",
-      "colNavy": "Azul-marinho",
-      "total": "Total: 12 itens",
-      "addAll": "Adicionar tudo ao carrinho",
-      "badgeTitle": "10x mais rápido",
-      "badgeSub": "Que o Shopify padrão"
+    "proof": {
+      "score": "5,0",
+      "rating": "377 avaliações na Shopify App Store",
+      "bfs": "Built for Shopify",
+      "bfsNote": "Atende aos padrões de velocidade e design da Shopify",
+      "merchants": "13.000+",
+      "merchantsNote": "lojistas",
+      "countries": "120+",
+      "countriesNote": "países"
+    }
+  },
+  "grid": {
+    "colour": "Cor",
+    "sizes": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    "rows": [
+      "Rosa",
+      "Vermelho",
+      "Marrom"
+    ],
+    "inStock": "80 em estoque",
+    "low": "Só restam 15"
+  },
+  "logos": {
+    "heading": "Lojas que usam a MultiVariants",
+    "seeAll": "Ver todas as histórias de clientes"
+  },
+  "demo": {
+    "title": "Teste os quatro em um só formulário de pedido",
+    "lead": "Troque de aba ou ligue e desligue as ferramentas. Restrições, descontos por faixa e opções de produto funcionam juntos no mesmo pedido.",
+    "tabsAria": "Ferramentas da MultiVariants",
+    "tabs": {
+      "rest": "Restrições avançadas",
+      "disc": "Descontos por faixa",
+      "opt": "Opções de produto",
+      "bulk": "Formulário de pedido em massa"
+    },
+    "new": "Novo",
+    "live": "Ao vivo",
+    "tryIt": "teste",
+    "frameTitle": "Formulário de pedido em massa com {f}",
+    "howLabel": "Como funciona",
+    "benLabel": "Benefícios",
+    "flexLabel": "Flexibilidade",
+    "installTry": "Instale grátis e teste",
+    "info": {
+      "rest": {
+        "t": "Restrições avançadas",
+        "f": "restrições avançadas aplicadas",
+        "how": "Defina quantidades mínimas e máximas, incrementos de pedido e limites por variante no formulário de pedido em massa. Os botões de quantidade seguem suas regras enquanto o comprador clica, e o Adicionar ao carrinho só é liberado quando o pedido inteiro é válido.",
+        "ben": "Barre pedidos que não dão lucro antes do checkout: nada de pedido de atacado com uma unidade, pacotes divididos do jeito errado ou compra excessiva de estoque limitado.",
+        "flex": "Regras por produto ou por variante, valor mínimo e máximo do pedido, validação também na página do carrinho e upload/download em CSV para editar regras em massa por SKU ou nome do produto.",
+        "guide": "Ler o guia de configuração"
+      },
+      "disc": {
+        "t": "Descontos por faixa",
+        "f": "descontos por faixa aplicados",
+        "how": "Faixas como 10+, 15+ e 25+ unidades valem para o pedido em massa inteiro, então toda variante conta para a faixa. O comprador vê a próxima faixa, os preços unitários com desconto e quanto está economizando enquanto preenche o formulário.",
+        "ben": "Pedidos maiores, automaticamente. Descontos por quantidade recompensam quem compra mais em vários tamanhos e cores, sem cupons manuais e sem negociação de preço.",
+        "flex": "Ative faixas pela quantidade total ou pelo valor total do pedido, dê um desconto percentual ou um valor fixo e crie quantas faixas precisar. Vale a maior faixa atingida.",
+        "guide": "Ler o guia de configuração"
+      },
+      "opt": {
+        "t": "Opções de produto",
+        "f": "opções de produto aplicadas",
+        "how": "Adicione campos personalizados ao pedido em massa: caixas de posição, escolhas de design e upload de arquivos. Os preços adicionais valem para cada item e entram no total, junto com limites e descontos por faixa.",
+        "ben": "Receba pedidos em massa personalizados e com marca, como uniformes, produtos promocionais e brindes corporativos, sem criar variantes extras para cada combinação.",
+        "flex": "Listas suspensas, texto, número, data e hora, amostras de imagem e cor, botões, caixas de seleção, opções únicas e upload de arquivos (SVG, PDF, PNG), cada um com preço adicional opcional.",
+        "guide": "Ler o guia de configuração"
+      },
+      "bulk": {
+        "t": "Formulário de pedido em massa, tudo combinado",
+        "f": "as quatro ferramentas combinadas",
+        "how": "Todas as variantes ficam em um só formulário, então o comprador monta o pedido inteiro e adiciona ao carrinho com um clique. Restrições, descontos por faixa e opções de produto funcionam no mesmo formulário. Ligue e desligue cada uma acima do formulário para ver como se combinam.",
+        "ben": "Compradores de atacado e recorrentes fazem o pedido em segundos, em vez de adicionar variantes uma a uma, com suas regras, preços e personalização já aplicados.",
+        "flex": "Layout em grade ou lista com 3, 4 ou 5 produtos por linha. Atribua produtos por coleção, fornecedor, tipo, tag ou seleção manual, e limite o acesso a clientes logados, tags de cliente ou clientes específicos.",
+        "guide": "Ler o guia"
+      }
+    },
+    "store": {
+      "product": "Moletom clássico",
+      "storeName": "Loja demo Storyland, formulário de pedido em massa",
+      "from": "a partir de {price}",
+      "fromNote": "EUR, peça todas as variantes de uma vez",
+      "fxAria": "Ferramentas aplicadas a este formulário de pedido em massa",
+      "fxLabel": "Aplicado a este formulário",
+      "fx": {
+        "r": "Restrições",
+        "d": "Descontos por faixa",
+        "o": "Opções de produto"
+      },
+      "tiersTitle": "Compre mais, economize mais",
+      "tiersNote": "(conta todas as variantes deste pedido)",
+      "tierUnits": "{m}+ unidades",
+      "tierOff": "{pct}% de desconto",
+      "fill": "Preencher um pedido de exemplo",
+      "clear": "Limpar",
+      "oneClick": "Um clique adiciona todas as variantes ao carrinho",
+      "rows": {
+        "ns": {
+          "n": "Marinho, P",
+          "chip": "Mín. 2, máx. 10 unidades"
+        },
+        "nm": {
+          "n": "Marinho, M",
+          "chip": "Pacotes de 2"
+        },
+        "rl": {
+          "n": "Vermelho, G",
+          "chip": "Máx. 6 por pedido"
+        },
+        "ps": {
+          "n": "Rosa, P",
+          "chip": "Mín. 3 unidades"
+        },
+        "bm": {
+          "n": "Marrom, M",
+          "chip": "Limite de 1 por cliente"
+        }
+      },
+      "decrease": "Diminuir {n}",
+      "increase": "Aumentar {n}",
+      "each": "{price} cada",
+      "customise": "Personalize este pedido",
+      "customiseNote": "(vale para todos os itens)",
+      "placement": "Posição da estampa",
+      "places": {
+        "lc": "Peito esquerdo",
+        "ff": "Frente inteira"
+      },
+      "style": "Tipo de design",
+      "styles": {
+        "pr": "Estampa impressa",
+        "em": "Bordado"
+      },
+      "upload": "Envie seu logo ou design",
+      "uploadNote": "(SVG, PDF ou PNG)",
+      "chooseFile": "Escolher um arquivo",
+      "orDrop": "ou solte aqui",
+      "badType": "Esse tipo de arquivo não é permitido",
+      "useTypes": "Use SVG, PDF ou PNG",
+      "uploaded": "{kb} KB, enviado",
+      "hints": {
+        "removedMax": "Removido: máx. de {n} variantes por pedido",
+        "adjusted": "Ajustado à regra: {n}",
+        "maxVariants": "Máx. de {n} variantes por pedido",
+        "maxThis": "Máx. de {n} para esta variante",
+        "jumped": "Foi direto para o mínimo de {n}",
+        "packs": "Adiciona em pacotes de {n}",
+        "removedMin": "Removido: abaixo do mínimo de {n}",
+        "maxReached": "Máx. de {n} atingido"
+      },
+      "rbOkTitle": "Restrição atendida, pronto para adicionar",
+      "rbTitle": "Restrição de pedido aplicada",
+      "rbOkSub": "{s} variantes selecionadas (permitido: de {min} a {max})",
+      "rbSub": "Selecione de {min} a {max} variantes para liberar o Adicionar ao carrinho",
+      "rbCount": "de {min} mín., {max} máx.",
+      "dEmpty": "Preencha o formulário. Todas as variantes contam para a faixa.",
+      "dNext": "Adicione **mais {n}** (qualquer variante) para ganhar {pct}% de desconto",
+      "dTop": "**Faixa máxima desbloqueada: {pct}% de desconto no pedido inteiro**",
+      "itemOne": "{n} item",
+      "itemMany": "{n} itens",
+      "variantOne": "{n} variante",
+      "variantMany": "{n} variantes",
+      "options": "Opções: {parts} ({a} × {u})",
+      "file": "Arquivo do design: {name}",
+      "included": "incluído",
+      "tierDiscount": "Desconto por faixa",
+      "noneYet": "nenhum ainda",
+      "total": "Total",
+      "addOk": "Adicionar tudo ao carrinho: {u} itens, {tot}",
+      "addEmpty": "Preencha o formulário para adicionar ao carrinho",
+      "addLocked": "Adicionar ao carrinho bloqueado pelas restrições",
+      "added": "{u} itens de {s} variantes adicionados com um clique (demo)."
+    }
+  },
+  "tools": {
+    "title": "Quatro ferramentas de pedido. Um só lugar para gerenciar.",
+    "lead": "Cada uma poderia ser um app separado. Na MultiVariants elas compartilham uma única configuração, e você pode combiná-las à vontade. Você nunca fica limitado a uma só.",
+    "of": "{i} de 4",
+    "new": "Novo",
+    "sheets": {
+      "rest": {
+        "title": "Restrições avançadas",
+        "tag": "Só os pedidos que você quer",
+        "copy": "Defina quantidades mínimas e máximas, incrementos de pedido e limites por variante. O Adicionar ao carrinho só é liberado quando o pedido segue suas regras.",
+        "ticks": [
+          "Regras por produto ou por variante",
+          "Valor mínimo / máximo do pedido, validado também no carrinho",
+          "Edite regras em massa com upload de CSV"
+        ],
+        "link": "Testar restrições na demo"
+      },
+      "disc": {
+        "title": "Descontos por faixa",
+        "tag": "Carrinhos maiores, automaticamente",
+        "copy": "Recompense quem compra mais com faixas como 10+, 15+ e 25+ unidades. O cliente vê a próxima faixa, quanto está economizando e o total ao vivo conforme a quantidade muda.",
+        "ticks": [
+          "Ative por quantidade ou valor do pedido",
+          "Desconto percentual ou valor fixo",
+          "Quantas faixas você precisar"
+        ],
+        "link": "Testar descontos na demo"
+      },
+      "opt": {
+        "title": "Opções de produto",
+        "tag": "Personalize sem variantes extras",
+        "copy": "Adicione posições, adicionais, amostras e upload de arquivos a qualquer produto. O preço de cada adicional aparece ao lado da opção e entra direto no total.",
+        "ticks": [
+          "Caixas de seleção, opções únicas, amostras e botões",
+          "Campos de texto, número, data e upload de arquivo",
+          "Preço adicional opcional por opção"
+        ],
+        "link": "Testar opções na demo"
+      },
+      "bulk": {
+        "title": "Formulário de pedido em massa",
+        "tag": "Pedidos prontos para o atacado",
+        "copy": "O comprador preenche todas as cores e tamanhos em uma só grade e adiciona tudo ao carrinho com um clique, vendo mínimos, preços por faixa e estoque enquanto digita.",
+        "ticks": [
+          "Layout em grade ou lista, 3–5 produtos por linha",
+          "Atribua por coleção, fornecedor, tipo ou tag",
+          "Mostre só para clientes logados ou com tag"
+        ],
+        "link": "Testar o formulário em massa na demo"
+      }
+    },
+    "specCap": "Página do produto, loja demo",
+    "rest": {
+      "cap": "Moletom clássico, €10,00",
+      "lockTitle": "Restrição de pedido aplicada",
+      "lockText": "Selecione no mínimo 3 e no máximo 5 variantes para liberar o Adicionar ao carrinho",
+      "lockCount": "0 de 3",
+      "rows": [
+        {
+          "n": "Marinho, P",
+          "chip": "Mín. 2, máx. 10 unidades"
+        },
+        {
+          "n": "Marinho, M",
+          "chip": "Compre em múltiplos de 2"
+        },
+        {
+          "n": "Vermelho, G",
+          "chip": "Máx. 6 por pedido"
+        },
+        {
+          "n": "Rosa, M",
+          "chip": "Limite de 1 por cliente"
+        }
+      ],
+      "btn": "Adicionar ao carrinho: selecione pelo menos 3 variantes"
+    },
+    "disc": {
+      "url": "storyland.myshopify.com/products/overshirt",
+      "title": "Recurso de desconto",
+      "was": "€10,00",
+      "now": "€9,00",
+      "label": "Descontos em massa",
+      "discount": "Desconto",
+      "forQty": "Para quantidades",
+      "note": "*O desconto é aplicado a cada unidade.",
+      "color": "Cor",
+      "colors": [
+        "Ferrugem",
+        "Oliva",
+        "Areia"
+      ],
+      "size": "Tamanho",
+      "sizes": [
+        "Pequeno",
+        "Médio",
+        "Grande"
+      ],
+      "progress": "Adicione mais {n} para economizar {pct} em cada unidade.",
+      "cta": "Adicionar ao carrinho"
+    },
+    "opt": {
+      "url": "storyland.myshopify.com/products/softstyle-hoodie",
+      "title": "Opções de produto",
+      "price": "€7,20",
+      "locsLabel": "Selecione as posições do design",
+      "locs": [
+        {
+          "b": "Peito esquerdo",
+          "i": "+€1,50"
+        },
+        {
+          "b": "Peito direito",
+          "i": "+€1,50"
+        },
+        {
+          "b": "Frente inteira",
+          "i": "+€3,00"
+        },
+        {
+          "b": "Costas inteiras",
+          "i": "+€3,00"
+        }
+      ],
+      "typeLabel": "Tipo de personalização",
+      "types": [
+        {
+          "b": "Estampa impressa",
+          "em": "(+€3,00)"
+        },
+        {
+          "b": "Bordado",
+          "em": "(+€4,50)"
+        }
+      ],
+      "upload": "Envie seu logo ou design",
+      "uploadTypes": "SVG, PDF ou PNG",
+      "sumLabel": "Opções por item",
+      "sum": "+€7,50"
+    },
+    "bulk": {
+      "cap": "Moletom clássico, pedido mínimo 30, máx. 300",
+      "totalUnits": "Total de unidades: {n}",
+      "tierUnlocked": "Faixa de 10% desbloqueada",
+      "was": "€1.200,00",
+      "now": "€1.080,00",
+      "btn": "Adicionar ao carrinho e economizar 10%"
+    },
+    "panel": {
+      "title": "Tudo no formulário",
+      "sub": "14 controles em quatro ferramentas. Ative só o que você precisa.",
+      "cols": {
+        "rest": {
+          "title": "Restrições",
+          "items": [
+            "Quantidades mínimas e máximas",
+            "Incrementos de pedido",
+            "Regras por variante",
+            "Elegibilidade de clientes",
+            "Upload e download de CSV"
+          ]
+        },
+        "disc": {
+          "title": "Descontos por faixa",
+          "items": [
+            "Faixas por quantidade",
+            "Faixas por valor do pedido",
+            "Percentual ou valor fixo"
+          ]
+        },
+        "opt": {
+          "title": "Opções de produto",
+          "items": [
+            "Painel de opções",
+            "9 paletas de cores",
+            "CSS personalizado"
+          ]
+        },
+        "bulk": {
+          "title": "Formulário de pedido em massa",
+          "items": [
+            "Pedidos em massa",
+            "Layouts em grade e lista",
+            "Admin no celular"
+          ]
+        }
+      }
     }
   },
   "why": {
-    "eyebrow": "O problema",
-    "title": "O problema do pedido padrão da Shopify",
-    "subtitle": "O seletor de variantes padrão da Shopify obriga o cliente a adicionar um produto por vez. Isso frustra quem compra em volume e derruba a conversão no atacado.",
-    "withoutTitle": "Sem o MultiVariants",
-    "withTitle": "Com o MultiVariants",
-    "typicalExperience": "Experiência comum:",
-    "mvExperience": "Experiência com o MultiVariants:",
-    "withoutNote": "Repita para cada variante... 😵",
-    "withNote": "Adicione os 6 itens com um clique! ✨",
-    "selectSteps": [
-      "Escolher tamanho ▼",
-      "Escolher cor ▼",
-      "Adicionar 1 item"
+    "title": "Por que juntar quatro apps se um só faz tudo?",
+    "lead": "Apps separados significam configurações separadas que não sabem umas das outras. Na MultiVariants, suas regras, ofertas e páginas foram feitas para funcionar juntas.",
+    "old": {
+      "title": "O conjunto de sempre",
+      "badge": "4 apps",
+      "sub": "Quatro apps que não conversam entre si",
+      "cost": "Cerca de US$ 41–61",
+      "costNote": "por mês em planos pagos",
+      "apps": [
+        "Um app de limites de pedido",
+        "Um app de desconto por quantidade",
+        "Um app de opções de produto",
+        "Um app de pedidos em massa / atacado"
+      ],
+      "appNote": "Configuração e ajustes próprios",
+      "list": [
+        "Quatro integrações e quatro painéis para aprender",
+        "Regras e descontos configurados em lugares diferentes",
+        "Nenhuma prévia única do que o cliente realmente vê"
+      ]
+    },
+    "new": {
+      "title": "Com a MultiVariants",
+      "badge": "1 app",
+      "sub": "Suas regras, ofertas e páginas funcionam juntas",
+      "cost": "US$ 29,99",
+      "costNote": "por mês no Professional",
+      "tools": [
+        "Restrições avançadas",
+        "Descontos por faixa",
+        "Opções de produto",
+        "Formulário de pedido em massa"
+      ],
+      "list": [
+        "Uma só integração. Escolha qualquer recurso e combine à vontade.",
+        "Restrições e descontos definidos na própria página onde se aplicam",
+        "Uma prévia ao vivo com limites e economia já aplicados"
+      ]
+    },
+    "foot": [
+      "**1** instalação",
+      "**1** configuração",
+      "**1** painel"
     ],
-    "tableCols": [
-      "Tamanho",
-      "Preto",
-      "Branco",
-      "Azul-marinho"
-    ],
-    "withoutPoints": [
-      "Escolher a variante, adicionar ao carrinho, repetir... item por item",
-      "Mais de 20 cliques para pedir 5 tamanhos diferentes",
-      "Os clientes desistem de pedidos em massa"
-    ],
-    "withPoints": [
-      "Adicione todas as variantes em uma tabela simples",
-      "3 cliques para pedir qualquer quantidade de variantes",
-      "Mais conversão e pedidos maiores"
-    ]
+    "note": "O custo do conjunto usa o plano pago mais barato que cobre cada função em apps populares da Shopify App Store de limites de pedido, descontos por quantidade, opções de produto e formulários de pedido em massa, verificado em novembro de 2026. Alguns desses apps também têm planos gratuitos com limites de uso. O preço da MultiVariants é o do plano Professional, que inclui os quatro."
   },
-  "demo": {
-    "badge": "Demonstração ao vivo",
-    "title": "Experimente a tabela de variantes",
-    "subtitle": "Veja como seus clientes vão comprar. Clique em +/− ou digite as quantidades diretamente.",
-    "productName": "Camiseta de algodão premium",
-    "perUnit": "US$ 29,99 por unidade",
-    "sku": "SKU: PCT-001",
-    "totalItems": "Total de itens",
-    "totalPrice": "Preço total",
-    "inStock": "Em estoque",
-    "colSize": "Tamanho",
-    "reset": "Limpar",
-    "addAll": "Adicionar tudo ao carrinho",
-    "liveNote": "Esta é uma demonstração ao vivo. Adicione quantidades e veja o total atualizar em tempo real!",
-    "colors": [
-      "Preto",
-      "Branco",
-      "Azul-marinho",
-      "Cinza"
-    ]
+  "reviews": {
+    "eyebrow": "Avaliações de lojistas",
+    "title": "Veja o que dizem os lojistas que usam a MultiVariants",
+    "rate": "**5,0** em 377 avaliações na Shopify App Store",
+    "readFull": "Ler a avaliação completa",
+    "all": "Ler as 377 avaliações na Shopify App Store"
   },
-  "whyMv": {
-    "eyebrow": "Por que o MultiVariants?",
-    "title": "Adição em massa de variantes ao carrinho na Shopify",
-    "subtitle": "Tudo o que você precisa para simplificar pedidos em massa e aumentar a receita da sua loja Shopify.",
-    "cards": [
-      {
-        "title": "Permita a adição de variantes em massa",
-        "desc": "Seus clientes compram produtos com variações em massa rapidamente. Adicione várias cores, tamanhos ou outras opções ao carrinho com um só clique — reduzindo drasticamente o abandono de carrinho."
+  "pricing": {
+    "title": "Comece grátis. Evolua conforme cresce.",
+    "lead": "Todo plano pago começa com um teste grátis de 14 dias. Troque de plano ou cancele quando quiser, direto no app.",
+    "perMonth": "/mês",
+    "allFour": "As quatro ferramentas",
+    "new": "Novo",
+    "soon": "Em breve",
+    "plans": {
+      "starter": {
+        "price": "Grátis",
+        "note": "Plano gratuito. Faça upgrade quando quiser.",
+        "inc": "Adição em massa ao carrinho com um clique, tabela de variantes com campos de quantidade, estoque ao vivo, selos de esgotado e suporte a até 2.048 variantes. 1 conjunto de regras e suporte por e-mail.",
+        "cta": "Instalar grátis"
       },
-      {
-        "title": "Aumente as vendas e a conversão",
-        "desc": "Torna o pedido em massa rápido, para que os clientes comprem várias variantes sem complicação. Impulsiona as vendas no atacado e o crescimento da receita."
+      "standard": {
+        "price": "US$ 12,99",
+        "note": "Teste grátis de 14 dias.",
+        "inc": "Tudo do Starter, e mais regras para produtos ou grupos específicos, layouts em lista suspensa e grade, pedidos limitados por tag de cliente ou login, preços de catálogo B2B, mínimo/máximo global do carrinho, botão de adicionar ao carrinho fixo e suporte por chat ao vivo. 20 conjuntos de regras.",
+        "cta": "Começar teste grátis"
       },
-      {
-        "title": "Instalação simples",
-        "desc": "Um app de primeira linha com configuração simples e sem dor de cabeça. O MultiVariants funciona perfeitamente com as principais plataformas de e-commerce e se integra sem uma linha de código."
+      "professional": {
+        "price": "US$ 29,99",
+        "note": "Teste grátis de 14 dias.",
+        "inc": "Tudo do Standard, e mais mínimo/máximo por variante ou total do pedido, incrementos de quantidade, mix and match, opções de produto com upload de arquivo, descontos por volume, amostras e CSS personalizado. 90 conjuntos de regras e 20 conjuntos de desconto.",
+        "cta": "Começar teste grátis"
       },
-      {
-        "title": "Suporte a vários idiomas",
-        "desc": "O MultiVariants facilita a expansão internacional com recursos multilíngues. Adapte sua loja para clientes do mundo todo e cresça além das fronteiras."
-      }
-    ]
-  },
-  "integrations": {
-    "badge": "Integrações",
-    "title": "Funciona com a sua configuração atual",
-    "subtitle": "O MultiVariants se integra perfeitamente a todos os temas Shopify e aos principais construtores de páginas. Sem configuração complexa.",
-    "items": [
-      {
-        "title": "Todos os temas Shopify",
-        "desc": "Funciona com qualquer tema, sem ajustes"
-      },
-      {
-        "title": "GemPages",
-        "desc": "Compatibilidade total com o construtor de páginas"
-      },
-      {
-        "title": "PageFly",
-        "desc": "Integração perfeita"
-      },
-      {
-        "title": "Shogun",
-        "desc": "Pronto para arrastar e soltar"
-      }
-    ],
-    "cards": [
-      {
-        "title": "Configuração fácil",
-        "desc": "Instale e configure em menos de 5 minutos. Sem programação."
-      },
-      {
-        "title": "Desempenho rápido",
-        "desc": "Código otimizado que não deixa sua loja lenta."
-      },
-      {
-        "title": "Seguro e confiável",
-        "desc": "Construído sobre a infraestrutura segura da Shopify, com 99,9% de disponibilidade."
-      }
-    ]
-  },
-  "stats": {
-    "aria": "Principais números",
-    "labels": [
-      "Lojistas Shopify B2B e B2C",
-      "Países no mundo todo",
-      "Avaliações 5 estrelas"
-    ]
-  },
-  "features": {
-    "eyebrow": "Principais recursos",
-    "title": "Tudo o que você precisa para vender mais",
-    "subtitle": "O MultiVariants facilita os pedidos em massa no e-commerce com recursos que aumentam conversão, valor do pedido e receita.",
-    "liveDemo": "Demonstração ao vivo",
-    "items": {
-      "mixMatch": {
-        "badge": "Mix n Match",
-        "title": "Deixe seus clientes montarem a própria caixa",
-        "body": "O Mix and Match permite que os clientes façam pedidos que respeitem limites mínimos ou máximos. Uma ótima forma de aumentar as vendas oferecendo uma experiência de compra mais personalizada.",
-        "mockTitle": "Monte sua caixa",
-        "mockProduct": "Kit de camisetas premium",
-        "mockProgress": "Total: 4 de 6 necessários",
-        "mockCta": "Adicionar caixa ao carrinho"
-      },
-      "restrictions": {
-        "badge": "Aplique várias restrições",
-        "title": "Restrição de valor mínimo do pedido",
-        "body": "Aplique várias restrições em uma única página de produto, por produto e por variante. Defina quantidades máximas, exija mínimos por cor ou tamanho e evite vender além do estoque sem esforço.",
-        "highlightLabel": "Exemplo:",
-        "highlightText": "No máximo 5 camisetas no total, no mínimo 3 vermelhas. O cliente precisa pedir 3 vermelhas + pelo menos 2 de qualquer outra cor.",
-        "mockTitle": "Restrições de pedido",
-        "mockRows": [
-          "Camiseta vermelha",
-          "Camiseta azul",
-          "Camiseta verde",
-          "Pedido total"
-        ]
-      },
-      "increments": {
-        "badge": "Quantidade incremental",
-        "title": "Adicione quantidade incremental às variantes",
-        "body": "Defina incrementos de quantidade com o plano Professional do MultiVariants. Para uma quantidade de 12, especifique incrementos de 12, 24, 36, 48 e 60. Perfeito para quem vende em grande volume — evita vender além do estoque disponível.",
-        "mockTitle": "Incrementos de quantidade",
-        "mockProduct": "Caixa de latas (qtd.)",
-        "mockStep": "Passo: 12 · Faixa: 12 – 60"
+      "max": {
+        "price": "US$ 63,99",
+        "note": "Teste grátis de 14 dias.",
+        "inc": "Tudo do Professional, com espaço para catálogos grandes: 200 conjuntos de regras, 50 conjuntos de desconto, uploads de 100 MB com até 10 arquivos de uma vez e 100 GB de armazenamento de arquivos guardados por um ano.",
+        "soon": "Uma página de pedido rápido B2B dedicada, bloqueio por login para a loja inteira e catálogos por cliente.",
+        "cta": "Começar teste grátis"
       }
     },
-    "getApp": "Instalar o app na Shopify",
-    "liveDemoBtn": "Demonstração ao vivo"
+    "note": "Preços mensais em dólares (USD). Economize 20% com a cobrança anual.",
+    "compare": "Comparar todos os recursos"
   },
-  "testimonials": {
-    "eyebrow": "Opiniões que importam",
-    "title": "Estamos todos crescendo juntos",
-    "ratingAria": "{rating} de 5 estrelas em {count} avaliações na Shopify App Store",
-    "verifiedMerchant": "Lojista verificado",
-    "starsAria": "5 de 5 estrelas"
+  "faq": {
+    "title": "Perguntas respondidas",
+    "items": [
+      {
+        "q": "Existe plano gratuito ou teste?",
+        "a": "Sim. O Starter é gratuito. Standard, Professional e Max vêm com um teste grátis de 14 dias, e você pode cancelar a qualquer momento desinstalando o app."
+      },
+      {
+        "q": "De qual plano eu preciso?",
+        "a": "O Standard cobre layouts B2B, preços de catálogo e restrições por cliente. O Professional libera as quatro ferramentas: restrições avançadas, descontos por faixa, opções de produto e o formulário de pedido em massa. O Max tem tudo do Professional com limites maiores para catálogos grandes."
+      },
+      {
+        "q": "Preciso usar os quatro recursos?",
+        "a": "Não. Escolha um recurso ou vários e combine à vontade. Eles compartilham uma configuração e um painel, e você pode adicionar mais quando quiser."
+      },
+      {
+        "q": "Funciona com o meu tema?",
+        "a": "Sim. A MultiVariants funciona com todos os temas Shopify e com construtores de páginas como GemPages, PageFly e Shogun, sem mudanças no código."
+      },
+      {
+        "q": "Existe plano anual?",
+        "a": "Sim. A cobrança anual economiza 20% em todos os planos pagos."
+      },
+      {
+        "q": "Como consigo ajuda?",
+        "a": "Os planos pagos incluem chat ao vivo com nossa equipe de suporte, e o Starter inclui suporte por e-mail. Você também pode {demo} para configurar tudo junto com a gente.",
+        "demo": "agendar uma demonstração gratuita"
+      }
+    ]
   },
-  "blogs": {
-    "eyebrow": "Conteúdos",
-    "title": "Últimas novidades e artigos",
-    "seeAll": "Ver todos os artigos"
+  "last": {
+    "title": "Pare de equilibrar apps. Gerencie seus pedidos em um só.",
+    "lead": "Restrições de pedido, descontos por faixa, opções de produto e pedidos em massa, instalados uma vez e gerenciados em um só lugar. **Plano gratuito disponível, teste de 14 dias nos planos pagos.**",
+    "stepsTitle": "Comece em 3 passos",
+    "steps": [
+      "Instale a MultiVariants pela Shopify App Store",
+      "Comece no plano gratuito ou teste qualquer plano pago grátis por 14 dias",
+      "Crie seu primeiro conjunto de regras e ative as ferramentas de que precisa"
+    ],
+    "install": "Instalar na Shopify",
+    "demo": "Agendar uma demonstração",
+    "trust": "5,0 em 377 avaliações. Built for Shopify."
   },
-  "cta": {
-    "badge": "Comece hoje mesmo",
-    "title": "Pronto para vender mais com pedidos em massa de variantes?",
-    "subtitle": "Adicione a compra em massa com um clique à sua loja Shopify e veja seu ticket médio crescer — sem risco.",
-    "primary": "Instalar o app na Shopify",
-    "secondary": "Ver preços"
+  "mobileBar": {
+    "title": "Plano gratuito disponível",
+    "sub": "Teste de 14 dias nos planos pagos"
+  },
+  "modal": {
+    "label": "Agendar uma demonstração",
+    "iframeTitle": "Agende uma demonstração com a equipe da MultiVariants",
+    "close": "Fechar"
   }
 }
