@@ -8,6 +8,7 @@ import LiveChat from "@/components/LiveChat";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { isLocale, locales, localeMeta, localizePath, type Locale } from "@/i18n/config";
+import { softwareAppSchema } from "@/lib/app-schema";
 import { ogImageFor, ogLocaleFields } from "@/lib/seo";
 
 const inter = Inter({
@@ -123,32 +124,7 @@ function buildJsonLd(dict: Dictionary) {
       inLanguage: locales.map((l) => localeMeta[l].hreflang),
       publisher: { "@id": "https://multivariants.com/#organization" },
     },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://multivariants.com/#app",
-      name: dict.schemaApp.name,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Shopify",
-      url: "https://multivariants.com",
-      description: dict.schemaApp.description,
-      inLanguage: dict.schemaApp.inLanguage,
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "USD",
-        lowPrice: "0",
-        highPrice: "63.99",
-        offerCount: "4",
-        description: dict.schema.offerDescription,
-      },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "5.0",
-        reviewCount: "377",
-        bestRating: "5",
-        worstRating: "1",
-      },
-      publisher: { "@id": "https://multivariants.com/#organization" },
-    },
+    softwareAppSchema(dict),
   ],
   };
 }

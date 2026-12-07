@@ -5,6 +5,7 @@ import { fill } from "@/components/home/text";
 import { localizePath, toLocale, type Locale } from "@/i18n/config";
 import { getFeaturesContent, getHomeContent, type FeaturesContent } from "@/i18n/content";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
+import { softwareAppSchema } from "@/lib/app-schema";
 import { pageMetadata } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ lang: string }> };
@@ -13,12 +14,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { lang } = await params;
   const locale = toLocale(lang);
   const { meta } = await getFeaturesContent(locale);
-  return pageMetadata({
-    title: meta.title,
-    description: meta.description,
-    path: "/features",
-    locale,
-  });
+  return {
+    ...pageMetadata({
+      title: meta.title,
+      description: meta.description,
+      path: "/features",
+      locale,
+      ogTitle: meta.title,
+    }),
+    // The title already has the brand in it, so skip the "| MultiVariants" suffix.
+    title: { absolute: meta.title },
+  };
 }
 
 function buildJsonLd(locale: Locale, dict: Dictionary, t: FeaturesContent) {
@@ -27,11 +33,10 @@ function buildJsonLd(locale: Locale, dict: Dictionary, t: FeaturesContent) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      // Adds the feature list to the app described in the root layout (same
-      // @id), so its rating and price are only stated once.
+      // Repeats the root layout's app data in full (same @id), because
+      // validators check each block on its own.
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://multivariants.com/#app",
+        ...softwareAppSchema(dict),
         applicationSubCategory: "Shopify app",
         installUrl: "https://apps.shopify.com/multivariants",
         featureList: GROUPS.flatMap((g) => g.features.map((f) => t.features[f.id].name)),

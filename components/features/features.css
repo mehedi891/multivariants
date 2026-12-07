@@ -18,7 +18,7 @@
 /* Jump links stop below the header. Each target has its own offset here, instead of the homepage's shared one. */
 html:has(.mvh.mvf){scroll-padding-top:0}
 .mvh.mvf .fgroup{scroll-margin-top:calc(var(--top-h) + 8px)}
-.mvh.mvf .fblock,.mvh.mvf .feat{scroll-margin-top:calc(var(--top-h) + 20px)}
+.mvh.mvf .fblock,.mvh.mvf .feat,.mvh.mvf .uses,.mvh.mvf .rv{scroll-margin-top:calc(var(--top-h) + 20px)}
 
 /* Space between sections */
 .mvh.mvf .fhero{padding-bottom:40px}
@@ -30,7 +30,7 @@ html:has(.mvh.mvf){scroll-padding-top:0}
 .mvh.mvf #faq{padding-top:120px;padding-bottom:0}
 .mvh.mvf .rv{padding-top:0}
 @media (max-width:860px){
-.mvh.mvf #faq{padding-top:64px}
+.mvh.mvf #faq{padding-top:64px;scroll-margin-top:20px}
 }
 @media (max-width:680px){
 .mvh.mvf .fgroup{padding-bottom:96px}
