@@ -125,6 +125,7 @@ function buildJsonLd(dict: Dictionary) {
     },
     {
       "@type": "SoftwareApplication",
+      "@id": "https://multivariants.com/#app",
       name: dict.schemaApp.name,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Shopify",
@@ -142,7 +143,7 @@ function buildJsonLd(dict: Dictionary) {
       aggregateRating: {
         "@type": "AggregateRating",
         ratingValue: "5.0",
-        reviewCount: "355",
+        reviewCount: "377",
         bestRating: "5",
         worstRating: "1",
       },
@@ -171,7 +172,12 @@ export default async function RootLayout({
   const dict = await getDictionary(locale);
 
   return (
-    <html lang={localeMeta[locale].hreflang} className={inter.variable}>
+    <html
+      lang={localeMeta[locale].hreflang}
+      className={inter.variable}
+      // The dark pages scroll smoothly to #links; this keeps page changes instant.
+      data-scroll-behavior="smooth"
+    >
       <head>
         <script
           type="application/ld+json"

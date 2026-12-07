@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from "react";
 import type { HomeContent } from "@/i18n/content";
-import { appStoreUrl } from "./data";
+import { appStoreUrl, type Medium } from "./data";
 
 /**
  * Sticky install bar on phones. Appears once the hero has scrolled away and
  * steps aside over the live demo (so it never covers the form) and at the
  * closing call to action, which has its own buttons.
  */
-export default function MobileCta({ bar, cta }: { bar: HomeContent["mobileBar"]; cta: string }) {
+export default function MobileCta({ bar, cta, medium }: { bar: HomeContent["mobileBar"]; cta: string; medium?: Medium }) {
   const [pastHero, setPastHero] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
   const [overDemo, setOverDemo] = useState(false);
@@ -38,7 +38,7 @@ export default function MobileCta({ bar, cta }: { bar: HomeContent["mobileBar"];
         <b>{bar.title}</b>
         <small>{bar.sub}</small>
       </span>
-      <a className="btn" data-cta="sticky-mobile" href={appStoreUrl("sticky-mobile")} target="_blank" rel="noopener noreferrer" tabIndex={show ? 0 : -1}>
+      <a className="btn" data-cta="sticky-mobile" href={appStoreUrl("sticky-mobile", medium)} target="_blank" rel="noopener noreferrer" tabIndex={show ? 0 : -1}>
         {cta}
       </a>
     </div>

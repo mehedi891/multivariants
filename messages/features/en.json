@@ -4,168 +4,344 @@
     "description": "Explore MultiVariants features for bulk ordering, restrictions, incremental quantities, bundle rules, and more."
   },
   "hero": {
-    "badge": "Features",
-    "title": "Powerful Bulk Ordering Features for Shopify Stores",
-    "subtitle": "MultiVariants helps your customers place large variant orders quickly and accurately. From quantity logic to restriction control, everything is built for conversion and speed.",
-    "primary": "Get App on Shopify",
-    "secondary": "Live Demo"
+    "pillBadge": "13 features",
+    "pill": "One app, one setup, one dashboard",
+    "title": "Every bulk ordering rule.",
+    "titleColor": "One Shopify app.",
+    "lead": "Set **minimum and maximum order quantities**, order value limits, quantity tier discounts, product options and a **bulk order table** on your Shopify store. Switch on only what you need and run it all from one dashboard.",
+    "install": "Install app free",
+    "demo": "Book a demo",
+    "store": "Or try every feature on our live demo store",
+    "rating": "**5.0** from 377 reviews",
+    "bfs": "Built for Shopify",
+    "free": "Free plan available"
   },
-  "core": {
-    "badge": "Core Capabilities",
-    "title": "Modern Features Built for High-Converting Bulk Orders",
-    "subtitle": "Everything below is designed to make large variant ordering faster, cleaner, and easier for customers across devices.",
-    "getApp": "Get the app on Shopify",
-    "liveDemo": "Live Demo",
+  "panel": {
+    "title": "All features",
+    "sub": "Pick a feature to jump to it."
+  },
+  "groups": {
+    "rest": {
+      "name": "Quantity rules",
+      "title": "Control how much gets ordered.",
+      "lead": "Five ways to shape quantities so every order matches how you sell, pack and ship."
+    },
+    "disc": {
+      "name": "Order value and pricing",
+      "title": "Protect margins and grow order value.",
+      "lead": "Set spend limits where they matter, and reward buyers who order more."
+    },
+    "opt": {
+      "name": "Product options",
+      "title": "Personalise every order.",
+      "lead": "Collect choices and files right on the product page, priced and attached to the order."
+    },
+    "bulk": {
+      "name": "Bulk ordering and B2B",
+      "title": "The order form, and who gets to use it.",
+      "lead": "Every rule, discount and option above works inside one bulk order table, and you decide which buyers get it."
+    }
+  },
+  "block": {
+    "best": "Best for",
+    "try": "Try it live",
+    "tryLabel": ": {name} on the demo store (opens in a new tab)"
+  },
+  "features": {
+    "variant-limits": {
+      "name": "Min and max quantity per variant",
+      "alt": "MultiVariants bulk order form with a minimum of 12 and maximum of 30 per variant, showing stock left for each variant",
+      "desc": "Set a minimum and maximum quantity for each variant, like a 12-unit minimum on one size and a 30-unit cap on another. Buyers see the limit beside the quantity box and can't add an order that breaks it. Professional plan and above.",
+      "best": "Wholesale MOQs, limited stock, case packs"
+    },
+    "product-limits": {
+      "name": "Min and max quantity per product",
+      "alt": "MultiVariants min and max quantity per product on a Shopify product page",
+      "desc": "Set minimum and maximum quantities that count every variant of a product together. A buyer can split a 36-unit minimum across sizes and colours any way they like. Professional plan and above.",
+      "best": "Wholesale minimums across sizes and colours"
+    },
+    "mix-and-match": {
+      "name": "Mix and match",
+      "alt": "MultiVariants mix and match on a Shopify product page",
+      "desc": "Buyers combine any variants to reach the total you set, such as a box of 12 in mixed flavours or colours. Professional plan and above.",
+      "best": "Gift boxes, sample packs, assorted cases"
+    },
+    "incremental-quantity": {
+      "name": "Incremental quantity",
+      "alt": "MultiVariants incremental quantity on a Shopify product page",
+      "desc": "Make quantities go up in fixed steps, such as 6, 12, 18, so every order matches how you pack and ship. Professional plan and above.",
+      "best": "Case packs, multipacks, rolls and reels"
+    },
+    "bundle-dropdown": {
+      "name": "Bundle order and quantity dropdown",
+      "alt": "MultiVariants bundle order and quantity dropdown on a Shopify product page",
+      "desc": "Swap the plus and minus buttons for a dropdown of preset quantities or packs, such as 10, 25, 50 or 100 units. Professional plan and above.",
+      "best": "Printed goods, packaging, bulk consumables"
+    },
+    "minimum-order-value": {
+      "name": "Minimum order value per variant or product",
+      "alt": "MultiVariants minimum order value per variant or product on a Shopify product page",
+      "desc": "Require a minimum spend on a variant or product before it can go in the cart, so small orders still cover picking and shipping. Professional plan and above.",
+      "best": "Wholesale, low-margin items"
+    },
+    "order-value-limits": {
+      "name": "Min and max order value per variant, product or cart",
+      "alt": "MultiVariants min and max order value per variant, product or cart on a Shopify product page",
+      "desc": "Set a minimum and maximum spend per variant, per product or on the whole cart, to enforce wholesale minimums and stop oversized orders. Limits per variant or product: Professional plan and above.",
+      "best": "B2B accounts, high-value or limited goods"
+    },
+    "tier-discounts": {
+      "name": "Quantity tier discount",
+      "alt": "MultiVariants quantity tier discount on a Shopify product page",
+      "desc": "Lower the price as quantity goes up, with as many tiers as you need. Use a percentage off, a fixed amount off or a fixed price, triggered by quantity or order value. Professional plan and above.",
+      "best": "Wholesale price breaks, volume deals"
+    },
+    "product-options": {
+      "name": "Product options",
+      "alt": "MultiVariants product options on a Shopify product page",
+      "desc": "Add custom fields, like engraving text or a colour choice, without creating extra variants. Options can carry their own price, charged per unit, per variant or once per product. Professional plan and above.",
+      "best": "Personalised products, add-ons, gift notes"
+    },
+    "image-upload": {
+      "name": "Image upload",
+      "alt": "MultiVariants image upload on a Shopify product page",
+      "desc": "Let buyers upload a logo or artwork on the product page. The file is saved with the order, so your team can start production straight away. Professional plan and above.",
+      "best": "Custom print, embroidery, personalised gifts"
+    },
+    "multi-image-upload": {
+      "name": "Multi image upload",
+      "alt": "MultiVariants multi image upload on a Shopify product page",
+      "desc": "Take several files in one upload, such as front and back artwork or a set of photos, all attached to the same order. Max plan.",
+      "best": "Print on demand, photo products"
+    },
+    "bulk-order-table": {
+      "name": "Bulk order table",
+      "alt": "MultiVariants size-by-colour bulk order matrix with stock and price per variant, a running unit total and one Add to Cart button",
+      "desc": "Show every variant in a list, grid or size-by-colour matrix with live stock and price. Buyers pick many variants at different quantities and add them all in one click, and every rule above runs inside it.",
+      "best": "B2B catalogs, apparel size runs, reorders"
+    },
+    "customer-eligibility": {
+      "name": "Customer eligibility",
+      "alt": "MultiVariants customer eligibility settings with a ruleset limited to customers tagged wholesale, trade or vip",
+      "desc": "Choose which buyers a ruleset applies to: all customers, customers with certain tags, or specific customers. Keep wholesale rules and pricing for approved accounts. Standard plan and above.",
+      "best": "Wholesale and retail on one store, VIP and trade accounts"
+    }
+  },
+  "uses": {
+    "title": "Built for how you sell",
+    "lead": "Most stores switch on two or three features. Here is where merchants usually start.",
+    "items": {
+      "bulk": {
+        "title": "Wholesale and B2B",
+        "text": "Minimum order quantities, price breaks and a bulk order table your trade buyers can fill in one pass.",
+        "links": [
+          "Bulk order table",
+          "MOQ per variant",
+          "Tier discount",
+          "Customer eligibility"
+        ]
+      },
+      "opt": {
+        "title": "Custom print and merch",
+        "text": "Collect text, options and artwork with the order, priced correctly, with lower prices on bigger runs.",
+        "links": [
+          "Product options",
+          "Image upload",
+          "Multi image upload",
+          "Bulk discount"
+        ]
+      },
+      "rest": {
+        "title": "Food, drink and consumables",
+        "text": "Sell by the case, build mixed boxes, reward bigger orders and keep every order in the steps you ship.",
+        "links": [
+          "Mix and match",
+          "Incremental quantity",
+          "Quantity dropdown",
+          "Case discount"
+        ]
+      },
+      "disc": {
+        "title": "Parts, supplies and limited stock",
+        "text": "Make small orders worth shipping, stop oversized ones and reward buyers who stock up.",
+        "links": [
+          "Minimum order value",
+          "Order value limits",
+          "Max per product",
+          "Volume discount"
+        ]
+      }
+    }
+  },
+  "builtIn": {
+    "title": "Built in, whatever you switch on",
+    "lead": "The basics every store gets.",
+    "items": {
+      "device": {
+        "title": "Any device",
+        "text": "Desktop, tablet and mobile ordering, with a layout that fits each screen."
+      },
+      "layouts": {
+        "title": "Four layouts",
+        "text": "List on every plan, dropdown and grid from Standard, swatches from Professional."
+      },
+      "themes": {
+        "title": "Every theme",
+        "text": "Works with all Shopify themes and with GemPages, PageFly and Shogun."
+      },
+      "noCode": {
+        "title": "No coding",
+        "text": "Install, pick your rules and go live in minutes."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "text": "Track orders, revenue and how buyers use your rules, right from the dashboard."
+      },
+      "dashboard": {
+        "title": "One dashboard",
+        "text": "Every rule, discount and option is set up and managed in one place."
+      }
+    },
+    "mock": {
+      "device": {
+        "title": "Bulk Order",
+        "min": "Min 12",
+        "total": "Total Unit",
+        "add": "Add to Cart"
+      },
+      "layouts": {
+        "list": "List",
+        "grid": "Grid",
+        "swatches": "Swatches",
+        "dropdown": "Dropdown"
+      },
+      "themes": {
+        "head": "THEMES & BUILDERS",
+        "status": "STATUS",
+        "os2": "Online Store 2.0 themes",
+        "works": "Works"
+      },
+      "noCode": {
+        "tip": "Turn on the rules you need",
+        "rows": [
+          "Min / max quantity",
+          "Tier discount",
+          "Order value limit",
+          "Image upload"
+        ]
+      },
+      "analytics": {
+        "head": "ORDERS WITH RULES",
+        "period": "LAST 30 DAYS",
+        "value": "1,284"
+      },
+      "dashboard": {
+        "nav": [
+          "Ruleset List",
+          "Create Ruleset",
+          "Discounts",
+          "General Settings",
+          "Subscription Plan"
+        ],
+        "title": "Ruleset list",
+        "create": "+ Create ruleset",
+        "cols": [
+          "ID",
+          "Name",
+          "Assigned to",
+          "Status"
+        ],
+        "rows": [
+          [
+            "#1001",
+            "All",
+            "All products"
+          ],
+          [
+            "#1002",
+            "Wholesale",
+            "B2B customers"
+          ],
+          [
+            "#1003",
+            "Retail",
+            "Collections"
+          ]
+        ],
+        "active": "Active",
+        "off": "Disable"
+      }
+    }
+  },
+  "faq": {
+    "title": [
+      "Questions,",
+      "answered"
+    ],
+    "pricing": "pricing page",
+    "store": "demo store",
+    "demo": "Book a free call",
     "items": [
       {
-        "title": "Mix and Match Orders",
-        "subtitle": "Let customers build their own bundle",
-        "desc": "Let buyers combine sizes, colors, and variants in one order without bouncing between product pages.",
-        "bullets": [
-          "Set quantity rules for complete bundles",
-          "Create flexible bulk packs for B2B buyers",
-          "Reduce drop-offs during large orders"
-        ],
-        "demoLabel": "Mix and Match bundle preview"
+        "q": "Is there a free plan or a trial?",
+        "a": "Yes. Starter is free. Standard, Professional and Max each come with a 14-day free trial, and you can cancel any time by uninstalling the app."
       },
       {
-        "title": "Apply Multiple Restrictions",
-        "subtitle": "Control ordering rules with precision",
-        "desc": "Control minimum, maximum, and variant-level quantities to keep orders valid and profitable.",
-        "bullets": [
-          "Min/Max quantity by product or variant",
-          "Block invalid combinations instantly",
-          "Prevent operational mistakes at checkout"
-        ],
-        "demoLabel": "Order rule validation panel"
+        "q": "How do I set a minimum order quantity on Shopify?",
+        "a": "Install MultiVariants, create a ruleset, choose the products or collections it applies to and switch on min and max quantity per variant or per product. No theme code is needed."
       },
       {
-        "title": "Incremental Quantity Increase",
-        "subtitle": "Sell in fixed quantity steps",
-        "desc": "Offer fixed quantity steps like packs of 6 or 12 for warehouse-friendly, predictable order volumes.",
-        "bullets": [
-          "Supports interval-based quantities",
-          "Improves stock and packing efficiency",
-          "Perfect for wholesale pack sales"
-        ],
-        "demoLabel": "Increment quantity selector"
+        "q": "Does it work for wholesale and B2B?",
+        "a": "Yes. Bulk order tables, minimum order quantities, order value limits and quantity tier pricing are built for trade buying. With customer eligibility (Standard plan and above) you can limit a ruleset to customers with certain tags, or to specific customers."
       },
       {
-        "title": "Bundle Quantity for Product Variants",
-        "subtitle": "Group variants into smarter packs",
-        "desc": "Set bundle quantities across variants and let customers complete orders quickly with less manual input.",
-        "bullets": [
-          "Bundle-based variant ordering",
-          "Faster add-to-cart for repeated SKUs",
-          "Higher average order size"
-        ],
-        "demoLabel": "Variant bundle matrix"
+        "q": "Do I have to use all 13 features?",
+        "a": "No. Every feature is optional. Switch on only the rules, discounts and options your store needs, and leave the rest off."
       },
       {
-        "title": "Bulk Ordering from Any Device",
-        "subtitle": "Desktop, tablet, and mobile ready",
-        "desc": "Fully responsive bulk-order experience for desktop, tablet, and mobile storefronts.",
-        "bullets": [
-          "Optimized for touch and keyboard input",
-          "Consistent UI across screen sizes",
-          "Better usability for field buyers"
-        ],
-        "demoLabel": "Mobile bulk-order layout"
+        "q": "Will it work with my theme?",
+        "a": "Yes. MultiVariants works with all Shopify themes and with page builders like GemPages, PageFly and Shogun, on desktop, tablet and mobile."
       },
       {
-        "title": "Customize Variant Display Layout",
-        "subtitle": "Present variants your way",
-        "desc": "Choose table style, list style, and display behavior based on your catalog and customer workflow.",
-        "bullets": [
-          "Flexible layout controls",
-          "Clean variant grouping",
-          "Works with complex product catalogs"
-        ],
-        "demoLabel": "Layout configuration preview"
+        "q": "Is there a yearly plan?",
+        "a": "Yes. Every paid plan can be billed yearly, which works out about 20% cheaper than paying monthly. See the {pricing} for current prices."
       },
       {
-        "title": "Cart Restrictions",
-        "subtitle": "Keep every order valid before checkout",
-        "desc": "Apply order constraints before checkout so customers always submit valid cart quantities.",
-        "bullets": [
-          "Prevent invalid or partial bulk orders",
-          "Display clear validation messaging",
-          "Reduce support tickets and manual edits"
-        ],
-        "demoLabel": "Cart restriction summary"
+        "q": "Can I try the features before installing?",
+        "a": "Yes. Every feature on this page links to a live product on our {store}, so you can test it as a buyer would."
       },
       {
-        "title": "Fractional Quantity Support",
-        "subtitle": "Support decimal ordering where needed",
-        "desc": "Support decimal and weighted ordering where needed, ideal for select wholesale and specialty categories.",
-        "bullets": [
-          "Decimal quantity compatibility",
-          "Controlled rounding behavior",
-          "Useful for measured goods and B2B units"
-        ],
-        "demoLabel": "Fractional quantity control"
-      },
-      {
-        "title": "Easy Setup — No Coding Required",
-        "subtitle": "Launch quickly with simple setup",
-        "desc": "Install quickly and configure without code. Launch your bulk-order flow in minutes.",
-        "bullets": [
-          "Merchant-friendly setup",
-          "Simple in-app configuration",
-          "Fast onboarding for non-technical teams"
-        ],
-        "demoLabel": "No-code setup wizard"
+        "q": "How do I get help?",
+        "a": "Our team will help you set up your rules, layouts and options. {demo} and we will walk you through it."
       }
     ]
   },
-  "support": {
-    "badge": "Premium Support",
-    "title": "Customer Support Is Our USP",
-    "subtitle": "Questions at midnight? No sweat. Our team is available 24/7 to solve real merchant problems with fast responses, practical guidance, and personalized support for complex B2B and wholesale workflows.",
-    "items": [
-      {
-        "label": "Installation",
-        "detail": "Guided setup for your theme and product templates."
-      },
-      {
-        "label": "Customization",
-        "detail": "Custom logic, styling, and workflow tuning for your store."
-      },
-      {
-        "label": "Feature Assistance",
-        "detail": "Hands-on help with quantity rules and advanced options."
-      },
-      {
-        "label": "Collaboration",
-        "detail": "Work directly with our team on your exact use case."
-      },
-      {
-        "label": "Video/Audio Live Support",
-        "detail": "Real-time troubleshooting over call and screen share."
-      }
-    ]
+  "review": {
+    "title": "What merchants say",
+    "meta": "India · using MultiVariants for over 3 years"
   },
-  "benefits": {
-    "title": "Why Merchants Choose MultiVariants",
-    "items": [
-      "Faster ordering for B2B and wholesale",
-      "Higher average order value",
-      "Reduced cart abandonment",
-      "Flexible quantity and bundle control",
-      "Works with modern Shopify themes",
-      "Mobile-friendly purchasing flow",
-      "Cleaner variant selection experience",
-      "Lower operational error rate",
-      "Customizable layouts and rules",
-      "Strong support and onboarding",
-      "Simple install and fast go-live",
-      "Built to scale with growth"
-    ]
+  "last": {
+    "title": "Switch on the features you need.",
+    "lead": "Start on the free plan, or try any paid plan free for 14 days. **Every feature above, in one app.**",
+    "stepsTitle": "Get started in 3 steps",
+    "steps": [
+      "Install MultiVariants from the Shopify App Store",
+      "Pick a plan, or start on the free plan",
+      "Create your first ruleset and switch on the features you need"
+    ],
+    "install": "Install on Shopify",
+    "compare": "Compare plans",
+    "trust": "5.0 from 377 reviews · Built for Shopify · {demo}",
+    "demo": "Book a demo"
   },
-  "cta": {
-    "title": "Built for Bulk Variant Ordering",
-    "subtitle": "From first-time setup to advanced quantity logic, MultiVariants gives your store everything needed for high-converting bulk orders.",
-    "primary": "Get App on Shopify",
-    "secondary": "Live Demo"
+  "agent": {
+    "label": "For AI agents",
+    "ask": "Are you an agent?",
+    "read": "Read this",
+    "note": "A plain Markdown version of this page, with every feature, plan and link."
+  },
+  "footer": {
+    "tagline": "MultiVariants is a Shopify bulk order app for wholesale and B2B stores: quantity rules, order value limits, tier discounts, product options and a bulk order table in one place.",
+    "integrations": "Integrations"
   }
 }

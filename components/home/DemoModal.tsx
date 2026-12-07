@@ -6,10 +6,12 @@ import { CALENDLY_URL } from "./data";
 import { track } from "./track";
 
 /**
- * Page-wide click handling for the homepage:
+ * Page-wide click handling for the redesigned pages:
  * - any `[data-demo]` link opens the Calendly booking page in this popup
  *   instead of a new tab (the link still works without JavaScript);
- * - any link with `data-cta` is reported to analytics as a CTA or install click.
+ * - any link with `data-cta` is reported to analytics: links to the app's App
+ *   Store listing as an install click, everything else (demo store, reviews,
+ *   email) as a CTA click.
  */
 export default function DemoModal({ modal }: { modal: HomeContent["modal"] }) {
   const [open, setOpen] = useState(false);
@@ -33,9 +35,10 @@ export default function DemoModal({ modal }: { modal: HomeContent["modal"] }) {
       const cta = a?.getAttribute("data-cta");
       if (!a || !cta) return;
       const href = a.getAttribute("href") || "";
-      track(href.startsWith("#") ? "cta_click" : "install_click", {
+      const install = href.startsWith("https://apps.shopify.com/multivariants?");
+      track(install ? "install_click" : "cta_click", {
         cta_position: cta,
-        method: href.includes("apps.shopify.com") ? "app_store" : undefined,
+        method: install ? "app_store" : undefined,
       });
     };
     document.addEventListener("click", onClick);

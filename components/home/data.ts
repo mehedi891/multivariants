@@ -11,9 +11,12 @@ export const TOOLS: Tool[] = ["rest", "disc", "opt", "bulk"];
 export const CALENDLY_URL = "https://calendly.com/efolisupport";
 export const REVIEWS_URL = "https://apps.shopify.com/multivariants/reviews";
 
-/** Shopify App Store link, tagged with where on the homepage it was clicked. */
-export function appStoreUrl(content: string): string {
-  return `https://apps.shopify.com/multivariants?ref=efolillc&utm_source=multivariants&utm_medium=homepage&utm_content=${content}`;
+/** The page an App Store link sits on (its `utm_medium`). */
+export type Medium = "homepage" | "features";
+
+/** Shopify App Store link, tagged with the page and where on it the link was clicked. */
+export function appStoreUrl(content: string, medium: Medium = "homepage"): string {
+  return `https://apps.shopify.com/multivariants?ref=efolillc&utm_source=multivariants&utm_medium=${medium}&utm_content=${content}`;
 }
 
 /** Setup guides linked from the live demo, one per tab. */

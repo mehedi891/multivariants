@@ -38,10 +38,15 @@ export default function HomeFooter({
   locale,
   dict,
   a11y,
+  tagline,
+  integrations,
 }: {
   locale: Locale;
   dict: Dictionary;
   a11y: HomeContent["a11y"];
+  /** Page-specific wording; the site-wide footer copy when left out. */
+  tagline?: string;
+  integrations?: string;
 }) {
   const f = dict.footer;
   const href = (path: string) => localizePath(path, locale);
@@ -54,7 +59,7 @@ export default function HomeFooter({
               <span className="logo" aria-hidden="true" />
               MultiVariants
             </Link>
-            <p className="foot-blurb">{f.tagline}</p>
+            <p className="foot-blurb">{tagline ?? f.tagline}</p>
             <div className="foot-soc">
               {SOCIALS.map((s) => (
                 <a key={s.label} href={s.href} {...ext} aria-label={s.label}>
@@ -81,7 +86,7 @@ export default function HomeFooter({
             <Link href={href("/privacy-policy")}>{dict.nav.privacy}</Link>
           </nav>
           <nav className="foot-col" aria-labelledby="fh-int">
-            <h3 id="fh-int">{f.integration}</h3>
+            <h3 id="fh-int">{integrations ?? f.integration}</h3>
             <a href="https://discountray.com/" {...ext}>
               Discount Ray
             </a>

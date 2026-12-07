@@ -4,168 +4,344 @@
     "description": "Conheça os recursos do MultiVariants para pedidos em massa, restrições, quantidades incrementais, regras de pacote e muito mais."
   },
   "hero": {
-    "badge": "Recursos",
-    "title": "Recursos poderosos de pedido em massa para lojas Shopify",
-    "subtitle": "O MultiVariants ajuda seus clientes a fazer grandes pedidos de variantes com rapidez e precisão. Da lógica de quantidade ao controle de restrições, tudo foi feito para converter e agilizar.",
-    "primary": "Instalar na Shopify",
-    "secondary": "Demonstração ao vivo"
+    "pillBadge": "13 recursos",
+    "pill": "Um app, uma configuração, um painel",
+    "title": "Toda regra de pedido em massa.",
+    "titleColor": "Um só app Shopify.",
+    "lead": "Defina **quantidades mínimas e máximas de pedido**, limites de valor, descontos por faixa de quantidade, opções de produto e uma **tabela de pedido em massa** na sua loja Shopify. Ative só o que precisa e gerencie tudo em um único painel.",
+    "install": "Instalar o app grátis",
+    "demo": "Agendar uma demonstração",
+    "store": "Ou teste todos os recursos na nossa loja demo",
+    "rating": "**5,0** em 377 avaliações",
+    "bfs": "Built for Shopify",
+    "free": "Plano gratuito disponível"
   },
-  "core": {
-    "badge": "Principais recursos",
-    "title": "Recursos modernos feitos para pedidos em massa que convertem",
-    "subtitle": "Tudo abaixo foi pensado para tornar o pedido de muitas variantes mais rápido, mais limpo e mais fácil em qualquer dispositivo.",
-    "getApp": "Instalar o app na Shopify",
-    "liveDemo": "Demonstração ao vivo",
+  "panel": {
+    "title": "Todos os recursos",
+    "sub": "Escolha um recurso para ir direto até ele."
+  },
+  "groups": {
+    "rest": {
+      "name": "Regras de quantidade",
+      "title": "Controle quanto é pedido.",
+      "lead": "Cinco formas de ajustar as quantidades para que cada pedido combine com o jeito que você vende, embala e envia."
+    },
+    "disc": {
+      "name": "Valor e preços",
+      "title": "Proteja margens e aumente o valor dos pedidos.",
+      "lead": "Defina limites de gasto onde importa e recompense quem compra mais."
+    },
+    "opt": {
+      "name": "Opções de produto",
+      "title": "Personalize cada pedido.",
+      "lead": "Receba escolhas e arquivos direto na página do produto, com preço definido e anexados ao pedido."
+    },
+    "bulk": {
+      "name": "Pedidos em massa e B2B",
+      "title": "O formulário de pedido, e quem pode usá-lo.",
+      "lead": "Todas as regras, descontos e opções acima funcionam em uma única tabela de pedido em massa, e você decide quais compradores têm acesso."
+    }
+  },
+  "block": {
+    "best": "Ideal para",
+    "try": "Testar ao vivo",
+    "tryLabel": ": {name} na loja demo (abre em uma nova aba)"
+  },
+  "features": {
+    "variant-limits": {
+      "name": "Quantidade mín. e máx. por variante",
+      "alt": "Formulário de pedido em massa da MultiVariants com mínimo de 12 e máximo de 30 por variante, mostrando o estoque de cada variante",
+      "desc": "Defina uma quantidade mínima e máxima para cada variante, como um mínimo de 12 unidades em um tamanho e um limite de 30 em outro. O comprador vê o limite ao lado do campo de quantidade e não consegue adicionar um pedido fora da regra. Plano Professional ou superior.",
+      "best": "Mínimos de atacado, estoque limitado, caixas fechadas"
+    },
+    "product-limits": {
+      "name": "Quantidade mín. e máx. por produto",
+      "alt": "Quantidade mínima e máxima por produto da MultiVariants em uma página de produto Shopify",
+      "desc": "Defina quantidades mínimas e máximas que somam todas as variantes de um produto. O comprador pode dividir um mínimo de 36 unidades entre tamanhos e cores como quiser. Plano Professional ou superior.",
+      "best": "Mínimos de atacado somando tamanhos e cores"
+    },
+    "mix-and-match": {
+      "name": "Mix and match",
+      "alt": "Mix and match da MultiVariants em uma página de produto Shopify",
+      "desc": "O comprador combina quaisquer variantes até chegar ao total que você definiu, como uma caixa de 12 com sabores ou cores variados. Plano Professional ou superior.",
+      "best": "Caixas de presente, kits de amostra, caixas sortidas"
+    },
+    "incremental-quantity": {
+      "name": "Quantidade incremental",
+      "alt": "Quantidade incremental da MultiVariants em uma página de produto Shopify",
+      "desc": "Faça as quantidades subirem em passos fixos, como 6, 12, 18, para que cada pedido combine com o jeito que você embala e envia. Plano Professional ou superior.",
+      "best": "Caixas fechadas, multipacks, rolos e bobinas"
+    },
+    "bundle-dropdown": {
+      "name": "Pacotes e lista de quantidades",
+      "alt": "Pacotes e lista suspensa de quantidades da MultiVariants em uma página de produto Shopify",
+      "desc": "Troque os botões de mais e menos por uma lista suspensa com quantidades ou pacotes prontos, como 10, 25, 50 ou 100 unidades. Plano Professional ou superior.",
+      "best": "Impressos, embalagens, consumíveis em volume"
+    },
+    "minimum-order-value": {
+      "name": "Valor mínimo por variante ou produto",
+      "alt": "Valor mínimo de pedido por variante ou produto da MultiVariants em uma página de produto Shopify",
+      "desc": "Exija um gasto mínimo em uma variante ou produto antes de ir para o carrinho, para que pedidos pequenos ainda cubram a separação e o envio. Plano Professional ou superior.",
+      "best": "Atacado, itens de margem baixa"
+    },
+    "order-value-limits": {
+      "name": "Valor mín. e máx. por variante, produto ou carrinho",
+      "alt": "Valor mínimo e máximo por variante, produto ou carrinho da MultiVariants em uma página de produto Shopify",
+      "desc": "Defina um gasto mínimo e máximo por variante, por produto ou no carrinho inteiro, para garantir os mínimos de atacado e evitar pedidos grandes demais. Limites por variante ou produto: plano Professional ou superior.",
+      "best": "Contas B2B, itens de alto valor ou limitados"
+    },
+    "tier-discounts": {
+      "name": "Desconto por faixa de quantidade",
+      "alt": "Desconto por faixa de quantidade da MultiVariants em uma página de produto Shopify",
+      "desc": "Reduza o preço conforme a quantidade aumenta, com quantas faixas precisar. Use um percentual, um valor fixo de desconto ou um preço fixo, acionado pela quantidade ou pelo valor do pedido. Plano Professional ou superior.",
+      "best": "Preços de atacado, ofertas por volume"
+    },
+    "product-options": {
+      "name": "Opções de produto",
+      "alt": "Opções de produto da MultiVariants em uma página de produto Shopify",
+      "desc": "Adicione campos personalizados, como um texto para gravação ou a escolha de uma cor, sem criar variantes extras. As opções podem ter preço próprio, cobrado por unidade, por variante ou uma vez por produto. Plano Professional ou superior.",
+      "best": "Produtos personalizados, adicionais, mensagens de presente"
+    },
+    "image-upload": {
+      "name": "Upload de imagem",
+      "alt": "Upload de imagem da MultiVariants em uma página de produto Shopify",
+      "desc": "Deixe o comprador enviar um logo ou uma arte na página do produto. O arquivo fica salvo com o pedido, e sua equipe já pode começar a produção. Plano Professional ou superior.",
+      "best": "Estampas, bordados, presentes personalizados"
+    },
+    "multi-image-upload": {
+      "name": "Upload de várias imagens",
+      "alt": "Upload de várias imagens da MultiVariants em uma página de produto Shopify",
+      "desc": "Receba vários arquivos em um só envio, como a arte da frente e das costas ou um conjunto de fotos, todos anexados ao mesmo pedido. Plano Max.",
+      "best": "Impressão sob demanda, produtos com foto"
+    },
+    "bulk-order-table": {
+      "name": "Tabela de pedido em massa",
+      "alt": "Matriz de pedido em massa da MultiVariants por tamanho e cor, com estoque e preço por variante, total de unidades e um único botão de adicionar ao carrinho",
+      "desc": "Mostre todas as variantes em lista, grade ou matriz de tamanho por cor, com estoque e preço ao vivo. O comprador escolhe várias variantes em quantidades diferentes e adiciona tudo com um clique, e todas as regras acima funcionam ali dentro.",
+      "best": "Catálogos B2B, grades de tamanhos, recompras"
+    },
+    "customer-eligibility": {
+      "name": "Elegibilidade de clientes",
+      "alt": "Configurações de elegibilidade de clientes da MultiVariants com um conjunto de regras limitado a clientes com as tags wholesale, trade ou vip",
+      "desc": "Escolha a quais compradores um conjunto de regras se aplica: todos os clientes, clientes com certas tags ou clientes específicos. Mantenha regras e preços de atacado só para contas aprovadas. Plano Standard e superiores.",
+      "best": "Atacado e varejo na mesma loja, contas VIP e de revenda"
+    }
+  },
+  "uses": {
+    "title": "Feito para o jeito que você vende",
+    "lead": "A maioria das lojas ativa dois ou três recursos. Veja por onde os lojistas costumam começar.",
+    "items": {
+      "bulk": {
+        "title": "Atacado e B2B",
+        "text": "Quantidades mínimas, preços por volume e uma tabela que seus revendedores preenchem de uma vez.",
+        "links": [
+          "Tabela de pedido",
+          "Mínimo por variante",
+          "Desconto por faixa",
+          "Elegibilidade"
+        ]
+      },
+      "opt": {
+        "title": "Estampas e brindes",
+        "text": "Receba textos, opções e artes com o pedido, com o preço certo e valores menores em tiragens maiores.",
+        "links": [
+          "Opções de produto",
+          "Upload de imagem",
+          "Várias imagens",
+          "Desconto em massa"
+        ]
+      },
+      "rest": {
+        "title": "Alimentos, bebidas e consumíveis",
+        "text": "Venda por caixa, monte caixas mistas e mantenha cada pedido nos passos em que você envia.",
+        "links": [
+          "Mix and match",
+          "Incremental",
+          "Lista de quantidades",
+          "Desconto por caixa"
+        ]
+      },
+      "disc": {
+        "title": "Peças, suprimentos e estoque limitado",
+        "text": "Faça pedidos pequenos valerem o envio, evite os grandes demais e premie quem faz estoque.",
+        "links": [
+          "Valor mínimo",
+          "Limites de valor",
+          "Máx. por produto",
+          "Desconto por volume"
+        ]
+      }
+    }
+  },
+  "builtIn": {
+    "title": "Incluso, seja qual for o recurso",
+    "lead": "O básico que toda loja recebe.",
+    "items": {
+      "device": {
+        "title": "Qualquer dispositivo",
+        "text": "Pedidos no computador, tablet e celular, com um layout que se ajusta a cada tela."
+      },
+      "layouts": {
+        "title": "Quatro layouts",
+        "text": "Lista em todos os planos, lista suspensa e grade a partir do Standard, amostras a partir do Professional."
+      },
+      "themes": {
+        "title": "Todos os temas",
+        "text": "Funciona com todos os temas Shopify e com GemPages, PageFly e Shogun."
+      },
+      "noCode": {
+        "title": "Sem código",
+        "text": "Instale, escolha suas regras e publique em minutos."
+      },
+      "analytics": {
+        "title": "Análises",
+        "text": "Acompanhe pedidos, receita e como os compradores usam suas regras, direto no painel."
+      },
+      "dashboard": {
+        "title": "Um só painel",
+        "text": "Cada regra, desconto e opção é configurado e gerenciado em um só lugar."
+      }
+    },
+    "mock": {
+      "device": {
+        "title": "Pedido",
+        "min": "Mín. 12",
+        "total": "Unidades",
+        "add": "Adicionar"
+      },
+      "layouts": {
+        "list": "Lista",
+        "grid": "Grade",
+        "swatches": "Amostras",
+        "dropdown": "Suspensa"
+      },
+      "themes": {
+        "head": "TEMAS E CONSTRUTORES",
+        "status": "STATUS",
+        "os2": "Temas Online Store 2.0",
+        "works": "Funciona"
+      },
+      "noCode": {
+        "tip": "Ative as regras de que precisa",
+        "rows": [
+          "Quantidade mín. / máx.",
+          "Desconto por faixa",
+          "Limite de valor",
+          "Upload de imagem"
+        ]
+      },
+      "analytics": {
+        "head": "PEDIDOS COM REGRAS",
+        "period": "ÚLTIMOS 30 DIAS",
+        "value": "1.284"
+      },
+      "dashboard": {
+        "nav": [
+          "Regras",
+          "Criar regras",
+          "Descontos",
+          "Configurações",
+          "Assinatura"
+        ],
+        "title": "Regras",
+        "create": "+ Criar regras",
+        "cols": [
+          "ID",
+          "Nome",
+          "Aplicado a",
+          "Status"
+        ],
+        "rows": [
+          [
+            "#1001",
+            "Todos",
+            "Produtos"
+          ],
+          [
+            "#1002",
+            "Atacado",
+            "Clientes B2B"
+          ],
+          [
+            "#1003",
+            "Varejo",
+            "Coleções"
+          ]
+        ],
+        "active": "Ativo",
+        "off": "Inativo"
+      }
+    }
+  },
+  "faq": {
+    "title": [
+      "Perguntas,",
+      "respondidas"
+    ],
+    "pricing": "página de preços",
+    "store": "loja demo",
+    "demo": "Agende uma conversa gratuita",
     "items": [
       {
-        "title": "Pedidos Mix and Match",
-        "subtitle": "Deixe o cliente montar o próprio kit",
-        "desc": "Permita que o comprador combine tamanhos, cores e variantes em um único pedido, sem ficar pulando de página em página.",
-        "bullets": [
-          "Defina regras de quantidade para kits completos",
-          "Crie pacotes flexíveis para compradores B2B",
-          "Reduza desistências em pedidos grandes"
-        ],
-        "demoLabel": "Prévia do kit Mix and Match"
+        "q": "Existe plano gratuito ou teste?",
+        "a": "Sim. O Starter é gratuito. Standard, Professional e Max vêm com um teste grátis de 14 dias, e você pode cancelar a qualquer momento desinstalando o app."
       },
       {
-        "title": "Aplique várias restrições",
-        "subtitle": "Controle as regras de pedido com precisão",
-        "desc": "Controle quantidades mínimas, máximas e por variante para manter os pedidos válidos e rentáveis.",
-        "bullets": [
-          "Quantidade mín./máx. por produto ou variante",
-          "Bloqueie combinações inválidas na hora",
-          "Evite erros operacionais no checkout"
-        ],
-        "demoLabel": "Painel de validação de regras de pedido"
+        "q": "Como defino uma quantidade mínima de pedido na Shopify?",
+        "a": "Instale a MultiVariants, crie um conjunto de regras, escolha os produtos ou coleções em que ele se aplica e ative a quantidade mínima e máxima por variante ou por produto. Não é preciso mexer no código do tema."
       },
       {
-        "title": "Aumento de quantidade incremental",
-        "subtitle": "Venda em passos fixos de quantidade",
-        "desc": "Ofereça passos fixos, como pacotes de 6 ou 12, para volumes de pedido previsíveis e fáceis de separar no estoque.",
-        "bullets": [
-          "Suporta quantidades por intervalo",
-          "Melhora a eficiência de estoque e embalagem",
-          "Perfeito para venda de pacotes no atacado"
-        ],
-        "demoLabel": "Seletor de quantidade incremental"
+        "q": "Funciona para atacado e B2B?",
+        "a": "Sim. Tabelas de pedido em massa, quantidades mínimas, limites de valor e preços por faixa de quantidade são feitos para compras de atacado. Com a elegibilidade de clientes (plano Standard e superiores), você pode limitar um conjunto de regras a clientes com certas tags ou a clientes específicos."
       },
       {
-        "title": "Quantidade em pacote para variantes",
-        "subtitle": "Agrupe variantes em pacotes inteligentes",
-        "desc": "Defina quantidades de pacote entre variantes e deixe o cliente concluir o pedido rapidamente, com menos digitação.",
-        "bullets": [
-          "Pedido de variantes por pacote",
-          "Adição ao carrinho mais rápida para SKUs repetidos",
-          "Pedidos de maior valor médio"
-        ],
-        "demoLabel": "Matriz de pacotes de variantes"
+        "q": "Preciso usar todos os 13 recursos?",
+        "a": "Não. Todos os recursos são opcionais. Ative só as regras, descontos e opções de que sua loja precisa e deixe o resto desligado."
       },
       {
-        "title": "Pedido em massa em qualquer dispositivo",
-        "subtitle": "Pronto para desktop, tablet e celular",
-        "desc": "Experiência de pedido em massa totalmente responsiva para vitrines em desktop, tablet e celular.",
-        "bullets": [
-          "Otimizado para toque e teclado",
-          "Interface consistente em qualquer tela",
-          "Mais praticidade para compradores em campo"
-        ],
-        "demoLabel": "Layout de pedido em massa no celular"
+        "q": "Funciona com o meu tema?",
+        "a": "Sim. A MultiVariants funciona com todos os temas Shopify e com construtores de páginas como GemPages, PageFly e Shogun, no computador, tablet e celular."
       },
       {
-        "title": "Personalize o layout das variantes",
-        "subtitle": "Apresente as variantes do seu jeito",
-        "desc": "Escolha o estilo de tabela, de lista e o comportamento de exibição conforme seu catálogo e o fluxo dos seus clientes.",
-        "bullets": [
-          "Controles flexíveis de layout",
-          "Agrupamento limpo de variantes",
-          "Funciona com catálogos complexos"
-        ],
-        "demoLabel": "Prévia da configuração de layout"
+        "q": "Existe plano anual?",
+        "a": "Sim. Todos os planos pagos podem ser cobrados anualmente, o que sai cerca de 20% mais barato do que pagar por mês. Veja os preços atuais na {pricing}."
       },
       {
-        "title": "Restrições de carrinho",
-        "subtitle": "Mantenha todo pedido válido antes do checkout",
-        "desc": "Aplique restrições antes do checkout para que o cliente sempre envie quantidades válidas no carrinho.",
-        "bullets": [
-          "Evite pedidos em massa inválidos ou incompletos",
-          "Exiba mensagens de validação claras",
-          "Reduza chamados de suporte e ajustes manuais"
-        ],
-        "demoLabel": "Resumo das restrições de carrinho"
+        "q": "Posso testar os recursos antes de instalar?",
+        "a": "Sim. Cada recurso desta página tem um link para um produto real na nossa {store}, para você testar como um comprador faria."
       },
       {
-        "title": "Suporte a quantidade fracionada",
-        "subtitle": "Aceite pedidos com decimais quando precisar",
-        "desc": "Aceite quantidades decimais e por peso quando necessário — ideal para determinadas categorias de atacado e nichos específicos.",
-        "bullets": [
-          "Compatível com quantidades decimais",
-          "Comportamento de arredondamento controlado",
-          "Útil para produtos medidos e unidades B2B"
-        ],
-        "demoLabel": "Controle de quantidade fracionada"
-      },
-      {
-        "title": "Configuração fácil — sem programar",
-        "subtitle": "Coloque no ar rápido, com configuração simples",
-        "desc": "Instale rapidamente e configure sem código. Coloque seu fluxo de pedido em massa no ar em minutos.",
-        "bullets": [
-          "Configuração pensada para o lojista",
-          "Ajustes simples dentro do app",
-          "Integração rápida para times não técnicos"
-        ],
-        "demoLabel": "Assistente de configuração sem código"
+        "q": "Como consigo ajuda?",
+        "a": "Nossa equipe ajuda você a configurar suas regras, layouts e opções. {demo} e mostramos o passo a passo."
       }
     ]
   },
-  "support": {
-    "badge": "Suporte premium",
-    "title": "Nosso diferencial é o atendimento",
-    "subtitle": "Dúvida de madrugada? Sem problema. Nosso time está disponível 24/7 para resolver problemas reais de lojistas, com respostas rápidas, orientação prática e suporte personalizado para fluxos complexos de B2B e atacado.",
-    "items": [
-      {
-        "label": "Instalação",
-        "detail": "Configuração guiada para o seu tema e seus modelos de produto."
-      },
-      {
-        "label": "Personalização",
-        "detail": "Lógica, estilo e ajustes de fluxo sob medida para a sua loja."
-      },
-      {
-        "label": "Ajuda com recursos",
-        "detail": "Apoio prático com regras de quantidade e opções avançadas."
-      },
-      {
-        "label": "Colaboração",
-        "detail": "Trabalhe diretamente com nosso time no seu caso de uso."
-      },
-      {
-        "label": "Suporte ao vivo por vídeo/áudio",
-        "detail": "Resolução em tempo real por chamada e compartilhamento de tela."
-      }
-    ]
+  "review": {
+    "title": "O que dizem os lojistas",
+    "meta": "Índia · usa a MultiVariants há mais de 3 anos"
   },
-  "benefits": {
-    "title": "Por que os lojistas escolhem o MultiVariants",
-    "items": [
-      "Pedidos mais rápidos para B2B e atacado",
-      "Ticket médio mais alto",
-      "Menos abandono de carrinho",
-      "Controle flexível de quantidade e pacotes",
-      "Funciona com temas Shopify modernos",
-      "Fluxo de compra adaptado ao celular",
-      "Seleção de variantes mais organizada",
-      "Menos erros operacionais",
-      "Layouts e regras personalizáveis",
-      "Suporte e integração de primeira",
-      "Instalação simples e entrada no ar rápida",
-      "Feito para crescer junto com você"
-    ]
+  "last": {
+    "title": "Ative os recursos de que você precisa.",
+    "lead": "Comece no plano gratuito ou teste qualquer plano pago grátis por 14 dias. **Todos os recursos acima, em um só app.**",
+    "stepsTitle": "Comece em 3 passos",
+    "steps": [
+      "Instale a MultiVariants pela Shopify App Store",
+      "Escolha um plano ou comece no plano gratuito",
+      "Crie seu primeiro conjunto de regras e ative os recursos de que precisa"
+    ],
+    "install": "Instalar na Shopify",
+    "compare": "Comparar planos",
+    "trust": "5,0 em 377 avaliações · Built for Shopify · {demo}",
+    "demo": "Agendar uma demonstração"
   },
-  "cta": {
-    "title": "Feito para pedidos em massa de variantes",
-    "subtitle": "Da primeira configuração à lógica avançada de quantidade, o MultiVariants dá à sua loja tudo o que ela precisa para pedidos em massa que convertem.",
-    "primary": "Instalar na Shopify",
-    "secondary": "Demonstração ao vivo"
+  "agent": {
+    "label": "Para agentes de IA",
+    "ask": "Você é um agente?",
+    "read": "Leia isto",
+    "note": "Uma versão em Markdown desta página (em inglês), com todos os recursos, planos e links."
+  },
+  "footer": {
+    "tagline": "A MultiVariants é um app Shopify de pedidos em massa para lojas de atacado e B2B: regras de quantidade, limites de valor, descontos por faixa, opções de produto e uma tabela de pedido em massa em um só lugar.",
+    "integrations": "Integrações"
   }
 }

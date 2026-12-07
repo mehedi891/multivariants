@@ -5,7 +5,7 @@ import { useEffect, useState, type FocusEvent, type MouseEvent as ReactMouseEven
 import { localeMeta, locales, localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { HomeContent } from "@/i18n/content";
-import { CALENDLY_URL, appStoreUrl } from "./data";
+import { CALENDLY_URL, appStoreUrl, type Medium } from "./data";
 
 type Menu = "res" | "lang";
 
@@ -17,6 +17,7 @@ const RESOURCES = [
 ] as const;
 
 const MAIN = [
+  { key: "home", path: "/" },
   { key: "features", path: "/features" },
   { key: "pricing", path: "/pricing" },
   { key: "clients", path: "/clients-showcase" },
@@ -68,18 +69,23 @@ function Dropdown({
   );
 }
 
-/** The homepage's dark header: nav, Resources and language menus, mobile menu. */
+/** The dark header of the redesigned pages: nav, Resources and language menus, mobile menu. */
 export default function HomeHeader({
   locale,
   dict,
   labels,
   a11y,
+  path = "/",
+  medium,
 }: {
   locale: Locale;
   dict: Pick<Dictionary, "nav" | "cta" | "common" | "langSwitcher">;
   /** Short button labels for the desktop bar (the mobile menu has room for the full ones). */
   labels: HomeContent["header"];
   a11y: HomeContent["a11y"];
+  /** The page this header is on, without the locale prefix. */
+  path?: string;
+  medium?: Medium;
 }) {
   const [menu, setMenu] = useState<Menu | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -123,7 +129,7 @@ export default function HomeHeader({
   const langLinks = locales.map((l) => (
     <Link
       key={l}
-      href={localizePath("/", l)}
+      href={localizePath(path, l)}
       lang={localeMeta[l].hreflang}
       hrefLang={localeMeta[l].hreflang}
       aria-current={l === locale ? "true" : undefined}
@@ -140,11 +146,8 @@ export default function HomeHeader({
           MultiVariants
         </Link>
         <nav className="top-nav" aria-label={a11y.mainNav}>
-          <Link href={href("/")} aria-current="page">
-            {dict.nav.home}
-          </Link>
           {MAIN.map((l) => (
-            <Link key={l.key} href={href(l.path)}>
+            <Link key={l.key} href={href(l.path)} aria-current={l.path === path ? "page" : undefined}>
               {dict.nav[l.key]}
             </Link>
           ))}
@@ -171,7 +174,7 @@ export default function HomeHeader({
           <a className="btn btn--sm btn--ghost top-demo" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" data-demo="" data-cta="nav-demo">
             {labels.demo}
           </a>
-          <a className="btn btn--sm" href={appStoreUrl("nav")} target="_blank" rel="noopener noreferrer" data-cta="nav-install">
+          <a className="btn btn--sm" href={appStoreUrl("nav", medium)} target="_blank" rel="noopener noreferrer" data-cta="nav-install">
             {labels.install}
             <span className="vh">{a11y.newTabAppStore}</span>
           </a>
@@ -189,11 +192,8 @@ export default function HomeHeader({
       </div>
       <nav className="mnav" id="mnav" aria-label={a11y.mobileNav} hidden={!mobileOpen} onClick={closeMobile}>
         <div className="wrap">
-          <Link href={href("/")} aria-current="page">
-            {dict.nav.home}
-          </Link>
           {MAIN.map((l) => (
-            <Link key={l.key} href={href(l.path)}>
+            <Link key={l.key} href={href(l.path)} aria-current={l.path === path ? "page" : undefined}>
               {dict.nav[l.key]}
             </Link>
           ))}
@@ -208,7 +208,7 @@ export default function HomeHeader({
             <a className="btn btn--ghost" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" data-demo="">
               {dict.cta.bookDemo}
             </a>
-            <a className="btn" href={appStoreUrl("mobile-menu")} target="_blank" rel="noopener noreferrer" data-cta="mobile-menu-install">
+            <a className="btn" href={appStoreUrl("mobile-menu", medium)} target="_blank" rel="noopener noreferrer" data-cta="mobile-menu-install">
               {dict.cta.getAppShopify}
             </a>
           </div>
