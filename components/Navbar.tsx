@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -26,7 +26,7 @@ export default function Navbar({
     { bare: "/pricing", label: dict.nav.pricing },
     { bare: "/clients-showcase", label: dict.nav.clients },
     // Recipe Contents (ticket z8tvbhymz4) — right after Clients, labelled
-    // "Is it for me?" and highlighted so it stands out.
+    // "Is it for me?" and highlighted (sparkle + gradient text, HighlightLabel).
     { bare: RECIPES_PATH, label: dict.nav.spillTheSauce, highlight: true },
     { bare: "/contact", label: dict.nav.contact },
   ].map((i) => ({ ...i, href: localizePath(i.bare, locale) }));
@@ -81,7 +81,7 @@ export default function Navbar({
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden lg:flex items-center gap-1 flex-1 justify-center list-none" role="list">
+        <ul className="hidden lg:flex items-center gap-0.5 xl:gap-1 flex-1 justify-center list-none" role="list">
           {navItems.map(({ href, bare, label, highlight }) => {
             const isActive = barePath === bare;
             return (
@@ -90,22 +90,19 @@ export default function Navbar({
                   href={href}
                   className={
                     highlight
-                      ? // A brand pill, so the item catches the eye.
-                        `inline-flex items-center gap-1.5 text-sm font-semibold text-white px-3 py-1.5 rounded-full ring-1 ring-accent/50 bg-gradient-to-r shadow-[0_0_18px_rgba(71,193,191,0.25)] transition-all duration-200 ${
-                          isActive
-                            ? "from-primary/80 to-accent/60"
-                            : "from-primary/40 to-accent/25 hover:from-primary/60 hover:to-accent/40"
+                      ? // Same box as the other links; the label carries the highlight.
+                        `inline-flex text-sm font-semibold px-1.5 xl:px-3 py-1.5 rounded-lg transition-all duration-200 ${
+                          isActive ? "bg-primary/20" : "hover:bg-white/10"
                         }`
-                      : // Tighter between 1024 and 1279px so the bar (and "Get the App") fits.
-                        `text-sm font-medium px-2 xl:px-3 py-1.5 rounded-lg transition-all duration-200 ${
+                      : // Tighter between 1024 and 1279px (padding and gaps) so the bar and "Get the App" fit.
+                        `text-sm font-medium px-1.5 xl:px-3 py-1.5 rounded-lg transition-all duration-200 ${
                           isActive
                             ? "text-primary-light bg-primary/20 font-semibold"
                             : "text-white/60 hover:text-white hover:bg-white/10"
                         }`
                   }
                 >
-                  {highlight && <AttentionDot />}
-                  {label}
+                  {highlight ? <HighlightLabel>{label}</HighlightLabel> : label}
                 </Link>
               </li>
             );
@@ -187,12 +184,11 @@ export default function Navbar({
                   onClick={() => setOpen(false)}
                   className={
                     highlight
-                      ? "flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-xl text-white ring-1 ring-accent/40 bg-gradient-to-r from-primary/40 to-accent/25 hover:from-primary/60 hover:to-accent/40 transition-all"
+                      ? "flex text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-white/10 transition-all"
                       : "block text-sm font-medium px-4 py-2.5 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-all"
                   }
                 >
-                  {highlight && <AttentionDot />}
-                  {label}
+                  {highlight ? <HighlightLabel>{label}</HighlightLabel> : label}
                 </Link>
               </li>
             ))}
@@ -250,15 +246,25 @@ export default function Navbar({
 }
 
 /**
- * A small pulsing dot that draws the eye to the highlighted menu item (the
- * Recipe Contents link, "Is it for me?"). Decorative only, and the pulse is
- * skipped for visitors who prefer reduced motion.
+ * The highlighted menu label ("Is it for me?"): a small sparkle and the text in
+ * a teal → soft-indigo gradient (both ≥6.8:1 on the dark header), so it catches
+ * the eye while still reading as an ordinary menu link — no pill, no motion.
+ * The sparkle is decorative; the text is the accessible name.
  */
-function AttentionDot() {
+function HighlightLabel({ children }: { children: React.ReactNode }) {
+  const id = useId();
   return (
-    <span aria-hidden="true" className="relative flex h-2 w-2 shrink-0">
-      <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 motion-safe:animate-ping" />
-      <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0">
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#47C1BF" />
+            <stop offset="1" stopColor="#8b97ff" />
+          </linearGradient>
+        </defs>
+        <path fill={`url(#${id})`} d="M10 3.5l1.6 4.9a2 2 0 0 0 1.3 1.3l4.9 1.6-4.9 1.6a2 2 0 0 0-1.3 1.3L10 19.1l-1.6-4.9a2 2 0 0 0-1.3-1.3L2.2 11.3l4.9-1.6a2 2 0 0 0 1.3-1.3zM19 2l.7 2.1a1 1 0 0 0 .6.6l2.1.7-2.1.7a1 1 0 0 0-.6.6L19 8.8l-.7-2.1a1 1 0 0 0-.6-.6l-2.1-.7 2.1-.7a1 1 0 0 0 .6-.6z" />
+      </svg>
+      <span className="bg-gradient-to-r from-accent to-hc-link bg-clip-text text-transparent">{children}</span>
     </span>
   );
 }
