@@ -425,6 +425,28 @@
   "why": {
     "title": "Um formulário para pedidos de variantes, regras, descontos e opções.",
     "lead": "Apps separados significam configurações separadas que não sabem umas das outras. Para pedidos na página do produto, a MultiVariants gerencia suas regras, descontos e opções em uma só configuração. Um app especializado ainda pode ir além na própria área.",
+    "apps": [
+      {
+        "name": "Restrições de pedido",
+        "sub": "Mín. / máx., incrementos",
+        "tag": "App 1"
+      },
+      {
+        "name": "Desconto por volume",
+        "sub": "Preços por faixa",
+        "tag": "App 2"
+      },
+      {
+        "name": "Opções de produto",
+        "sub": "Amostras, adicionais",
+        "tag": "App 3"
+      },
+      {
+        "name": "Pedido em massa",
+        "sub": "Grade de variantes",
+        "tag": "App 4"
+      }
+    ],
     "old": {
       "title": "O conjunto de sempre",
       "badge": "4 apps",

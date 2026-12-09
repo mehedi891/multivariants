@@ -425,6 +425,28 @@
   "why": {
     "title": "One form for variant ordering, rules, discounts and options.",
     "lead": "Separate apps mean separate settings that don't know about each other. For ordering on a product page, MultiVariants runs your rules, discounts and options from one setup. A specialist app can still go further in its own lane.",
+    "apps": [
+      {
+        "name": "Order restrictions",
+        "sub": "Min / max, increments",
+        "tag": "App 1"
+      },
+      {
+        "name": "Quantity discounts",
+        "sub": "Tiered pricing",
+        "tag": "App 2"
+      },
+      {
+        "name": "Product options",
+        "sub": "Swatches, add-ons",
+        "tag": "App 3"
+      },
+      {
+        "name": "Bulk order form",
+        "sub": "Variant grid ordering",
+        "tag": "App 4"
+      }
+    ],
     "old": {
       "title": "The usual stack",
       "badge": "4 apps",
