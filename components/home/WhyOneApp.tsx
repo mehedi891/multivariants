@@ -1,16 +1,8 @@
 import type { HomeContent } from "@/i18n/content";
 import { TOOLS } from "./data";
-import { Icon, TOOL_ICON } from "./Icons";
+import { Icon } from "./Icons";
 import Reveal from "./Reveal";
 import { rich } from "./text";
-
-/** One curve per tool, from its app card down into the hub. */
-const BEAMS = [
-  { tool: "rest", d: "M141.5 0C141.5 82 590 44 590 128" },
-  { tool: "disc", d: "M440.5 0C440.5 70 590 58 590 128" },
-  { tool: "opt", d: "M739.5 0C739.5 70 590 58 590 128" },
-  { tool: "bulk", d: "M1038.5 0C1038.5 82 590 44 590 128" },
-];
 
 /** Four separate apps vs. MultiVariants, side by side. */
 export default function WhyOneApp({ why }: { why: HomeContent["why"] }) {
@@ -20,30 +12,6 @@ export default function WhyOneApp({ why }: { why: HomeContent["why"] }) {
         <Reveal className="sec-head sec-head--c">
           <h2 className="h2">{why.title}</h2>
           <p className="lead">{why.lead}</p>
-        </Reveal>
-        {/* Four separate apps flow into one. Decorative: the comparison below says the same in words. */}
-        <Reveal className="flow" aria-hidden="true">
-          <div className="apps">
-            {why.apps.map((app, i) => (
-              <div key={app.tag} className={`app t-${TOOLS[i]}`}>
-                <span className="ic">
-                  <Icon id={TOOL_ICON[TOOLS[i]]} />
-                </span>
-                <b>{app.name}</b>
-                <span className="sub">{app.sub}</span>
-                <em>{app.tag}</em>
-              </div>
-            ))}
-          </div>
-          <svg className="beams" viewBox="0 0 1180 128" preserveAspectRatio="none">
-            {BEAMS.map((b) => [
-              <path key={`${b.tool}0`} className={`b0 p-${b.tool}`} d={b.d} />,
-              <path key={`${b.tool}1`} className={`b1 p-${b.tool}`} pathLength={700} d={b.d} />,
-            ])}
-          </svg>
-          <div className="hub four-ring">
-            <span className="logo" />
-          </div>
         </Reveal>
         <div className="vs">
           <Reveal className="vs-col vs-old">

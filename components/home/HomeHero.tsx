@@ -1,10 +1,18 @@
 import type { HomeContent } from "@/i18n/content";
 import { REVIEWS_URL, TOOLS, appStoreUrl } from "./data";
-import { Bfs, Icon, Stars } from "./Icons";
+import { Bfs, Icon, Stars, TOOL_ICON } from "./Icons";
 import HeroMark from "./HeroMark";
 import HeroShot from "./HeroShot";
 import MockGrid from "./MockGrid";
 import { rich } from "./text";
+
+/** One curve per tool, from its app card down into the hub. */
+const BEAMS = [
+  { tool: "rest", d: "M141.5 0C141.5 82 590 44 590 128" },
+  { tool: "disc", d: "M440.5 0C440.5 70 590 58 590 128" },
+  { tool: "opt", d: "M739.5 0C739.5 70 590 58 590 128" },
+  { tool: "bulk", d: "M1038.5 0C1038.5 82 590 44 590 128" },
+];
 
 export default function HomeHero({
   hero,
@@ -24,8 +32,8 @@ export default function HomeHero({
           <b>{hero.pillBadge}</b>
           <span>{hero.pill}</span>
         </a>
-        {/* Leads with the result merchants buy; the "four tools in one app"
-            story and its four-apps animation sit below the live demo (WhyOneApp). */}
+        {/* Leads with the result merchants buy; the four-apps animation below
+            the buttons keeps the "four tools in one app" story in the hero. */}
         <h1 className="h1 h1--result">
           <span>{hero.title}</span> <span className="h1-color">{hero.titleColor}</span>
         </h1>
@@ -53,8 +61,29 @@ export default function HomeHero({
       </div>
 
       <div className="wrap">
-        {/* The result: one size × colour order with limits, a tier and options applied. */}
+        {/* Four separate apps flow into one product. */}
         <div className="stage" aria-hidden="true">
+          <div className="apps">
+            {hero.apps.map((app, i) => (
+              <div key={app.tag} className={`app t-${TOOLS[i]}`}>
+                <span className="ic">
+                  <Icon id={TOOL_ICON[TOOLS[i]]} />
+                </span>
+                <b>{app.name}</b>
+                <span className="sub">{app.sub}</span>
+                <em>{app.tag}</em>
+              </div>
+            ))}
+          </div>
+          <svg className="beams" viewBox="0 0 1180 128" preserveAspectRatio="none">
+            {BEAMS.map((b) => [
+              <path key={`${b.tool}0`} className={`b0 p-${b.tool}`} d={b.d} />,
+              <path key={`${b.tool}1`} className={`b1 p-${b.tool}`} pathLength={700} d={b.d} />,
+            ])}
+          </svg>
+          <div className="hub four-ring">
+            <span className="logo" />
+          </div>
           <HeroShot>
             <div className="win-bar">
               <i />
