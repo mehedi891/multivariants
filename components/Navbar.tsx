@@ -25,8 +25,9 @@ export default function Navbar({
     { bare: "/features", label: dict.nav.features },
     { bare: "/pricing", label: dict.nav.pricing },
     { bare: "/clients-showcase", label: dict.nav.clients },
-    // Recipe Contents (ticket z8tvbhymz4) — right after Clients.
-    { bare: RECIPES_PATH, label: dict.nav.spillTheSauce },
+    // Recipe Contents (ticket z8tvbhymz4) — right after Clients, labelled
+    // "Is it for me?" and highlighted so it stands out.
+    { bare: RECIPES_PATH, label: dict.nav.spillTheSauce, highlight: true },
     { bare: "/contact", label: dict.nav.contact },
   ].map((i) => ({ ...i, href: localizePath(i.bare, locale) }));
 
@@ -81,18 +82,29 @@ export default function Navbar({
 
         {/* Desktop links */}
         <ul className="hidden lg:flex items-center gap-1 flex-1 justify-center list-none" role="list">
-          {navItems.map(({ href, bare, label }) => {
+          {navItems.map(({ href, bare, label, highlight }) => {
             const isActive = barePath === bare;
             return (
               <li key={bare}>
                 <Link
                   href={href}
-                  className={`text-sm font-medium px-3 py-1.5 rounded-lg transition-all duration-200 ${
-                    isActive
-                      ? "text-primary-light bg-primary/20 font-semibold"
-                      : "text-white/60 hover:text-white hover:bg-white/10"
-                  }`}
+                  className={
+                    highlight
+                      ? // A brand pill, so the item catches the eye.
+                        `inline-flex items-center gap-1.5 text-sm font-semibold text-white px-3 py-1.5 rounded-full ring-1 ring-accent/50 bg-gradient-to-r shadow-[0_0_18px_rgba(71,193,191,0.25)] transition-all duration-200 ${
+                          isActive
+                            ? "from-primary/80 to-accent/60"
+                            : "from-primary/40 to-accent/25 hover:from-primary/60 hover:to-accent/40"
+                        }`
+                      : // Tighter between 1024 and 1279px so the bar (and "Get the App") fits.
+                        `text-sm font-medium px-2 xl:px-3 py-1.5 rounded-lg transition-all duration-200 ${
+                          isActive
+                            ? "text-primary-light bg-primary/20 font-semibold"
+                            : "text-white/60 hover:text-white hover:bg-white/10"
+                        }`
+                  }
                 >
+                  {highlight && <AttentionDot />}
                   {label}
                 </Link>
               </li>
@@ -168,13 +180,18 @@ export default function Navbar({
       >
         <div className="glass rounded-2xl mx-0 mb-4 p-4 shadow-xl border-white/15">
           <ul className="flex flex-col gap-1 list-none mb-4" role="list">
-            {navItems.map(({ href, bare, label }) => (
+            {navItems.map(({ href, bare, label, highlight }) => (
               <li key={bare}>
                 <Link
                   href={href}
                   onClick={() => setOpen(false)}
-                  className="block text-sm font-medium px-4 py-2.5 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-all"
+                  className={
+                    highlight
+                      ? "flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-xl text-white ring-1 ring-accent/40 bg-gradient-to-r from-primary/40 to-accent/25 hover:from-primary/60 hover:to-accent/40 transition-all"
+                      : "block text-sm font-medium px-4 py-2.5 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-all"
+                  }
                 >
+                  {highlight && <AttentionDot />}
                   {label}
                 </Link>
               </li>
@@ -229,5 +246,19 @@ export default function Navbar({
         </div>
       </div>
     </header>
+  );
+}
+
+/**
+ * A small pulsing dot that draws the eye to the highlighted menu item (the
+ * Recipe Contents link, "Is it for me?"). Decorative only, and the pulse is
+ * skipped for visitors who prefer reduced motion.
+ */
+function AttentionDot() {
+  return (
+    <span aria-hidden="true" className="relative flex h-2 w-2 shrink-0">
+      <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 motion-safe:animate-ping" />
+      <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+    </span>
   );
 }
