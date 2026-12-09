@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FocusEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { useEffect, useState, type FocusEvent, type MouseEvent as ReactMouseEvent, type ReactNode, useId } from "react";
 import { localeMeta, locales, localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { HomeContent } from "@/i18n/content";
@@ -25,8 +25,27 @@ const MAIN = [
   { key: "contact", path: "/contact" },
 ] as const;
 
-/** Recipe Contents ("Is it for me?") — drawn as a pill with a pulsing dot so it stands out (home.css `.top-hl`). */
+/** Recipe Contents ("Is it for me?") — a sparkle + mint→azure gradient text so it stands out (home.css `.top-hl`). */
 const HIGHLIGHT = "spillTheSauce";
+
+/** Sparkle + gradient label for the highlighted item. The sparkle is decorative. */
+function HighlightLabel({ children }: { children: ReactNode }) {
+  const id = useId();
+  return (
+    <>
+      <svg className="hl-ico" aria-hidden="true" viewBox="0 0 24 24">
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style={{ stopColor: "var(--mint)" }} />
+            <stop offset="1" style={{ stopColor: "var(--azure)" }} />
+          </linearGradient>
+        </defs>
+        <path fill={`url(#${id})`} d="M10 3.5l1.6 4.9a2 2 0 0 0 1.3 1.3l4.9 1.6-4.9 1.6a2 2 0 0 0-1.3 1.3L10 19.1l-1.6-4.9a2 2 0 0 0-1.3-1.3L2.2 11.3l4.9-1.6a2 2 0 0 0 1.3-1.3zM19 2l.7 2.1a1 1 0 0 0 .6.6l2.1.7-2.1.7a1 1 0 0 0-.6.6L19 8.8l-.7-2.1a1 1 0 0 0-.6-.6l-2.1-.7 2.1-.7a1 1 0 0 0 .6-.6z" />
+      </svg>
+      <span className="hl-text">{children}</span>
+    </>
+  );
+}
 
 function Chevron() {
   return (
@@ -156,8 +175,7 @@ export default function HomeHeader({
               aria-current={l.path === path ? "page" : undefined}
               className={l.key === HIGHLIGHT ? "top-hl" : undefined}
             >
-              {l.key === HIGHLIGHT && <span className="hl-dot" aria-hidden="true" />}
-              {dict.nav[l.key]}
+              {l.key === HIGHLIGHT ? <HighlightLabel>{dict.nav[l.key]}</HighlightLabel> : dict.nav[l.key]}
             </Link>
           ))}
           <Dropdown id="dd-res" open={menu === "res"} onToggle={() => toggle("res")} onClose={() => setMenu(null)} label={dict.nav.resources}>
@@ -208,8 +226,7 @@ export default function HomeHeader({
               aria-current={l.path === path ? "page" : undefined}
               className={l.key === HIGHLIGHT ? "top-hl" : undefined}
             >
-              {l.key === HIGHLIGHT && <span className="hl-dot" aria-hidden="true" />}
-              {dict.nav[l.key]}
+              {l.key === HIGHLIGHT ? <HighlightLabel>{dict.nav[l.key]}</HighlightLabel> : dict.nav[l.key]}
             </Link>
           ))}
           <p className="mnav-h">{dict.nav.resources}</p>
