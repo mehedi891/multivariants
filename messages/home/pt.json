@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "MultiVariants – Adição em massa de variantes ao carrinho com um clique na Shopify",
-    "description": "Deixe seus clientes Shopify adicionarem várias variantes ao carrinho com um clique. Aumente pedidos B2B/B2C com Mix n Match, restrições e regras de quantidade. Plano gratuito."
+    "title": "Pedidos em massa na Shopify para B2B e atacado",
+    "description": "Formulário de pedido em massa nas páginas de produto da Shopify: todos os tamanhos e cores de uma vez, com mínimos, caixas, descontos e adicionais. Plano grátis."
   },
   "a11y": {
     "newTabAppStore": " (abre a Shopify App Store em uma nova aba)",
@@ -19,36 +19,14 @@
   "hero": {
     "pillBadge": "Novo",
     "pill": "Descontos por faixa e opções de produto, agora integrados",
-    "titleOld": "Quatro apps Shopify.",
-    "titleNew": "Trocados por um.",
-    "lead": "Restrições de pedido, descontos por faixa, opções de produto e pedidos em massa em um só app Shopify, com uma configuração e um painel. **Plano gratuito disponível, teste de 14 dias nos planos pagos.**",
-    "ctaInstall": "Instalar o app grátis",
-    "ctaDemo": "Testar a demo ao vivo",
-    "trustRating": "**5,0** em 377 avaliações",
+    "title": "Deixe compradores de atacado pedirem",
+    "titleColor": "todos os tamanhos e cores de uma vez.",
+    "lead": "Adicione um formulário de pedido em massa às páginas de produto da sua loja Shopify. Defina mínimos e caixas fechadas, ofereça descontos por quantidade e cobre adicionais, como envio de logo, no mesmo pedido.",
+    "ctaInstall": "Instalar grátis na Shopify",
+    "ctaDemo": "Testar a demo de tamanhos e cores",
+    "trustRating": "**5,0** em 379 avaliações",
     "trustBfs": "Built for Shopify",
-    "trustTrial": "Teste grátis de 14 dias, cancele quando quiser",
-    "apps": [
-      {
-        "name": "Restrições de pedido",
-        "sub": "Mín. / máx., incrementos",
-        "tag": "App 1"
-      },
-      {
-        "name": "Desconto por volume",
-        "sub": "Preços por faixa",
-        "tag": "App 2"
-      },
-      {
-        "name": "Opções de produto",
-        "sub": "Amostras, adicionais",
-        "tag": "App 3"
-      },
-      {
-        "name": "Pedido em massa",
-        "sub": "Grade de variantes",
-        "tag": "App 4"
-      }
-    ],
+    "trustTrial": "Plano gratuito disponível. Planos pagos têm teste de 14 dias.",
     "mock": {
       "url": "storyland.myshopify.com/products/classic-hoodie",
       "title": "Moletom clássico, pedido em massa",
@@ -77,7 +55,7 @@
     },
     "proof": {
       "score": "5,0",
-      "rating": "377 avaliações na Shopify App Store",
+      "rating": "379 avaliações na Shopify App Store",
       "bfs": "Built for Shopify",
       "bfsNote": "Atende aos padrões de velocidade e design da Shopify",
       "merchants": "13.000+",
@@ -155,7 +133,7 @@
         "how": "Todas as variantes ficam em um só formulário, então o comprador monta o pedido inteiro e adiciona ao carrinho com um clique. Restrições, descontos por faixa e opções de produto funcionam no mesmo formulário. Ligue e desligue cada uma acima do formulário para ver como se combinam.",
         "ben": "Compradores de atacado e recorrentes fazem o pedido em segundos, em vez de adicionar variantes uma a uma, com suas regras, preços e personalização já aplicados.",
         "flex": "Layout em grade ou lista com 3, 4 ou 5 produtos por linha. Atribua produtos por coleção, fornecedor, tipo, tag ou seleção manual, e limite o acesso a clientes logados, tags de cliente ou clientes específicos.",
-        "guide": "Ler o guia"
+        "guide": "Veja como funciona o formulário de pedido em massa"
       }
     },
     "store": {
@@ -445,8 +423,8 @@
     }
   },
   "why": {
-    "title": "Por que juntar quatro apps se um só faz tudo?",
-    "lead": "Apps separados significam configurações separadas que não sabem umas das outras. Na MultiVariants, suas regras, ofertas e páginas foram feitas para funcionar juntas.",
+    "title": "Um formulário para pedidos de variantes, regras, descontos e opções.",
+    "lead": "Apps separados significam configurações separadas que não sabem umas das outras. Para pedidos na página do produto, a MultiVariants gerencia suas regras, descontos e opções em uma só configuração. Um app especializado ainda pode ir além na própria área.",
     "old": {
       "title": "O conjunto de sempre",
       "badge": "4 apps",
@@ -494,9 +472,9 @@
   "reviews": {
     "eyebrow": "Avaliações de lojistas",
     "title": "Veja o que dizem os lojistas que usam a MultiVariants",
-    "rate": "**5,0** em 377 avaliações na Shopify App Store",
+    "rate": "**5,0** em 379 avaliações na Shopify App Store",
     "readFull": "Ler a avaliação completa",
-    "all": "Ler as 377 avaliações na Shopify App Store"
+    "all": "Ler as 379 avaliações na Shopify App Store"
   },
   "pricing": {
     "title": "Comece grátis. Evolua conforme cresce.",
@@ -544,7 +522,7 @@
       },
       {
         "q": "De qual plano eu preciso?",
-        "a": "O Standard cobre layouts B2B, preços de catálogo e restrições por cliente. O Professional libera as quatro ferramentas: restrições avançadas, descontos por faixa, opções de produto e o formulário de pedido em massa. O Max tem tudo do Professional com limites maiores para catálogos grandes."
+        "a": "Comece pela tarefa. O Starter (grátis) traz o formulário de pedido em massa com um conjunto de regras. O Standard adiciona regras para produtos ou clientes específicos e exibição de preços de catálogo B2B. O Professional adiciona regras de quantidade avançadas, como caixas fechadas e mix and match, descontos por faixa nativos e opções de produto. O Max tem tudo do Professional com limites maiores."
       },
       {
         "q": "Preciso usar os quatro recursos?",
@@ -576,7 +554,7 @@
     ],
     "install": "Instalar na Shopify",
     "demo": "Agendar uma demonstração",
-    "trust": "5,0 em 377 avaliações. Built for Shopify."
+    "trust": "5,0 em 379 avaliações. Built for Shopify."
   },
   "mobileBar": {
     "title": "Plano gratuito disponível",

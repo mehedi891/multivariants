@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import type { ContactContent } from "@/i18n/content";
 import AnimateIn from "./AnimateIn";
+import { appStoreUrl } from "@/lib/app-store";
 
 type Status = "idle" | "submitting" | "sent" | "error";
 
@@ -257,7 +258,7 @@ export default function Contact({ content }: { content: ContactContent }) {
                   {content.freePlan.body}
                 </p>
                 <Link
-                  href="https://apps.shopify.com/multivariants?ref=efolillc&utm_source=multivariants&utm_medium=cta&utm_campaign=getapp"
+                  href={appStoreUrl("free-plan", "contact")}
                   className="block text-center py-3 bg-accent text-white rounded-lg text-sm font-bold hover:bg-accent/80 shadow-[0_0_16px_rgba(71,193,191,0.4)] hover:shadow-[0_0_24px_rgba(71,193,191,0.6)] transition-all"
                   target="_blank"
                   rel="noopener noreferrer"

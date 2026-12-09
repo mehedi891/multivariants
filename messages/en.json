@@ -2,6 +2,7 @@
   "nav": {
     "home": "Home",
     "features": "Features",
+    "bulkOrderForm": "Bulk order form",
     "pricing": "Pricing",
     "clients": "Clients",
     "spillTheSauce": "Is it for me?",
@@ -48,7 +49,7 @@
     "onShopify": "on Shopify"
   },
   "footer": {
-    "tagline": "Let your customers order multiple variants and quantities of the same product in just one click. Increase your sales and conversion rate with our bulk ordering solution.",
+    "tagline": "MultiVariants adds a bulk order form to Shopify product pages, so buyers can order every size and color of a product in one click, with your quantity rules, discounts and options applied.",
     "usefulLinks": "Useful Links",
     "integration": "Integration",
     "moreByEfoli": "More by eFoli",
@@ -76,7 +77,7 @@
   },
   "meta": {
     "defaultTitle": "MultiVariants – Bulk Add-to-Cart App for Shopify",
-    "description": "MultiVariants lets Shopify customers bulk-add multiple product variants to cart in one click. Boost B2B/B2C sales with Mix n Match, order restrictions & quantity rules. Free plan.",
+    "description": "MultiVariants adds a bulk order form to Shopify product pages: every size and color in one click, with minimums, case packs, tier discounts and add-ons. Free plan.",
     "ogTitle": "MultiVariants – One-Click Bulk Add to Cart for Shopify Variants",
     "ogDescription": "Allow customers to bulk order multiple product variants in one click. Trusted by 13,000+ Shopify merchants across 120+ countries.",
     "twitterTitle": "MultiVariants – Bulk Order App for Shopify",
@@ -95,8 +96,8 @@
     ]
   },
   "schemaApp": {
-    "name": "MultiVariants – Bulk Order App",
-    "description": "Allow customers to bulk add multiple product variants to cart in one click on Shopify.",
+    "name": "MultiVariants",
+    "description": "MultiVariants is a Shopify app that adds a bulk order form to product pages, so buyers order every size and color of a product in one click, with quantity rules, tier discounts and product options.",
     "inLanguage": "en"
   },
   "ogImage": {

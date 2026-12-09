@@ -8,10 +8,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AnimateIn from "@/components/AnimateIn";
 import PricingPlans from "@/components/PricingPlans";
+import { appStoreUrl } from "@/lib/app-store";
 import { LIMIT_KEYS, PLAN_SPECS, formatLimit, planCopy } from "@/lib/pricing";
 
-const appLink =
-  "https://apps.shopify.com/multivariants?ref=efolillc&utm_source=multivariants&utm_medium=cta&utm_campaign=getapp";
 const demoLink = "https://multivariant.myshopify.com/collections/all";
 
 type PageProps = { params: Promise<{ lang: string }> };
@@ -119,7 +118,7 @@ export default async function PricingPage({ params }: PageProps) {
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Link
-                  href={appLink}
+                  href={appStoreUrl("hero", "pricing")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-primary-dark sm:w-auto"
@@ -349,7 +348,7 @@ export default async function PricingPage({ params }: PageProps) {
                 {content.trust.subtitle}
               </p>
               <Link
-                href={appLink}
+                href={appStoreUrl("trust", "pricing")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-primary-dark sm:w-auto"

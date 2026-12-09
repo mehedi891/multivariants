@@ -12,19 +12,17 @@ export const CALENDLY_URL = "https://calendly.com/efolisupport";
 export const REVIEWS_URL = "https://apps.shopify.com/multivariants/reviews";
 
 /** The page an App Store link sits on (its `utm_medium`). */
-export type Medium = "homepage" | "features";
+export type Medium = "homepage" | "features" | "bulk-order-form";
 
 /** Shopify App Store link, tagged with the page and where on it the link was clicked. */
-export function appStoreUrl(content: string, medium: Medium = "homepage"): string {
-  return `https://apps.shopify.com/multivariants?ref=efolillc&utm_source=multivariants&utm_medium=${medium}&utm_content=${content}`;
-}
+export { appStoreUrl } from "@/lib/app-store";
 
 /** Setup guides linked from the live demo, one per tab. */
 export const GUIDES: Record<Tool, string> = {
   rest: "/academy/set-minimum-maximum-order-quantity",
   disc: "/academy/how-to-create-a-tiered-discount-set-in-multivariants",
   opt: "/academy/how-to-set-up-product-options",
-  bulk: "/blog/shopify-bulk-order-form",
+  bulk: "/features/bulk-order-form",
 };
 
 const MEDIA = "https://media.efoli.io/uploads/multivariants/2026-12/";

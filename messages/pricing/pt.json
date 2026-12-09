@@ -21,12 +21,16 @@
     "perYear": "/ano",
     "saveLabel": "Economize {percent}",
     "billedAnnually": "Cobrado anualmente por {amount} ({regular} no preço normal)",
-    "comingSoon": "Em breve"
+    "comingSoon": "Em breve",
+    "bestFor": "Ideal para",
+    "comingSoonTitle": "Previsto para o Max, ainda não disponível",
+    "comingSoonNote": "Estes recursos estão em desenvolvimento e não fazem parte de nenhum plano hoje. Eles entram na comparação de planos quando forem lançados."
   },
   "plans": {
     "starter": {
       "name": "Starter",
       "description": "Grátis para sempre. Pedido de variantes em massa com um conjunto de regras para começar.",
+      "bestFor": "Um conjunto de regras: uma tabela de pedido em massa nas páginas de produto, grátis.",
       "featuresHeading": "Pedido em massa",
       "features": [
         "Pedido de variantes em massa com um clique",
@@ -43,6 +47,7 @@
     "standard": {
       "name": "Standard",
       "description": "Aplique regras a produtos específicos, restrinja quem pode comprar e ofereça preços de catálogo B2B.",
+      "bestFor": "Conjuntos de regras para produtos ou clientes específicos e exibição de preços de catálogo B2B.",
       "featuresHeading": "Tudo do Starter, e mais:",
       "features": [
         "Aplicar regras a produtos ou grupos de produtos específicos",
@@ -59,6 +64,7 @@
     "professional": {
       "name": "Professional",
       "description": "Regras de quantidade, pacotes, descontos por volume e opções de produto para escalar no B2B e no atacado.",
+      "bestFor": "Regras de quantidade avançadas (caixas fechadas, mix and match), descontos por faixa nativos e opções de produto.",
       "featuresHeading": "Tudo do Standard, e mais:",
       "features": [
         "Quantidade mín./máx. por variante ou no total do pedido",
@@ -79,7 +85,8 @@
     "max": {
       "name": "Max",
       "description": "Tudo do Professional com os maiores limites, para catálogos grandes e lojas de alto volume.",
-      "featuresHeading": "Tudo do Professional, e mais:",
+      "bestFor": "Tudo do Professional, com limites maiores para catálogos grandes.",
+      "featuresHeading": "Tudo do Professional, com limites maiores",
       "features": [],
       "comingSoon": [
         "Limites de compra por cliente",
@@ -128,7 +135,7 @@
   },
   "trust": {
     "title": "A escolha de lojistas Shopify no mundo todo",
-    "subtitle": "O MultiVariants é usado por mais de 13.000 lojistas Shopify em mais de 120 países para simplificar o pedido de variantes e aumentar o ticket médio.",
+    "subtitle": "O MultiVariants é usado por mais de 13.000 lojistas Shopify em mais de 120 países para que compradores peçam várias variantes de uma vez.",
     "cta": "Começar o teste grátis"
   },
   "faq": {

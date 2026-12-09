@@ -1,0 +1,159 @@
+/* =====================================================================
+   /features/bulk-order-form. Builds on the homepage styles (home.css,
+   under .mvh); everything here is scoped to .mvh.mvb so it can't leak
+   into other pages after client-side navigation.
+   ===================================================================== */
+
+/* ---------- hero ---------- */
+.mvh.mvb .bhero{padding-bottom:clamp(48px,6vw,84px)}
+.mvh.mvb .crumbs{display:inline-flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted)}
+.mvh.mvb .crumbs a{color:var(--muted);text-decoration:none}
+.mvh.mvb .crumbs a:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.mvh.mvb .crumbs [aria-current]{color:var(--text)}
+.mvh.mvb .bhero .h1{font-size:clamp(2.4rem,5.4vw,4.4rem);max-width:14em;margin-inline:auto}
+.mvh.mvb .bhero .h1 span{white-space:normal}
+.mvh.mvb .bhero-2{color:transparent;background:linear-gradient(90deg,var(--rose),var(--amber) 35%,var(--mint) 65%,var(--azure));-webkit-background-clip:text;background-clip:text;padding-bottom:.12em;margin-bottom:-.12em}
+.mvh.mvb .bhero .lead{max-width:44em}
+
+/* ---------- shared bits ---------- */
+.mvh.mvb .bnote{margin-top:14px;font-size:.92rem;color:var(--dim)}
+.mvh.mvb .bplan{margin-top:22px;max-width:52em;font-size:.95rem;line-height:1.6;color:var(--muted)}
+.mvh.mvb .bplan+.bplan{margin-top:10px}
+.mvh.mvb .card{padding:22px clamp(18px,2vw,26px)}
+.mvh.mvb button.tlink{background:none;border:0;padding:0;cursor:pointer;font-size:.92rem}
+.mvh.mvb .btn:disabled{opacity:.55;cursor:not-allowed;transform:none;filter:none;box-shadow:inset 0 0 0 1px var(--line-2);background:rgba(255,255,255,.06);color:var(--muted)}
+.mvh.mvb .barr{width:.95em;height:.95em}
+
+/* ---------- rule chips above the demo ---------- */
+.mvh.mvb .brules ul{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.mvh.mvb .brules li{padding:6px 12px;border-radius:999px;font-size:.86rem;font-weight:500;color:var(--text);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line-2)}
+
+/* ---------- the apparel demo ---------- */
+.mvh.mvb .ad{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.mvh.mvb .ad-form{border-radius:22px;background:var(--card);padding:clamp(16px,2.2vw,26px)}
+.mvh.mvb .ad-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.mvh.mvb .ad-head b{display:block;font-size:1.08rem;letter-spacing:-.02em}
+.mvh.mvb .ad-head span{font-size:.88rem;color:var(--muted)}
+.mvh.mvb .ad-thumb{width:52px;height:52px;flex:none;border-radius:12px;background:#EEF1F6 var(--img-shirt-lg) center/cover no-repeat}
+.mvh.mvb .ad-scroll{overflow-x:auto;margin-inline:-4px;padding-inline:4px}
+.mvh.mvb .ad-grid{width:100%;min-width:480px;border-collapse:separate;border-spacing:0;font-size:.92rem}
+.mvh.mvb .ad-grid th,.mvh.mvb .ad-grid td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.mvh.mvb .ad-grid thead th{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.mvh.mvb .ad-grid tbody th{text-align:left;font-weight:600;white-space:nowrap}
+.mvh.mvb .ad-grid td small{display:block;margin-top:6px;font-size:.72rem;color:var(--dim)}
+.mvh.mvb .ad-sw{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line-3)}
+.mvh.mvb .ad-sw--black{background:#15171d}
+.mvh.mvb .ad-sw--navy{background:#26355f}
+.mvh.mvb .ad-step{display:inline-flex;align-items:center;border-radius:10px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line-2)}
+.mvh.mvb .ad-step button{width:32px;height:34px;border:0;background:none;cursor:pointer;font-size:1.05rem;color:var(--text);border-radius:10px}
+.mvh.mvb .ad-step button:hover:not(:disabled){background:rgba(255,255,255,.08)}
+.mvh.mvb .ad-step button:disabled{color:var(--dim);opacity:.45;cursor:not-allowed}
+.mvh.mvb .ad-step output{min-width:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.mvh.mvb .ad-out{color:var(--dim)}
+.mvh.mvb .ad-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:600;color:var(--rose);background:rgba(var(--rose-rgb),.1);box-shadow:inset 0 0 0 1px rgba(var(--rose-rgb),.3)}
+.mvh.mvb .ad-checks{display:grid;gap:8px;margin-top:16px}
+.mvh.mvb .ad-checks p{padding:10px 14px;border-radius:12px;font-size:.9rem;font-weight:500;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
+.mvh.mvb .ad-checks .ok{color:var(--mint);background:rgba(var(--mint-rgb),.07);box-shadow:inset 0 0 0 1px rgba(var(--mint-rgb),.25)}
+.mvh.mvb .ad-checks .warn{color:var(--amber);background:rgba(var(--amber-rgb),.07);box-shadow:inset 0 0 0 1px rgba(var(--amber-rgb),.25)}
+.mvh.mvb .ad-addon{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line-2);border-radius:14px}
+.mvh.mvb .ad-addon legend{padding:0 6px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.mvh.mvb .ad-ck{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500}
+.mvh.mvb .ad-ck input{width:18px;height:18px;accent-color:var(--mint)}
+.mvh.mvb .ad-ck em{margin-left:auto;font-style:normal;font-size:.88rem;color:var(--mint)}
+.mvh.mvb .ad-file{display:grid;gap:6px;margin-top:12px;font-size:.88rem;color:var(--muted)}
+.mvh.mvb .ad-file input{font:inherit;color:var(--muted);max-width:100%}
+.mvh.mvb .ad-file input::file-selector-button{margin-right:12px;padding:7px 12px;border:0;border-radius:8px;font:inherit;font-weight:600;color:var(--text);background:rgba(255,255,255,.08);cursor:pointer}
+.mvh.mvb .ad-file small{font-size:.78rem;color:var(--dim)}
+.mvh.mvb .ad-act{margin-top:18px}
+.mvh.mvb .ad-act-sm{display:flex;justify-content:center;gap:22px;margin-top:12px}
+.mvh.mvb .ad-added{min-height:1.5em;margin-top:10px;text-align:center;font-size:.88rem;color:var(--mint)}
+.mvh.mvb .ad-cart{position:sticky;top:calc(var(--top-h) + 16px);border-radius:22px;padding:clamp(16px,2vw,24px);background:var(--card);box-shadow:inset 0 0 0 1px var(--line-2)}
+.mvh.mvb .ad-cart h3{font-size:1.1rem;letter-spacing:-.02em;margin-bottom:14px}
+.mvh.mvb .ad-empty{font-size:.92rem;color:var(--muted)}
+.mvh.mvb .ad-lines{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px dashed var(--line-2)}
+.mvh.mvb .ad-lines li{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
+.mvh.mvb .ad-lines em{font-style:normal;color:var(--muted)}
+.mvh.mvb .ad-lines b{font-weight:600;font-variant-numeric:tabular-nums}
+.mvh.mvb .ad-lines small{display:block;font-size:.76rem;color:var(--dim)}
+.mvh.mvb .ad-line-opt span{color:var(--mint)}
+.mvh.mvb .ad-sum{display:grid;gap:6px;margin-top:12px}
+.mvh.mvb .ad-sum div{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;color:var(--muted)}
+.mvh.mvb .ad-sum dd{font-variant-numeric:tabular-nums}
+.mvh.mvb .ad-disc{color:var(--mint)!important}
+.mvh.mvb .ad-total{margin-top:6px;padding-top:10px;border-top:1px solid var(--line-2);font-size:1.05rem!important;font-weight:600;color:var(--text)!important}
+.mvh.mvb .ad-note{margin-top:14px;font-size:.8rem;line-height:1.5;color:var(--dim)}
+.mvh.mvb .ad-note--warn{padding-top:12px;border-top:1px dashed var(--line-2);color:var(--muted)}
+
+/* ---------- case packs ---------- */
+.mvh.mvb .bcase-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.mvh.mvb .bcase h3{font-size:1.25rem;letter-spacing:-.025em}
+.mvh.mvb .bcase-rule{margin-top:6px;font-size:.92rem;color:var(--muted)}
+.mvh.mvb .bcase-cart{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--inset);box-shadow:inset 0 0 0 1px var(--line-2)}
+.mvh.mvb .bcase-cart ul{display:grid;gap:6px;padding-bottom:10px;border-bottom:1px dashed var(--line-2)}
+.mvh.mvb .bcase-cart li{display:flex;justify-content:space-between;font-size:.92rem}
+.mvh.mvb .bcase-cart li b{font-variant-numeric:tabular-nums}
+.mvh.mvb .bcase-cart p{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-size:.92rem}
+.mvh.mvb .bcase-state{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.mvh.mvb .bcase-state svg{width:1em;height:1em}
+.mvh.mvb .bcase-cart.ok .bcase-state{color:var(--mint)}
+.mvh.mvb .bcase-cart.locked .bcase-state{color:var(--amber)}
+.mvh.mvb .bcase-note{margin-top:14px;font-size:.92rem;line-height:1.55;color:var(--muted)}
+.mvh.mvb .bcase-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:.9rem}
+.mvh.mvb .bcase-links a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--amber);text-decoration:none}
+.mvh.mvb .bcase-links a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- where each rule applies ---------- */
+.mvh.mvb .btable-wrap{overflow-x:auto;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line-2)}
+.mvh.mvb .btable{width:100%;min-width:640px;border-collapse:collapse;font-size:.95rem;text-align:left}
+.mvh.mvb .btable th,.mvh.mvb .btable td{padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.mvh.mvb .btable tbody tr:last-child>*{border-bottom:0}
+.mvh.mvb .btable thead th{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:rgba(255,255,255,.03)}
+.mvh.mvb .btable tbody th{font-weight:600;width:30%}
+.mvh.mvb .btable td{color:var(--muted)}
+.mvh.mvb .btable-plan{white-space:nowrap;font-weight:600;color:var(--text)!important}
+
+/* ---------- is it the right tool ---------- */
+.mvh.mvb .bfit-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.mvh.mvb .bfit-col h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:14px}
+.mvh.mvb .bfit-col ul{display:grid;gap:10px}
+.mvh.mvb .bfit-col li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:.95rem;line-height:1.5;color:var(--muted)}
+.mvh.mvb .bfit-col li svg{width:18px;height:18px;margin-top:2px}
+.mvh.mvb .bfit-col--yes svg{color:var(--mint)}
+.mvh.mvb .bfit-col--no svg{color:var(--rose)}
+
+/* ---------- plans ---------- */
+.mvh.mvb .bplans-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,3vw,40px);align-items:start}
+.mvh.mvb .bplans-h{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:14px}
+.mvh.mvb .bplan-list{display:grid;gap:0;border-top:1px solid var(--line-2)}
+.mvh.mvb .bplan-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.mvh.mvb .bplan-list b{font-weight:600}
+.mvh.mvb .bplan-price{font-weight:600;font-variant-numeric:tabular-nums}
+.mvh.mvb .bplan-price small{font-size:.8rem;font-weight:500;color:var(--muted)}
+.mvh.mvb .bplan-list p{grid-column:1/-1;font-size:.92rem;color:var(--muted)}
+.mvh.mvb .bshop p{font-size:.95rem;line-height:1.6;color:var(--muted)}
+
+/* ---------- guides ---------- */
+.mvh.mvb .bguides{padding-top:0}
+.mvh.mvb .bguide-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.mvh.mvb .bguide-list a{display:grid;gap:6px;height:100%;text-decoration:none;transition:box-shadow .2s ease,transform .2s ease}
+.mvh.mvb .bguide-list a:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--line-3)}
+.mvh.mvb .bguide-list b{font-weight:600;letter-spacing:-.015em}
+.mvh.mvb .bguide-list span{font-size:.88rem;line-height:1.5;color:var(--muted)}
+
+/* ---------- small screens ---------- */
+@media (max-width:900px){
+  .mvh.mvb .ad,.mvh.mvb .bplans-grid{grid-template-columns:1fr}
+  .mvh.mvb .ad-cart{position:static}
+}
+@media (max-width:760px){
+  .mvh.mvb .bcase-list,.mvh.mvb .bfit-cols{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .mvh.mvb .ad-grid{min-width:420px;font-size:.84rem}
+  .mvh.mvb .ad-step button{width:28px}
+  .mvh.mvb .ad-step output{min-width:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mvh.mvb .bguide-list a{transition:none}
+  .mvh.mvb .bguide-list a:hover{transform:none}
+}

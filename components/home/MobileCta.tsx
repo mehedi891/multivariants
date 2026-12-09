@@ -9,7 +9,18 @@ import { appStoreUrl, type Medium } from "./data";
  * steps aside over the live demo (so it never covers the form) and at the
  * closing call to action, which has its own buttons.
  */
-export default function MobileCta({ bar, cta, medium }: { bar: HomeContent["mobileBar"]; cta: string; medium?: Medium }) {
+export default function MobileCta({
+  bar,
+  cta,
+  medium,
+  demoId = "live-demo",
+}: {
+  bar: HomeContent["mobileBar"];
+  cta: string;
+  medium?: Medium;
+  /** The interactive demo section the bar steps aside over. */
+  demoId?: string;
+}) {
   const [pastHero, setPastHero] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
   const [overDemo, setOverDemo] = useState(false);
@@ -26,10 +37,10 @@ export default function MobileCta({ bar, cta, medium }: { bar: HomeContent["mobi
     const observers = [
       watch("top", setPastHero, true),
       watch("install", setAtEnd),
-      watch("live-demo", setOverDemo),
+      watch(demoId, setOverDemo),
     ];
     return () => observers.forEach((io) => io?.disconnect());
-  }, []);
+  }, [demoId]);
 
   const show = pastHero && !atEnd && !overDemo;
   return (

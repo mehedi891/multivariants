@@ -69,6 +69,19 @@ export const GROUPS: Group[] = [
   },
 ];
 
+/**
+ * Each group's heading is a buyer's question; this is where its answer
+ * points: the feature to try on the demo store, the setup guide (the bulk
+ * group links to its product page instead) and the first plan that has it
+ * (lib/pricing.ts, messages/pricing).
+ */
+export const ASK: Record<Tool, { demo: FeatureId; guide: string; plan: "Starter" | "Standard" | "Professional" | "Max" }> = {
+  rest: { demo: "incremental-quantity", guide: "/academy/incremental-quantity", plan: "Professional" },
+  disc: { demo: "tier-discounts", guide: "/academy/how-to-create-a-tiered-discount-set-in-multivariants", plan: "Professional" },
+  opt: { demo: "image-upload", guide: "/academy/how-to-set-up-the-custom-file-attachment-option", plan: "Professional" },
+  bulk: { demo: "bulk-order-table", guide: "/features/bulk-order-form", plan: "Starter" },
+};
+
 /** "Built for how you sell": which features each kind of store starts with. */
 export const USE_CASES: { tool: Tool; links: FeatureId[] }[] = [
   { tool: "bulk", links: ["bulk-order-table", "variant-limits", "tier-discounts", "customer-eligibility"] },

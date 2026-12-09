@@ -32,7 +32,7 @@ export default function HelpCta({ content }: { content: AcademyContent["help"] }
           <HelpIcon name="chat" className="h-4 w-4" />
           {content.contact}
         </LocaleLink>
-        <BookDemoButton className={buttonLine}>{content.setup}</BookDemoButton>
+        <BookDemoButton placement="help-cta" className={buttonLine}>{content.setup}</BookDemoButton>
       </div>
     </div>
   );

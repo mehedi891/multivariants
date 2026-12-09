@@ -1,4 +1,16 @@
+import { barePathOf } from "@/i18n/config";
+import { pageFromPath } from "@/lib/app-store";
+
 type Params = Record<string, unknown>;
+
+/** The current page's name for event params ("homepage", "pricing", "bulk-order-form" …). */
+export function currentPage(): string {
+  try {
+    return pageFromPath(barePathOf(window.location.pathname));
+  } catch {
+    return "unknown";
+  }
+}
 
 type AnalyticsWindow = Window & {
   gtag?: (...args: unknown[]) => void;
@@ -8,7 +20,7 @@ type AnalyticsWindow = Window & {
 };
 
 /**
- * Sends a homepage event to GA4 (or the dataLayer when gtag isn't loaded),
+ * Sends an event to GA4 (or the dataLayer when gtag isn't loaded),
  * Microsoft Clarity and, unless `pixel` is false, the Meta Pixel. A missing or
  * failing tracker never breaks the page.
  */

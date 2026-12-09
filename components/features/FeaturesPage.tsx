@@ -239,7 +239,7 @@ export default function FeaturesPage({ locale, dict, t, shared }: Props) {
       />
       <main id="main-content">
         <Hero t={t} a11y={a11y} />
-        <FeatureGroups t={t} />
+        <FeatureGroups t={t} locale={locale} />
         <UseCases t={t.uses} />
         <BuiltIn t={t.builtIn} />
         <Faq locale={locale} faq={t.faq} />

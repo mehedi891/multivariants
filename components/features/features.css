@@ -83,6 +83,14 @@ html:has(.mvh.mvf){scroll-padding-top:0}
 .mvh.mvf .fblock-meta a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--amber);text-decoration:none;white-space:nowrap}
 .mvh.mvf .fblock-meta a:hover{text-decoration:underline;text-underline-offset:4px}
 .mvh.mvf .fblock-arr{width:.95em;height:.95em}
+/* Under each group's question: demo, guide and first eligible plan. */
+.mvh.mvf .fgroup-ask{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.9rem}
+.mvh.mvf .fgroup-ask a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--h);text-decoration:none}
+.mvh.mvf .fgroup-ask a:hover{text-decoration:underline;text-underline-offset:4px}
+/* The plan link sits on its own line, so no wrapped line ever starts with a separator. */
+.mvh.mvf .fgroup-ask li:last-child{flex-basis:100%}
+.mvh.mvf .fgroup-ask li:last-child a{font-weight:500;color:var(--dim);text-decoration:underline;text-decoration-color:rgba(136,145,165,.45);text-underline-offset:4px}
+.mvh.mvf .fgroup-ask li:last-child a:hover{color:var(--h)}
 /* --side: a full row with the screenshot on the left and the text beside it. --wide gives the screenshot more of it. */
 .mvh.mvf .fblock--side{grid-column:1/-1}
 @media (min-width:681px){

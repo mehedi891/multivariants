@@ -72,6 +72,7 @@ export default function HomeFooter({
           </div>
           <nav className="foot-col" aria-labelledby="fh-links">
             <h3 id="fh-links">{f.usefulLinks}</h3>
+            <Link href={href("/features/bulk-order-form")}>{dict.nav.bulkOrderForm}</Link>
             <Link href={href("/changelog")}>{dict.nav.changelog}</Link>
             <Link href={href("/faq")}>{dict.nav.faq}</Link>
             <a href={CALENDLY_URL} {...ext} data-demo="" data-cta="footer-demo">

@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "title": "Shopify Bulk Order Form for Product Variants",
+    "description": "Add a bulk order form to Shopify product pages: every size, color and flavor in one grid, with case packs, minimums, tier discounts and paid add-ons. Free plan."
+  },
+  "crumbs": {
+    "label": "Breadcrumb"
+  },
+  "hero": {
+    "title": "A Shopify bulk order form",
+    "titleColor": "for sizes, colors, and flavors.",
+    "lead": "MultiVariants adds a bulk order form to your Shopify product pages, so a wholesale buyer can enter a quantity for every size and color of a product and add them all to the cart in one click. Your minimums, case packs, tier discounts and paid add-ons apply on the same form. It works one product at a time, not as a catalog-wide SKU order page.",
+    "install": "Install free on Shopify",
+    "demo": "Try the apparel demo",
+    "rating": "**5.0** from 379 reviews",
+    "bfs": "Built for Shopify",
+    "plans": "Free plan available. Paid plans have a 14-day trial."
+  },
+  "demo": {
+    "eyebrow": "Worked example",
+    "title": "One apparel order: 24 units across sizes and two colors",
+    "lead": "A team tee in black and navy, with a sample setup: sizes in packs of 2, a 24-unit order minimum, a tier discount and a paid logo print. Change the quantities and watch the rules and the cart update.",
+    "note": "An illustration of the form on a product page. To click through the real thing, open the {store}.",
+    "store": "grid layout on our demo store",
+    "product": "Team tee",
+    "productNote": "$12.00 per unit",
+    "color": "Color",
+    "colors": {
+      "black": "Black",
+      "navy": "Navy"
+    },
+    "variant": "{color} / {size}",
+    "inStock": "{n} in stock",
+    "soldOut": "Sold out",
+    "decrease": "Remove 2 × {v}",
+    "increase": "Add 2 × {v}",
+    "rulesTitle": "Rules on this form",
+    "rules": [
+      "Each size and color in packs of 2",
+      "24 units minimum across the order",
+      "24+ units: 5% off. 48+ units: 10% off",
+      "Optional logo print: +$2.00 per unit"
+    ],
+    "minOk": "Order minimum met: {u} of {min} units",
+    "minShort": "Add {n} more units (any size or color) to reach the {min}-unit minimum",
+    "tierNone": "Reach {m} units for {pct}% off",
+    "tierNext": "{pct}% off unlocked. Add {n} more units for {next}% off",
+    "tierTop": "Top tier unlocked: {pct}% off",
+    "addonTitle": "Add your logo",
+    "addon": "Left chest logo print",
+    "addonPrice": "+$2.00 per unit",
+    "upload": "Logo file (SVG, PDF or PNG)",
+    "uploadNote": "It stays in your browser. Nothing is uploaded.",
+    "badFile": "Use an SVG, PDF or PNG file",
+    "fill": "Fill the 24-unit sample",
+    "clear": "Clear",
+    "add": "Add {u} units to cart",
+    "addLocked": "Add to cart unlocks at {min} units",
+    "added": "Added {u} units across {s} variants in one click. (This is an illustration, so nothing was added.)",
+    "cartTitle": "The cart it builds",
+    "cartEmpty": "Add quantities to see the cart.",
+    "printLine": "Logo print × {u}",
+    "file": "Logo file: {name}",
+    "subtotal": "Subtotal",
+    "discount": "Tier discount ({pct}% on garments)",
+    "total": "Total",
+    "cartNote": "Each size and color goes into the cart as its own line, so stock and SKUs work as usual.",
+    "untested": "Not shown here: how a tier discount combines with paid add-ons or a discount code depends on your setup. Preview it on your own store before you go live.",
+    "plan": "This setup uses the Professional plan: packs, the order minimum, the tier discount and the logo option."
+  },
+  "cases": {
+    "eyebrow": "Case packs",
+    "title": "6 per flavor, or any 24 mixed?",
+    "lead": "Two common ways to sell drinks by the case are two different rules. Same 24 cans; the buyer gets a different form.",
+    "ready": "Ready to add",
+    "locked": "Add to cart locked",
+    "cans": "{n} cans",
+    "items": [
+      {
+        "title": "Packs of 6 per flavor",
+        "rule": "Incremental quantity: each flavor in steps of 6",
+        "cart": [
+          ["Lemon", 6],
+          ["Cherry", 12],
+          ["Lime", 6]
+        ],
+        "ok": true,
+        "note": "Quantity buttons move 0, 6, 12, 18… so a buyer can't order 5 lemon. Every flavor arrives in full packs.",
+        "demo": "Try it on the demo store",
+        "guide": "Set up incremental quantity"
+      },
+      {
+        "title": "A mixed case of 24",
+        "rule": "Mix and match: a minimum and maximum of 24 across flavors",
+        "cart": [
+          ["Lemon", 10],
+          ["Cherry", 8],
+          ["Lime", 4]
+        ],
+        "ok": false,
+        "note": "22 cans: Add to cart stays locked until the buyer adds 2 more of any flavor and the case is full.",
+        "demo": "Try it on the demo store",
+        "guide": "Set up mix and match"
+      }
+    ],
+    "plan": "Both rules are on the Professional plan. For more on cases, flavors and sizes, read our {guide}.",
+    "guide": "food and beverage wholesale guide"
+  },
+  "where": {
+    "eyebrow": "Where each rule applies",
+    "title": "What the buyer sees, and which plan adds it",
+    "cols": {
+      "set": "You set",
+      "sees": "The buyer sees",
+      "plan": "From plan"
+    },
+    "rows": [
+      {
+        "set": "A bulk order table for the product's variants",
+        "sees": "Every variant with a quantity box, live stock and out-of-stock badges, and one Add to cart for all of them",
+        "plan": "Starter (free)"
+      },
+      {
+        "set": "Which products use the form, and who can order",
+        "sees": "The form on the products in that ruleset, limited to logged-in or tagged customers if you choose",
+        "plan": "Standard"
+      },
+      {
+        "set": "B2B catalog prices",
+        "sees": "Prices from your Shopify B2B catalogs on the form",
+        "plan": "Standard"
+      },
+      {
+        "set": "Minimums, maximums, packs and mixed cases",
+        "sees": "Quantity buttons that follow the rules; Add to cart unlocks when the whole order is valid",
+        "plan": "Professional"
+      },
+      {
+        "set": "Tier discounts",
+        "sees": "The next tier, discounted prices and their savings as they fill the form",
+        "plan": "Professional"
+      },
+      {
+        "set": "Product options and file upload",
+        "sees": "Placements, add-ons with prices and an artwork upload, on the same order",
+        "plan": "Professional"
+      }
+    ],
+    "cart": "Rules are checked on the product page form, and on the cart page once you add a small theme change ({guide}). If buyers can reach checkout another way, such as an express checkout button, check your setup with us first.",
+    "cartGuide": "how to apply the rules on the cart page"
+  },
+  "fit": {
+    "eyebrow": "Is it the right tool?",
+    "title": "A product page form, not a catalog-wide SKU order page",
+    "lead": "MultiVariants puts the form on each product's own page: one product, all of its variants. Reordering many different products by SKU from one page is a different job.",
+    "yesTitle": "MultiVariants fits when",
+    "yes": [
+      "Buyers order many sizes, colors or flavors of one product at a time",
+      "You need case packs, minimums or a mixed case on that product",
+      "Orders carry options like a logo print or an artwork file",
+      "Tier discounts should count every variant in the order"
+    ],
+    "noTitle": "Look elsewhere today when",
+    "no": [
+      "Buyers reorder dozens of different products by SKU from one page",
+      "Buyers need to upload a SKU or CSV order file",
+      "Orders start with a quote and a price negotiation"
+    ],
+    "native": "Shopify's own B2B features include a Quick order list on supported plans; our {native} explains what it covers. MultiVariants' own B2B quick order page and buyer SKU/CSV upload are planned for the Max plan and are not available yet.",
+    "nativeLink": "guide to native Shopify B2B ordering",
+    "csv": "You can bulk-edit your own rules by SKU with a CSV file. That is a setup tool for you, not a way for buyers to order."
+  },
+  "plans": {
+    "eyebrow": "Plans",
+    "title": "Which Shopify plan and app plan?",
+    "appTitle": "MultiVariants plan",
+    "free": "Free",
+    "perMonth": "/mo",
+    "items": {
+      "starter": "The bulk order form with live stock, for one ruleset.",
+      "standard": "Rulesets for specific products or customers, grid and dropdown layouts, and B2B catalog price display.",
+      "professional": "Everything on this page: packs, minimums, mixed cases, tier discounts, options and file upload.",
+      "max": "Professional with higher limits for large catalogs."
+    },
+    "appNote": "Paid plans have a 14-day free trial, and annual billing saves 20%.",
+    "pricing": "Compare every feature",
+    "shopTitle": "Shopify plan",
+    "shop": "The form, quantity rules, tier discounts and options are features of the app, not of Shopify B2B. The exception is B2B catalog price display: it shows prices from Shopify's B2B catalogs, so your Shopify plan has to include B2B. Shopify changes which plans include B2B, so check its current plan comparison. Our {native} covers what Shopify does on its own.",
+    "nativeLink": "native B2B guide"
+  },
+  "faq": {
+    "title": [
+      "Questions,",
+      "answered"
+    ],
+    "guide": "cart page guide",
+    "store": "demo store",
+    "demo": "book a free demo call",
+    "items": [
+      {
+        "q": "Do tier discounts count mixed sizes and colors?",
+        "a": "Yes, when the discount set is based on total quantity: 8 black and 4 navy count as 12 units toward a 12+ tier. Based on per-variant quantity, each size and color has to reach the tier on its own. The highest tier the order qualifies for applies."
+      },
+      {
+        "q": "Is this a quick order page for my whole catalog?",
+        "a": "No. The form sits on each product page and covers that product's variants. A dedicated B2B quick order page and bulk add by SKU or CSV are planned for the Max plan, but they are not available yet."
+      },
+      {
+        "q": "Are the rules checked on the cart page?",
+        "a": "They are checked on the product page form. To check quantity rules on the cart page too, add a small theme change; the {guide} shows how on the Dawn theme."
+      },
+      {
+        "q": "How many variants can one form show?",
+        "a": "Up to 2,048 variants per product, on every plan. Large forms are easier to use as a grid or a list split by option, so try your largest product on a phone before you launch."
+      },
+      {
+        "q": "Can I try it before installing?",
+        "a": "Yes. The {store} has a working form for every feature, and you can {demo} to walk through your own products."
+      }
+    ]
+  },
+  "guides": {
+    "title": "Read next",
+    "items": [
+      {
+        "href": "/blog/shopify-bulk-order-form",
+        "title": "Matrix, grid or list?",
+        "text": "Which bulk order form layout suits your catalog."
+      },
+      {
+        "href": "/blog/shopify-b2b-bulk-ordering",
+        "title": "Native Shopify B2B and apps",
+        "text": "What Shopify's own B2B tools do, and where an app comes in."
+      },
+      {
+        "href": "/blog/food-beverage-wholesale-ordering-shopify",
+        "title": "Food and beverage cases",
+        "text": "Cases, flavors and sizes for drink and snack brands."
+      },
+      {
+        "href": "/clients-showcase/shopify-soccer-jersey-bulk-ordering",
+        "title": "Jersey Factory",
+        "text": "How a jersey store takes team orders across sizes."
+      },
+      {
+        "href": "/blog/best-shopify-bulk-order-apps",
+        "title": "Bulk order apps compared",
+        "text": "A shortlist of Shopify bulk order apps and what each is for."
+      }
+    ]
+  },
+  "last": {
+    "title": "Put the form on your product pages.",
+    "lead": "Start on the free plan with the bulk order form, or try any paid plan free for 14 days.",
+    "stepsTitle": "Get started in 3 steps",
+    "steps": [
+      "Install MultiVariants from the Shopify App Store",
+      "Create a ruleset and choose its products",
+      "Switch on the rules, discounts and options you need"
+    ],
+    "install": "Install free on Shopify",
+    "compare": "Compare plans",
+    "trust": "5.0 from 379 reviews · Built for Shopify · {demo}",
+    "demo": "Book a demo"
+  }
+}

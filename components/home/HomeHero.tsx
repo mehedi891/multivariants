@@ -1,18 +1,10 @@
 import type { HomeContent } from "@/i18n/content";
 import { REVIEWS_URL, TOOLS, appStoreUrl } from "./data";
-import { Bfs, Icon, Stars, TOOL_ICON } from "./Icons";
+import { Bfs, Icon, Stars } from "./Icons";
 import HeroMark from "./HeroMark";
 import HeroShot from "./HeroShot";
 import MockGrid from "./MockGrid";
 import { rich } from "./text";
-
-/** One curve per tool, from its app card down into the hub. */
-const BEAMS = [
-  { tool: "rest", d: "M141.5 0C141.5 82 590 44 590 128" },
-  { tool: "disc", d: "M440.5 0C440.5 70 590 58 590 128" },
-  { tool: "opt", d: "M739.5 0C739.5 70 590 58 590 128" },
-  { tool: "bulk", d: "M1038.5 0C1038.5 82 590 44 590 128" },
-];
 
 export default function HomeHero({
   hero,
@@ -32,8 +24,10 @@ export default function HomeHero({
           <b>{hero.pillBadge}</b>
           <span>{hero.pill}</span>
         </a>
-        <h1 className="h1">
-          <span className="old">{hero.titleOld}</span> <span>{hero.titleNew}</span>
+        {/* Leads with the result merchants buy; the "four tools in one app"
+            story sits below the live demo (ToolsSection, WhyOneApp). */}
+        <h1 className="h1 h1--result">
+          <span>{hero.title}</span> <span className="h1-color">{hero.titleColor}</span>
         </h1>
         <p className="lead">{rich(hero.lead)}</p>
         <div className="hero-act">
@@ -41,7 +35,7 @@ export default function HomeHero({
             {hero.ctaInstall}
             <span className="vh">{a11y.newTabAppStore}</span>
           </a>
-          <a className="btn btn--ghost" href="#live-demo">
+          <a className="btn btn--ghost" href="#live-demo" data-cta="hero-demo">
             {hero.ctaDemo}
           </a>
         </div>
@@ -59,29 +53,8 @@ export default function HomeHero({
       </div>
 
       <div className="wrap">
-        {/* Four separate apps flow into one product. */}
+        {/* The result: one size × colour order with limits, a tier and options applied. */}
         <div className="stage" aria-hidden="true">
-          <div className="apps">
-            {hero.apps.map((app, i) => (
-              <div key={app.tag} className={`app t-${TOOLS[i]}`}>
-                <span className="ic">
-                  <Icon id={TOOL_ICON[TOOLS[i]]} />
-                </span>
-                <b>{app.name}</b>
-                <span className="sub">{app.sub}</span>
-                <em>{app.tag}</em>
-              </div>
-            ))}
-          </div>
-          <svg className="beams" viewBox="0 0 1180 128" preserveAspectRatio="none">
-            {BEAMS.map((b) => [
-              <path key={`${b.tool}0`} className={`b0 p-${b.tool}`} d={b.d} />,
-              <path key={`${b.tool}1`} className={`b1 p-${b.tool}`} pathLength={700} d={b.d} />,
-            ])}
-          </svg>
-          <div className="hub four-ring">
-            <span className="logo" />
-          </div>
           <HeroShot>
             <div className="win-bar">
               <i />

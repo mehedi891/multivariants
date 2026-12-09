@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { appStoreUrl } from "@/lib/app-store";
 import { localizePath, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getFaqContent } from "@/i18n/content";
@@ -23,8 +24,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
-const appLink =
-  "https://apps.shopify.com/multivariants?ref=efolillc&utm_source=multivariants&utm_medium=cta&utm_campaign=getapp";
 
 function FaqAccordion({ item, delay }: { item: PublicFaqItem; delay: number }) {
   return (
@@ -185,7 +184,7 @@ export default async function FaqPage({ params }: PageProps) {
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
                   <Link
-                    href={appLink}
+                    href={appStoreUrl("cta", "faq")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-primary-dark hover:-translate-y-px"

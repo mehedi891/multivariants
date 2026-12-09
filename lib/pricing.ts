@@ -113,6 +113,8 @@ export function planCopy(t: PricingContent, id: PlanId) {
   return {
     name: copy.name,
     description: copy.description,
+    /** The job the plan is for — shown first, so buyers pick by use case. */
+    bestFor: copy.bestFor,
     featuresHeading: copy.featuresHeading,
     features: copy.features as string[],
     comingSoon: "comingSoon" in copy ? (copy.comingSoon as string[]) : [],

@@ -62,6 +62,7 @@ export default function Footer({
   const f = dict.footer;
 
   const usefulLinks = [
+    { label: dict.nav.bulkOrderForm, href: localizePath("/features/bulk-order-form", locale) },
     { label: dict.nav.changelog, href: localizePath("/changelog", locale) },
     { label: dict.nav.faq, href: localizePath("/faq", locale) },
     { label: dict.cta.bookDemo, href: "#", demo: true },
@@ -148,7 +149,7 @@ export default function Footer({
                 {usefulLinks.map((l) =>
                   l.demo ? (
                     <li key={l.label}>
-                      <BookDemoButton className="cursor-pointer text-left text-[14px] text-white/55 hover:text-accent transition-colors">
+                      <BookDemoButton placement="footer-demo" className="cursor-pointer text-left text-[14px] text-white/55 hover:text-accent transition-colors">
                         {l.label}
                       </BookDemoButton>
                     </li>

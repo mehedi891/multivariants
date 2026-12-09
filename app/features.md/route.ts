@@ -23,7 +23,8 @@ const features = GROUPS.map((group) => {
    - Try it: ${demo}
    - On the page: ${SITE}/features#${id}`;
   });
-  return `### ${t.groups[group.tool].name}\n\n${items.join("\n\n")}`;
+  const { name, title, lead } = t.groups[group.tool];
+  return `### ${name}\n\n**${title}** ${lead}\n\n${items.join("\n\n")}`;
 });
 
 const builtIn = Object.values(t.builtIn.items).map((item) => `- **${item.title}**: ${item.text}`);
@@ -42,7 +43,7 @@ const faq = t.faq.items.map(({ q, a }) => `**${q}**\n\n${fill(a, faqLinks)}`);
 
 const body = `# MultiVariants features
 
-> MultiVariants (Bulk Order B2B) is a Shopify app by EFOLI, LLC for bulk ordering and wholesale/B2B rules: min/max quantities, mix and match, incremental quantities, order value limits, quantity tier discounts, product options, file uploads, a bulk order table and customer eligibility.
+> MultiVariants (Bulk Order B2B) is a Shopify app by EFOLI, LLC that adds a bulk order form to product pages, with wholesale/B2B rules: min/max quantities, mix and match, incremental quantities, order value limits, quantity tier discounts, product options, file uploads, a bulk order table and customer eligibility.
 
 This file is the agent-readable version of ${SITE}/features.
 
@@ -54,6 +55,7 @@ This file is the agent-readable version of ${SITE}/features.
 - Works with all Shopify themes and with GemPages, PageFly and Shogun, on desktop, tablet and mobile
 - No coding: install, create a ruleset, switch on the features you need
 - Live demo store: ${DEMO_STORE}
+- How the bulk order form works, with a worked apparel order: ${SITE}/features/bulk-order-form
 - Book a demo: ${CALENDLY_URL}
 - Support: support@multivariants.com
 

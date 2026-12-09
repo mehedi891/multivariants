@@ -16,6 +16,7 @@ import {
   type PublicBlogListResult,
   type PublicBlogPost,
 } from "@/lib/blog/public-api";
+import { isoDate, type SitemapEntry } from "@/lib/sitemap-dates";
 
 /**
  * Recipe Contents ("Spill The Sauce") from the CMS — /api/public/recipes.
@@ -130,27 +131,31 @@ export async function getPublicRecipe(
   }
 }
 
-/** Every published recipe slug (for the sitemap). */
-export async function getPublicRecipeSlugs(limit = 100): Promise<string[]> {
+/** Every published recipe's slug and dates (for the sitemap). */
+export async function getPublicRecipeSitemapEntries(limit = 100): Promise<SitemapEntry[]> {
   try {
     const url = LIST_URL();
     url.searchParams.set("site", BLOG_SITE);
     url.searchParams.set("limit", String(Math.min(limit, 100)));
-    const slugs: string[] = [];
+    const entries: SitemapEntry[] = [];
     // The CMS caps `limit` at 100, so walk the pages.
     for (let page = 1; page <= 50; page++) {
       url.searchParams.set("page", String(page));
       const res = await fetch(url.toString(), { next: { revalidate: 60 } });
       if (!res.ok) throw new Error(`${url}: ${res.status}`);
       const payload = normalizeListPayload(await parseJsonPayload(res, "recipes slug request"));
-      slugs.push(
+      entries.push(
         ...asRecords(payload.posts)
-          .map((raw) => String(raw.slug ?? ""))
-          .filter(Boolean)
+          .map((raw) => ({
+            slug: String(raw.slug ?? ""),
+            updatedAt: isoDate(raw.updatedAt),
+            publishedAt: isoDate(raw.publishedAt),
+          }))
+          .filter((entry) => Boolean(entry.slug))
       );
-      if (page >= payload.totalPages || slugs.length >= limit) break;
+      if (page >= payload.totalPages || entries.length >= limit) break;
     }
-    return slugs.slice(0, limit);
+    return entries.slice(0, limit);
   } catch (error) {
     logApiError("recipes slug fetch failed", error);
     return [];
