@@ -25,6 +25,9 @@ const MAIN = [
   { key: "contact", path: "/contact" },
 ] as const;
 
+/** Recipe Contents ("Is it for me?") — drawn as a pill with a pulsing dot so it stands out (home.css `.top-hl`). */
+const HIGHLIGHT = "spillTheSauce";
+
 function Chevron() {
   return (
     <svg className="chev" viewBox="0 0 24 24" aria-hidden="true">
@@ -147,7 +150,13 @@ export default function HomeHeader({
         </Link>
         <nav className="top-nav" aria-label={a11y.mainNav}>
           {MAIN.map((l) => (
-            <Link key={l.key} href={href(l.path)} aria-current={l.path === path ? "page" : undefined}>
+            <Link
+              key={l.key}
+              href={href(l.path)}
+              aria-current={l.path === path ? "page" : undefined}
+              className={l.key === HIGHLIGHT ? "top-hl" : undefined}
+            >
+              {l.key === HIGHLIGHT && <span className="hl-dot" aria-hidden="true" />}
               {dict.nav[l.key]}
             </Link>
           ))}
@@ -193,7 +202,13 @@ export default function HomeHeader({
       <nav className="mnav" id="mnav" aria-label={a11y.mobileNav} hidden={!mobileOpen} onClick={closeMobile}>
         <div className="wrap">
           {MAIN.map((l) => (
-            <Link key={l.key} href={href(l.path)} aria-current={l.path === path ? "page" : undefined}>
+            <Link
+              key={l.key}
+              href={href(l.path)}
+              aria-current={l.path === path ? "page" : undefined}
+              className={l.key === HIGHLIGHT ? "top-hl" : undefined}
+            >
+              {l.key === HIGHLIGHT && <span className="hl-dot" aria-hidden="true" />}
               {dict.nav[l.key]}
             </Link>
           ))}
