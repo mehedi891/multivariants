@@ -3,10 +3,13 @@ import { notFound } from "next/navigation";
 import { Inter } from "next/font/google";
 import "../globals.css";
 import Analytics from "@/components/Analytics";
+import ClickTracker from "@/components/ClickTracker";
 import Clarity from "@/components/Clarity";
 import LiveChat from "@/components/LiveChat";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
+import { getFeaturesContent } from "@/i18n/content";
+import { GROUPS } from "@/components/features/data";
 import { isLocale, locales, localeMeta, localizePath, type Locale } from "@/i18n/config";
 import { softwareAppSchema } from "@/lib/app-schema";
 import { ogImageFor, ogLocaleFields } from "@/lib/seo";
@@ -77,8 +80,8 @@ export async function generateMetadata({
 
 // Site-wide entity graph: a single Organization + WebSite that other pages'
 // JSON-LD (BlogPosting/Article publishers, breadcrumbs) can reference by @id,
-// plus the product's SoftwareApplication node.
-function buildJsonLd(dict: Dictionary) {
+// plus the product's SoftwareApplication node — the only one on any page.
+function buildJsonLd(dict: Dictionary, featureList: string[]) {
   return {
   "@context": "https://schema.org",
   "@graph": [
@@ -124,7 +127,7 @@ function buildJsonLd(dict: Dictionary) {
       inLanguage: locales.map((l) => localeMeta[l].hreflang),
       publisher: { "@id": "https://multivariants.com/#organization" },
     },
-    softwareAppSchema(dict),
+    softwareAppSchema(dict, featureList),
   ],
   };
 }
@@ -145,7 +148,8 @@ export default async function RootLayout({
   if (!isLocale(lang)) notFound();
 
   const locale: Locale = lang;
-  const dict = await getDictionary(locale);
+  const [dict, features] = await Promise.all([getDictionary(locale), getFeaturesContent(locale)]);
+  const featureList = GROUPS.flatMap((g) => g.features.map((f) => features.features[f.id].name));
 
   return (
     <html
@@ -155,10 +159,9 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
     >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(dict)) }}
-        />
+        <script type="application/ld+json">
+          {JSON.stringify(buildJsonLd(dict, featureList)).replace(/</g, "\\u003c")}
+        </script>
       </head>
       <body suppressHydrationWarning>
         <a href="#main-content" className="skip-link">
@@ -169,6 +172,7 @@ export default async function RootLayout({
             pages get them from ./(site)/layout.tsx and their own markup. */}
         <LocaleProvider locale={locale}>{children}</LocaleProvider>
         <Analytics />
+        <ClickTracker />
         <Clarity />
         <LiveChat />
       </body>

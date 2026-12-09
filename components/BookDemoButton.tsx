@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, type ReactNode } from "react";
+import { currentPage, track } from "@/components/home/track";
 
 const CALENDLY_URL = "https://calendly.com/efolisupport";
 const CALENDLY_CSS = "https://assets.calendly.com/assets/external/widget.css";
@@ -46,14 +47,18 @@ function ensureCalendly(): Promise<void> {
 export default function BookDemoButton({
   className,
   children = "Book a Demo",
+  placement = "book-demo",
 }: {
   className?: string;
   children?: ReactNode;
+  /** Where on the page the button sits, reported with `book_demo_open`. */
+  placement?: string;
 }) {
   const handleClick = useCallback(async () => {
+    track("book_demo_open", { page: currentPage(), placement });
     await ensureCalendly();
     window.Calendly?.initPopupWidget({ url: CALENDLY_URL });
-  }, []);
+  }, [placement]);
 
   return (
     <button type="button" onClick={handleClick} className={className}>

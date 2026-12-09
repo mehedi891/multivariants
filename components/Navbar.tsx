@@ -9,6 +9,7 @@ import LocaleSwitcher from "./LocaleSwitcher";
 import { barePathOf, localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { RECIPES_PATH } from "@/lib/recipes/config";
+import { appStoreUrl, pageFromPath } from "@/lib/app-store";
 
 export default function Navbar({
   locale,
@@ -18,6 +19,8 @@ export default function Navbar({
   dict: Dictionary;
 }) {
   const pathname = usePathname();
+  // App Store links carry the page they sit on (utm_medium) and the spot (utm_content).
+  const page = pageFromPath(barePathOf(pathname));
   // Nav carries the localized href for the link plus the BARE path for the
   // active state — usePathname() may return the rewritten "/en/…" form.
   const navItems = [
@@ -143,11 +146,11 @@ export default function Navbar({
         {/* Desktop CTAs */}
         <div className="hidden lg:flex items-center gap-2.5 flex-shrink-0">
           <LocaleSwitcher label={dict.langSwitcher.label} />
-          <BookDemoButton className="inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold border border-white/20 text-white/70 hover:border-primary hover:text-primary transition-all cursor-pointer">
+          <BookDemoButton placement="nav-demo" className="inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold border border-white/20 text-white/70 hover:border-primary hover:text-primary transition-all cursor-pointer">
             {dict.cta.bookDemo}
           </BookDemoButton>
           <Link
-            href="https://apps.shopify.com/multivariants?ref=efolillc&utm_source=multivariants&utm_medium=cta&utm_campaign=getapp"
+            href={appStoreUrl("nav", page)}
             className="inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold bg-primary text-white hover:bg-primary-dark hover:-translate-y-px hover:shadow-[0_0_20px_rgba(92,106,196,0.5)] transition-all"
             target="_blank"
             rel="noopener noreferrer"
@@ -227,11 +230,11 @@ export default function Navbar({
             <div className="lg:hidden pb-1">
               <LocaleSwitcher label={dict.langSwitcher.label} className="w-full" />
             </div>
-            <BookDemoButton className="block w-full text-center py-2.5 rounded-xl text-sm font-semibold border border-white/20 text-white/70 hover:border-primary hover:text-primary transition-all cursor-pointer">
+            <BookDemoButton placement="mobile-menu-demo" className="block w-full text-center py-2.5 rounded-xl text-sm font-semibold border border-white/20 text-white/70 hover:border-primary hover:text-primary transition-all cursor-pointer">
               {dict.cta.bookDemo}
             </BookDemoButton>
             <Link
-              href="https://apps.shopify.com/multivariants?ref=efolillc&utm_source=multivariants&utm_medium=cta&utm_campaign=getapp"
+              href={appStoreUrl("mobile-menu", page)}
               className="block text-center py-2.5 rounded-xl text-sm font-semibold bg-primary text-white hover:bg-primary-dark transition-all"
               target="_blank"
               rel="noopener noreferrer"

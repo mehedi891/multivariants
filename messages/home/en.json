@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "MultiVariants – One-Click Bulk Add to Cart for Shopify Variants",
-    "description": "Let Shopify customers bulk-add multiple product variants to cart in one click. Boost B2B/B2C orders with Mix n Match, restrictions & quantity rules. Free plan."
+    "title": "Shopify Bulk Ordering for B2B & Wholesale",
+    "description": "Add a bulk order form to Shopify product pages. Buyers order every size and color at once, with minimums, case packs, tier discounts and add-ons. Free plan."
   },
   "a11y": {
     "newTabAppStore": " (opens the Shopify App Store in a new tab)",
@@ -19,36 +19,14 @@
   "hero": {
     "pillBadge": "New",
     "pill": "Tiered discounts and product options, now built in",
-    "titleOld": "Four Shopify apps.",
-    "titleNew": "Replaced by one.",
-    "lead": "Order restrictions, tiered discounts, product options and bulk orders in one Shopify app, with one setup and one dashboard. **Free plan available, 14-day trial on paid plans.**",
-    "ctaInstall": "Install app free",
-    "ctaDemo": "Try the live demo",
-    "trustRating": "**5.0** from 377 reviews",
+    "title": "Let wholesale buyers order",
+    "titleColor": "every size and color in one go.",
+    "lead": "Add a bulk order form to your Shopify product pages. Set minimums and case packs, offer quantity discounts, and collect paid add-ons like logo uploads in the same order.",
+    "ctaInstall": "Install free on Shopify",
+    "ctaDemo": "Try the size-and-color demo",
+    "trustRating": "**5.0** from 379 reviews",
     "trustBfs": "Built for Shopify",
-    "trustTrial": "14-day free trial, cancel anytime",
-    "apps": [
-      {
-        "name": "Order restrictions",
-        "sub": "Min / max, increments",
-        "tag": "App 1"
-      },
-      {
-        "name": "Quantity discounts",
-        "sub": "Tiered pricing",
-        "tag": "App 2"
-      },
-      {
-        "name": "Product options",
-        "sub": "Swatches, add-ons",
-        "tag": "App 3"
-      },
-      {
-        "name": "Bulk order form",
-        "sub": "Variant grid ordering",
-        "tag": "App 4"
-      }
-    ],
+    "trustTrial": "Free plan available. Paid plans have a 14-day trial.",
     "mock": {
       "url": "storyland.myshopify.com/products/classic-hoodie",
       "title": "Classic hoodie, bulk order",
@@ -77,7 +55,7 @@
     },
     "proof": {
       "score": "5.0",
-      "rating": "377 reviews on the Shopify App Store",
+      "rating": "379 reviews on the Shopify App Store",
       "bfs": "Built for Shopify",
       "bfsNote": "Meets Shopify's standards for speed and design",
       "merchants": "13,000+",
@@ -155,7 +133,7 @@
         "how": "Every variant sits in one order form, so buyers fill a whole order and add it to cart in one click. Restrictions, tier discounts and product options all work inside the same form. Switch them on and off above the form to see them combine.",
         "ben": "Wholesale and repeat buyers order in seconds instead of adding variants one by one, with your rules, pricing and personalisation already applied.",
         "flex": "Grid or list layout with 3, 4 or 5 products per row. Assign products by collection, vendor, type, tag or hand-pick, and limit access to logged-in customers, customer tags or specific customers.",
-        "guide": "Read the guide"
+        "guide": "See how the bulk order form works"
       }
     },
     "store": {
@@ -445,8 +423,8 @@
     }
   },
   "why": {
-    "title": "Why stitch four apps together when one does it all?",
-    "lead": "Separate apps mean separate settings that don't know about each other. In MultiVariants, your rules, offers and pages are built to work as one.",
+    "title": "One form for variant ordering, rules, discounts and options.",
+    "lead": "Separate apps mean separate settings that don't know about each other. For ordering on a product page, MultiVariants runs your rules, discounts and options from one setup. A specialist app can still go further in its own lane.",
     "old": {
       "title": "The usual stack",
       "badge": "4 apps",
@@ -494,9 +472,9 @@
   "reviews": {
     "eyebrow": "Merchant reviews",
     "title": "Hear from merchants using MultiVariants",
-    "rate": "**5.0** from 377 reviews on the Shopify App Store",
+    "rate": "**5.0** from 379 reviews on the Shopify App Store",
     "readFull": "Read the full review",
-    "all": "Read all 377 reviews on the Shopify App Store"
+    "all": "Read all 379 reviews on the Shopify App Store"
   },
   "pricing": {
     "title": "Start free. Upgrade as you grow.",
@@ -544,7 +522,7 @@
       },
       {
         "q": "Which plan do I need?",
-        "a": "Standard covers B2B layouts, catalog pricing and customer restrictions. Professional unlocks all four tools: advanced restrictions, tiered discounts, product options and the bulk order form. Max has everything in Professional with higher limits for large catalogs."
+        "a": "Start with the job. Starter (free) gives you the bulk order form with one ruleset. Standard adds rules for specific products or customers and B2B catalog price display. Professional adds advanced quantity rules like case packs and mix and match, native tier discounts and product options. Max has everything in Professional with higher limits."
       },
       {
         "q": "Do I have to use all four features?",
@@ -576,7 +554,7 @@
     ],
     "install": "Install on Shopify",
     "demo": "Book a demo",
-    "trust": "5.0 from 377 reviews. Built for Shopify."
+    "trust": "5.0 from 379 reviews. Built for Shopify."
   },
   "mobileBar": {
     "title": "Free plan available",

@@ -12,7 +12,7 @@
     "install": "Instalar o app grátis",
     "demo": "Agendar uma demonstração",
     "store": "Ou teste todos os recursos na nossa loja demo",
-    "rating": "**5,0** em 377 avaliações",
+    "rating": "**5,0** em 379 avaliações",
     "bfs": "Built for Shopify",
     "free": "Plano gratuito disponível"
   },
@@ -23,24 +23,32 @@
   "groups": {
     "rest": {
       "name": "Regras de quantidade",
-      "title": "Controle quanto é pedido.",
-      "lead": "Cinco formas de ajustar as quantidades para que cada pedido combine com o jeito que você vende, embala e envia."
+      "title": "Os compradores podem pedir caixas fechadas?",
+      "lead": "Sim. A quantidade incremental faz cada variante avançar em pacotes de 6, 12 ou 24, e o mix and match permite completar uma caixa com várias variantes."
     },
     "disc": {
       "name": "Valor e preços",
-      "title": "Proteja margens e aumente o valor dos pedidos.",
-      "lead": "Defina limites de gasto onde importa e recompense quem compra mais."
+      "title": "Tamanhos diferentes podem liberar um desconto?",
+      "lead": "Sim. Um desconto por faixa baseado na quantidade total conta todas as variantes do pedido, então 8 pretas e 4 azul-marinho contam como 12 unidades. Use a quantidade por variante se cada variante precisar se qualificar sozinha."
     },
     "opt": {
       "name": "Opções de produto",
-      "title": "Personalize cada pedido.",
-      "lead": "Receba escolhas e arquivos direto na página do produto, com preço definido e anexados ao pedido."
+      "title": "Os compradores podem enviar um logo?",
+      "lead": "Sim. Uma opção de envio de arquivo recebe a arte junto com o pedido, e opções pagas, como o local de impressão, somam o preço a cada item."
     },
     "bulk": {
       "name": "Pedidos em massa e B2B",
-      "title": "O formulário de pedido, e quem pode usá-lo.",
-      "lead": "Todas as regras, descontos e opções acima funcionam em uma única tabela de pedido em massa, e você decide quais compradores têm acesso."
+      "title": "Os compradores podem pedir todas as variantes em uma página?",
+      "lead": "Sim, na página do produto. Todos os tamanhos e cores de um produto ficam em uma grade ou lista, e um clique adiciona tudo ao carrinho. Uma página de pedido rápido para o catálogo inteiro ainda não está disponível."
     }
+  },
+  "ask": {
+    "plan": "Disponível a partir do plano {plan}",
+    "planFree": "Em todos os planos, inclusive o Starter gratuito",
+    "demo": "Testar na loja demo",
+    "guide": "Ler o guia de configuração",
+    "page": "Ver o formulário de pedido em massa",
+    "label": "Onde ver"
   },
   "block": {
     "best": "Ideal para",
@@ -331,7 +339,7 @@
     ],
     "install": "Instalar na Shopify",
     "compare": "Comparar planos",
-    "trust": "5,0 em 377 avaliações · Built for Shopify · {demo}",
+    "trust": "5,0 em 379 avaliações · Built for Shopify · {demo}",
     "demo": "Agendar uma demonstração"
   },
   "agent": {

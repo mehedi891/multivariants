@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
 import { getPublicAcademyCategories } from "@/lib/academy/public-api";
-import { getPublicBlogSlugs } from "@/lib/blog/public-api";
-import { getPublicRecipeSlugs } from "@/lib/recipes/public-api";
+import { getPublicBlogSitemapEntries } from "@/lib/blog/public-api";
+import { getPublicChangelogs } from "@/lib/changelog/public-api";
+import { getPublicRecipeSitemapEntries } from "@/lib/recipes/public-api";
 import { RECIPES_PATH } from "@/lib/recipes/config";
-import { getPublicClientSlugs } from "@/lib/clients-showcase/public-api";
+import { getPublicClientSitemapEntries } from "@/lib/clients-showcase/public-api";
 import { getPublicLandingPages } from "@/lib/landing-pages/public-api";
+import { newest, type SitemapEntry } from "@/lib/sitemap-dates";
 import { locales, localizePath } from "@/i18n/config";
 
 // Regenerate the sitemap every 15 min so new CMS content (blog posts, academy
@@ -13,6 +15,8 @@ import { locales, localizePath } from "@/i18n/config";
 export const revalidate = 900;
 
 const SITE_URL = "https://multivariants.com";
+
+type ChangeFrequency = MetadataRoute.Sitemap[number]["changeFrequency"];
 
 /**
  * Absolute URL for a bare path in a locale. A sitemap must list only CANONICAL
@@ -24,77 +28,120 @@ function absUrl(barePath: string, locale: (typeof locales)[number]): string {
   return `${SITE_URL}${p === "/" ? "" : p}`;
 }
 
-// Static marketing/legal pages that always exist in the app.
-const staticRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
-  { path: "", priority: 1, changeFrequency: "weekly" },
-  { path: "/features", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/pricing", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
-  { path: "/partners", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
-  { path: "/academy", priority: 0.8, changeFrequency: "weekly" },
-  { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
-  { path: RECIPES_PATH, priority: 0.7, changeFrequency: "weekly" },
-  { path: "/changelog", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/clients-showcase", priority: 0.8, changeFrequency: "weekly" },
-];
+/**
+ * `lastModified` only when a real date is known. Every URL used to carry the
+ * build time, so 245 of 246 entries shared one timestamp and Google had no
+ * reason to trust any of them. Unknown is left out rather than guessed.
+ */
+const lastMod = (date: Date | undefined) => (date ? { lastModified: date } : {});
+
+/** When a CMS item last changed, if the list endpoint said (it may only send publishedAt). */
+const itemDate = (entry: SitemapEntry) => newest([entry.updatedAt]);
+
+/** An index page changes when an item on it is published or edited. */
+const indexDate = (entries: SitemapEntry[]) =>
+  newest(entries.flatMap((e) => [e.updatedAt, e.publishedAt]));
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { categories: academyTopics } = await getPublicAcademyCategories();
-  const docs = academyTopics.flatMap((topic) => topic.docs.map((doc) => doc.slug)).filter(Boolean);
-  // Help Center topic pages: their page copy is translated, like /academy.
-  const topicPaths = academyTopics
-    .filter((topic) => topic.docs.length > 0)
-    .map((topic) => `/academy/category/${topic.slug}`);
-  const slugs = await getPublicBlogSlugs(1000);
-  const recipeSlugs = await getPublicRecipeSlugs(1000);
-  const clientSlugs = await getPublicClientSlugs(1000);
-  const landingPages = await getPublicLandingPages();
+  const [{ categories: academyTopics }, posts, recipes, clients, landingPages, { changelogs }] =
+    await Promise.all([
+      getPublicAcademyCategories(),
+      getPublicBlogSitemapEntries(1000),
+      getPublicRecipeSitemapEntries(1000),
+      getPublicClientSitemapEntries(1000),
+      getPublicLandingPages(),
+      getPublicChangelogs({ page: 1, limit: 5 }),
+    ]);
+
+  // Help docs, once each, with their last edit (the docs list does send updatedAt).
+  const docDates = new Map<string, Date | undefined>();
+  for (const topic of academyTopics) {
+    for (const doc of topic.docs) {
+      if (doc.slug && !docDates.has(doc.slug)) docDates.set(doc.slug, newest([doc.updatedAt]));
+    }
+  }
+  const newestOf = (dates: (Date | undefined)[]) => newest(dates.map((d) => d?.toISOString()));
 
   // Static pages exist in every locale, so each expands to one <url> per
-  // locale. CMS content (academy docs, blog posts, client stories) is authored
-  // in English only — its localized URLs canonical back to English, and a
-  // sitemap must never list a non-canonical URL, so those stay English-only.
+  // locale. Pages whose content lives in code have no lastmod (it isn't
+  // tracked); list pages take the date of their newest item.
+  const staticRoutes: { path: string; priority: number; changeFrequency: ChangeFrequency; modified?: Date }[] = [
+    { path: "", priority: 1, changeFrequency: "weekly" },
+    { path: "/features", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/pricing", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
+    { path: "/partners", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/academy", priority: 0.8, changeFrequency: "weekly", modified: newestOf([...docDates.values()]) },
+    { path: "/blog", priority: 0.8, changeFrequency: "weekly", modified: indexDate(posts) },
+    { path: RECIPES_PATH, priority: 0.7, changeFrequency: "weekly", modified: indexDate(recipes) },
+    {
+      path: "/changelog",
+      priority: 0.7,
+      changeFrequency: "weekly",
+      modified: newest(changelogs.map((c) => c.publishedAt)),
+    },
+    { path: "/clients-showcase", priority: 0.8, changeFrequency: "weekly", modified: indexDate(clients) },
+  ];
+
+  // Help Center topic pages: their page copy is translated, like /academy.
+  const topics = academyTopics
+    .filter((topic) => topic.docs.length > 0)
+    .map((topic) => ({
+      path: `/academy/category/${topic.slug}`,
+      modified: newest(topic.docs.map((doc) => doc.updatedAt)),
+    }));
+
+  // CMS content (academy docs, blog posts, client stories) is authored in
+  // English only — its localized URLs canonical back to English, and a sitemap
+  // must never list a non-canonical URL, so those stay English-only.
   return [
     ...staticRoutes.flatMap((r) =>
       locales.map((locale) => ({
         url: absUrl(r.path, locale),
-        lastModified: new Date(),
+        ...lastMod(r.modified),
         changeFrequency: r.changeFrequency,
         priority: r.priority,
       })),
     ),
-    ...topicPaths.flatMap((path) =>
+    // The bulk order form product page is written in English only for now;
+    // its /pt URL canonicals to this one.
+    {
+      url: `${SITE_URL}/features/bulk-order-form`,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    },
+    ...topics.flatMap((topic) =>
       locales.map((locale) => ({
-        url: absUrl(path, locale),
-        lastModified: new Date(),
+        url: absUrl(topic.path, locale),
+        ...lastMod(topic.modified),
         changeFrequency: "weekly" as const,
         priority: 0.6,
       })),
     ),
-    ...[...new Set(docs)].map((docSlug) => ({
+    ...[...docDates].map(([docSlug, modified]) => ({
       url: `${SITE_URL}/academy/${docSlug}`,
-      lastModified: new Date(),
+      ...lastMod(modified),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...slugs.map((slug) => ({
-      url: `${SITE_URL}/blog/${slug}`,
-      lastModified: new Date(),
+    ...posts.map((post) => ({
+      url: `${SITE_URL}/blog/${post.slug}`,
+      ...lastMod(itemDate(post)),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     // Recipe Contents (Spill The Sauce) — English-only like blog posts.
-    ...recipeSlugs.map((slug) => ({
-      url: `${SITE_URL}${RECIPES_PATH}/${slug}`,
-      lastModified: new Date(),
+    ...recipes.map((recipe) => ({
+      url: `${SITE_URL}${RECIPES_PATH}/${recipe.slug}`,
+      ...lastMod(itemDate(recipe)),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...clientSlugs.map((slug) => ({
-      url: `${SITE_URL}/clients-showcase/${slug}`,
-      lastModified: new Date(),
+    ...clients.map((client) => ({
+      url: `${SITE_URL}/clients-showcase/${client.slug}`,
+      ...lastMod(itemDate(client)),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
@@ -103,7 +150,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((page) => !page.noIndex)
       .map((page) => ({
         url: `${SITE_URL}/${page.slug}`,
-        lastModified: page.updatedAt ? new Date(page.updatedAt) : new Date(),
+        ...lastMod(newest([page.updatedAt, page.publishedAt])),
         changeFrequency: "weekly" as const,
         priority: 0.7,
       })),

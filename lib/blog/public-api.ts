@@ -3,6 +3,7 @@ import {
   getBlogPostBySlug,
   type BlogPost,
 } from "@/lib/blog/posts-data";
+import { isoDate, type SitemapEntry } from "@/lib/sitemap-dates";
 
 export function normalizeEnvUrl(value: string | undefined) {
   const trimmed = value?.trim();
@@ -644,7 +645,8 @@ export async function getPublicBlogPost(
   }
 }
 
-export async function getPublicBlogSlugs(limit = 100): Promise<string[]> {
+/** Every published post's slug and dates, for the sitemap. */
+export async function getPublicBlogSitemapEntries(limit = 100): Promise<SitemapEntry[]> {
   try {
     const errors: string[] = [];
     for (const baseUrl of buildListUrlCandidates()) {
@@ -668,8 +670,12 @@ export async function getPublicBlogSlugs(limit = 100): Promise<string[]> {
             (raw): raw is Record<string, unknown> =>
               typeof raw === "object" && raw !== null
           )
-          .map((raw) => String(raw.slug ?? ""))
-          .filter(Boolean);
+          .map((raw) => ({
+            slug: String(raw.slug ?? ""),
+            updatedAt: isoDate(raw.updatedAt),
+            publishedAt: isoDate(raw.publishedAt),
+          }))
+          .filter((entry) => Boolean(entry.slug));
       } catch (attemptError) {
         errors.push(toErrorMessage(attemptError));
       }
@@ -678,8 +684,9 @@ export async function getPublicBlogSlugs(limit = 100): Promise<string[]> {
   } catch (error) {
     logApiError("slug fetch failed", error);
 
+    // The local fallback copy has no trustworthy edit dates, so no lastmod.
     if (BLOG_API_FALLBACK_ENABLED) {
-      return getAllBlogPosts().map((post) => post.slug);
+      return getAllBlogPosts().map((post) => ({ slug: post.slug }));
     }
 
     return [];

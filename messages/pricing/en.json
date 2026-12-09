@@ -21,12 +21,16 @@
     "perYear": "/year",
     "saveLabel": "Save {percent}",
     "billedAnnually": "Billed annually at {amount} ({regular} regular)",
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "bestFor": "Best for",
+    "comingSoonTitle": "Planned for Max, not available yet",
+    "comingSoonNote": "These features are in development and aren't part of any plan today. They join the plan comparison when they ship."
   },
   "plans": {
     "starter": {
       "name": "Starter",
       "description": "Free forever. Bulk variant ordering with one ruleset to get started.",
+      "bestFor": "One ruleset: a bulk order table on your product pages, free.",
       "featuresHeading": "Bulk order",
       "features": [
         "Bulk variants order with a single click",
@@ -43,6 +47,7 @@
     "standard": {
       "name": "Standard",
       "description": "Target specific products, restrict who can order, and offer B2B catalog pricing.",
+      "bestFor": "Rulesets scoped to specific products or customers, and B2B catalog price display.",
       "featuresHeading": "Everything in Starter, plus:",
       "features": [
         "Apply rules to specific products or product groups",
@@ -59,6 +64,7 @@
     "professional": {
       "name": "Professional",
       "description": "Quantity rules, bundles, volume discounts and product options for scaling B2B and wholesale.",
+      "bestFor": "Advanced quantity rules (case packs, mix and match), native tier discounts and product options.",
       "featuresHeading": "Everything in Standard, plus:",
       "features": [
         "Min/max quantity per variant or order total",
@@ -79,7 +85,8 @@
     "max": {
       "name": "Max",
       "description": "Everything in Professional with the highest limits, for large catalogs and high-volume stores.",
-      "featuresHeading": "Everything in Professional, plus:",
+      "bestFor": "Everything in Professional, with higher limits for large catalogs.",
+      "featuresHeading": "Everything in Professional, with higher limits",
       "features": [],
       "comingSoon": [
         "Purchase limits per customer",
@@ -128,7 +135,7 @@
   },
   "trust": {
     "title": "Trusted by Shopify Merchants Worldwide",
-    "subtitle": "MultiVariants is used by 13,000+ Shopify merchants across 120+ countries to simplify variant ordering and increase average order value.",
+    "subtitle": "MultiVariants is used by 13,000+ Shopify merchants across 120+ countries to let buyers order many variants at once.",
     "cta": "Start Free Trial"
   },
   "faq": {

@@ -20,6 +20,7 @@ import {
   stripHtml,
 } from "@/lib/content-html";
 import CmsHtml from "@/components/CmsHtml";
+import { appStoreUrl } from "@/lib/app-store";
 import { RECIPES_PATH } from "@/lib/recipes/config";
 
 // CMS content is authored in English only, so hreflang advertises just `en`
@@ -623,7 +624,7 @@ export default async function SpillTheSauceRecipePage({ params }: PageProps) {
                 className="border-t border-white/12 bg-white/[0.01] px-6 py-6 sm:px-8"
               >
                 <Link
-                  href="https://apps.shopify.com/multivariants?ref=efolillc&utm_source=multivariants&utm_medium=cta&utm_campaign=getapp"
+                  href={appStoreUrl("post-badge", "spill-the-sauce")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block transition-transform duration-300 hover:-translate-y-0.5"

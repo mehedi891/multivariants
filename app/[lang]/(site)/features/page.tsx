@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import FeaturesPage from "@/components/features/FeaturesPage";
-import { GROUPS } from "@/components/features/data";
 import { fill } from "@/components/home/text";
 import { localizePath, toLocale, type Locale } from "@/i18n/config";
 import { getFeaturesContent, getHomeContent, type FeaturesContent } from "@/i18n/content";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
-import { softwareAppSchema } from "@/lib/app-schema";
+import { APP_ID } from "@/lib/app-schema";
 import { pageMetadata } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ lang: string }> };
@@ -33,16 +32,13 @@ function buildJsonLd(locale: Locale, dict: Dictionary, t: FeaturesContent) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      // Repeats the root layout's app data in full (same @id), because
-      // validators check each block on its own.
-      {
-        ...softwareAppSchema(dict),
-        applicationSubCategory: "Shopify app",
-        installUrl: "https://apps.shopify.com/multivariants",
-        featureList: GROUPS.flatMap((g) => g.features.map((f) => t.features[f.id].name)),
-      },
+      // The app itself (with its feature list and rating) is the root layout's
+      // SoftwareApplication node. Repeating it here gave Google two
+      // AggregateRatings for one app, so this page only points at it.
       {
         "@type": "FAQPage",
+        url: url("/features"),
+        about: { "@id": APP_ID },
         mainEntity: items.map((item) => ({
           "@type": "Question",
           name: item.q,

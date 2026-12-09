@@ -3,15 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import type { HomeContent } from "@/i18n/content";
 import { CALENDLY_URL } from "./data";
-import { track } from "./track";
+import { currentPage, track } from "./track";
 
 /**
- * Page-wide click handling for the redesigned pages:
- * - any `[data-demo]` link opens the Calendly booking page in this popup
- *   instead of a new tab (the link still works without JavaScript);
- * - any link with `data-cta` is reported to analytics: links to the app's App
- *   Store listing as an install click, everything else (demo store, reviews,
- *   email) as a CTA click.
+ * Any `[data-demo]` link opens the Calendly booking page in this popup instead
+ * of a new tab (the link still works without JavaScript), and reports
+ * `book_demo_open`. Every other click is reported by the site-wide
+ * ClickTracker, so this handler doesn't track it again.
  */
 export default function DemoModal({ modal }: { modal: HomeContent["modal"] }) {
   const [open, setOpen] = useState(false);
@@ -22,24 +20,13 @@ export default function DemoModal({ modal }: { modal: HomeContent["modal"] }) {
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const target = e.target as Element;
-      if (target.closest?.("[data-demo]")) {
-        e.preventDefault();
-        lastFocus.current = document.activeElement as HTMLElement | null;
-        setLoaded(true);
-        setOpen(true);
-        track("book_demo_open", {});
-        return;
-      }
-      const a = target.closest?.("a");
-      const cta = a?.getAttribute("data-cta");
-      if (!a || !cta) return;
-      const href = a.getAttribute("href") || "";
-      const install = href.startsWith("https://apps.shopify.com/multivariants?");
-      track(install ? "install_click" : "cta_click", {
-        cta_position: cta,
-        method: install ? "app_store" : undefined,
-      });
+      const link = (e.target as Element).closest?.("[data-demo]");
+      if (!link) return;
+      e.preventDefault();
+      lastFocus.current = document.activeElement as HTMLElement | null;
+      setLoaded(true);
+      setOpen(true);
+      track("book_demo_open", { page: currentPage(), placement: link.getAttribute("data-cta") ?? "unlabelled" });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

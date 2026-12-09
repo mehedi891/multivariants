@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useReducer, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useReducer, useRef, useState, type KeyboardEvent, type ReactNode, type SyntheticEvent } from "react";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { HomeContent } from "@/i18n/content";
 import { GUIDES, TOOLS, appStoreUrl, type Tool } from "./data";
 import Reveal from "./Reveal";
 import { fill, rich } from "./text";
-import { track } from "./track";
+import { currentPage, track } from "./track";
 
 /* ---------- the demo store: one bulk order form, four tools ---------- */
 
@@ -235,6 +235,15 @@ export default function LiveDemo({ locale, demo }: { locale: Locale; demo: HomeC
   const body = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Partial<Record<Tool, HTMLButtonElement | null>>>({});
   const firstTab = useRef(true);
+  const started = useRef(false);
+
+  // The first click or input inside the demo counts as starting it (once per
+  // visit). Links out of the demo (install, setup guide) don't.
+  const markStarted = (e: SyntheticEvent) => {
+    if (started.current || (e.target as Element).closest?.("a")) return;
+    started.current = true;
+    track("demo_started", { page: currentPage(), placement: "live-demo", demo: s.tab }, { pixel: false });
+  };
 
   const numberLocale = locale === "pt" ? "pt-BR" : "en-IE";
   const eur = (n: number) =>
@@ -393,7 +402,14 @@ export default function LiveDemo({ locale, demo }: { locale: Locale; demo: HomeC
     );
 
   return (
-    <section id="live-demo" className="demo sec band" data-cur={s.tab} aria-labelledby="ld-h">
+    <section
+      id="live-demo"
+      className="demo sec band"
+      data-cur={s.tab}
+      aria-labelledby="ld-h"
+      onClickCapture={markStarted}
+      onInputCapture={markStarted}
+    >
       <div className="wrap">
         <Reveal className="sec-head">
           <h2 id="ld-h" className="h2">

@@ -1,9 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
+import { localizePath, type Locale } from "@/i18n/config";
 import type { FeaturesContent } from "@/i18n/content";
 import { Icon, TOOL_ICON } from "@/components/home/Icons";
 import Reveal from "@/components/home/Reveal";
 import { fill } from "@/components/home/text";
-import { GROUPS, type Feature } from "./data";
+import { ASK, GROUPS, type Feature } from "./data";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -45,11 +47,17 @@ function Block({ feature, side, t }: { feature: Feature; side: boolean; t: Featu
   );
 }
 
-/** The 13 features in their four groups, each with a screenshot and a demo link. */
-export default function FeatureGroups({ t }: { t: FeaturesContent }) {
+/**
+ * The 13 features in their four groups, each with a screenshot and a demo
+ * link. Each group opens with the buyer's question it answers, then the demo,
+ * the guide and the first plan that includes it.
+ */
+export default function FeatureGroups({ t, locale }: { t: FeaturesContent; locale: Locale }) {
   return GROUPS.map((group) => {
     const copy = t.groups[group.tool];
     const last = group.features.length - 1;
+    const ask = ASK[group.tool];
+    const demo = group.features.find((f) => f.id === ask.demo)?.demo;
     return (
       <section key={group.id} className={`sec fgroup t-${group.tool}`} id={group.id} aria-labelledby={`${group.id}-h`}>
         <div className="wrap">
@@ -65,7 +73,30 @@ export default function FeatureGroups({ t }: { t: FeaturesContent }) {
                 {copy.title}
               </h2>
             </div>
-            <p className="lead">{copy.lead}</p>
+            <div>
+              <p className="lead">{copy.lead}</p>
+              <ul className="fgroup-ask" aria-label={t.ask.label}>
+                {demo && (
+                  <li>
+                    <a href={demo} {...ext} data-cta={`features-ask-${group.tool}`}>
+                      {t.ask.demo}
+                      <Icon id="i-ext" className="fblock-arr" />
+                      <span className="vh">{fill(t.block.tryLabel, { name: t.features[ask.demo].name })}</span>
+                    </a>
+                  </li>
+                )}
+                <li>
+                  <Link href={localizePath(ask.guide, locale)}>
+                    {group.tool === "bulk" ? t.ask.page : t.ask.guide}
+                  </Link>
+                </li>
+                <li>
+                  <Link href={localizePath("/pricing", locale)}>
+                    {ask.plan === "Starter" ? t.ask.planFree : fill(t.ask.plan, { plan: ask.plan })}
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </Reveal>
           <div className="fblocks">
             {group.features.map((feature, i) => (

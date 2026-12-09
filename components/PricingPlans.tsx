@@ -3,12 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import AnimateIn from "./AnimateIn";
+import { appStoreUrl } from "@/lib/app-store";
 import type { PricingContent } from "@/i18n/content";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { ANNUAL_SAVE, LIMIT_KEYS, PLAN_SPECS, formatLimit, planCopy } from "@/lib/pricing";
 
-const appLink =
-  "https://apps.shopify.com/multivariants?ref=efolillc&utm_source=multivariants&utm_medium=cta&utm_campaign=getapp";
 
 export default function PricingPlans({
   content,
@@ -18,6 +17,7 @@ export default function PricingPlans({
   dict: Dictionary;
 }) {
   const [annual, setAnnual] = useState(false);
+  const comingSoon = PLAN_SPECS.flatMap((spec) => planCopy(content, spec.id).comingSoon);
 
   return (
     <div className="relative z-10 mx-auto max-w-7xl">
@@ -144,12 +144,18 @@ export default function PricingPlans({
                     </p>
                   )}
 
-                  <p className="relative z-10 mt-3 text-sm leading-relaxed text-white/60 sm:text-[15px] xl:text-sm">
+                  <p className="relative z-10 mt-4 text-sm leading-snug text-white sm:text-[15px] xl:text-sm">
+                    <span className="mr-1.5 text-xs font-semibold uppercase tracking-wide text-accent">
+                      {content.billing.bestFor}:
+                    </span>
+                    {plan.bestFor}
+                  </p>
+                  <p className="relative z-10 mt-2 text-sm leading-relaxed text-white/60 sm:text-[15px] xl:text-sm">
                     {plan.description}
                   </p>
 
                   <Link
-                    href={appLink}
+                    href={appStoreUrl(`pricing-${spec.id}`, "pricing")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`relative z-10 mt-5 inline-flex w-full items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold transition-all ${
@@ -193,33 +199,44 @@ export default function PricingPlans({
                     </dl>
                   </div>
 
-                  {/* Upcoming features (Max) — styled apart so they never read as shipped */}
-                  {plan.comingSoon.length > 0 && (
-                    <div className="relative z-10 mt-6 border-t border-white/10 pt-5">
-                      <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-white/50">
-                        {content.billing.comingSoon}
-                        <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">
-                          {plan.comingSoon.length}
-                        </span>
-                      </p>
-                      <ul className="mt-3 space-y-2.5">
-                        {plan.comingSoon.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5">
-                            <span className="mt-px text-white/35" aria-hidden="true">
-                              ◷
-                            </span>
-                            <p className="text-sm leading-snug text-white/55">{item}</p>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
                 </article>
               </AnimateIn>
             </li>
           );
         })}
       </ul>
+
+      {/* Upcoming features sit apart from every plan card and from the
+          comparison table, so nothing unreleased reads as available today. */}
+      {comingSoon.length > 0 && (
+        <AnimateIn direction="up">
+          <section
+            aria-labelledby="coming-soon-h"
+            className="mt-8 rounded-[24px] border border-dashed border-white/15 bg-white/[0.02] p-5 sm:p-6"
+          >
+            <h2
+              id="coming-soon-h"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-white/60"
+            >
+              {content.billing.comingSoonTitle}
+              <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">
+                {comingSoon.length}
+              </span>
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-white/50">{content.billing.comingSoonNote}</p>
+            <ul className="mt-4 grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {comingSoon.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span className="mt-px text-white/35" aria-hidden="true">
+                    ◷
+                  </span>
+                  <p className="text-sm leading-snug text-white/55">{item}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </AnimateIn>
+      )}
     </div>
   );
 }

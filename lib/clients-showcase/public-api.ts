@@ -1,4 +1,5 @@
 import localClients from "@/lib/clients-showcase/clients.json";
+import { isoDate, type SitemapEntry } from "@/lib/sitemap-dates";
 
 function normalizeEnvUrl(value: string | undefined) {
   const trimmed = value?.trim();
@@ -469,7 +470,8 @@ export async function getPublicClient(slug: string): Promise<PublicClient | null
   }
 }
 
-export async function getPublicClientSlugs(limit = 100): Promise<string[]> {
+/** Every published client story's slug and dates, for the sitemap. */
+export async function getPublicClientSitemapEntries(limit = 100): Promise<SitemapEntry[]> {
   try {
     const errors: string[] = [];
 
@@ -502,8 +504,12 @@ export async function getPublicClientSlugs(limit = 100): Promise<string[]> {
             (item): item is Record<string, unknown> =>
               typeof item === "object" && item !== null
           )
-          .map((item) => String(item.slug ?? "").trim())
-          .filter(Boolean);
+          .map((item) => ({
+            slug: String(item.slug ?? "").trim(),
+            updatedAt: isoDate(item.updatedAt),
+            publishedAt: isoDate(item.publishedAt),
+          }))
+          .filter((entry) => Boolean(entry.slug));
       } catch (attemptError) {
         errors.push(toErrorMessage(attemptError));
       }
@@ -512,9 +518,10 @@ export async function getPublicClientSlugs(limit = 100): Promise<string[]> {
     throw new Error(errors.join(" | "));
   } catch {
     if (CLIENTS_API_FALLBACK_ENABLED) {
-      return (localClients as LocalClient[]).map(
-        (item) => slugify(item.businessName) || item.id
-      );
+      // The local fallback copy has no trustworthy edit dates, so no lastmod.
+      return (localClients as LocalClient[]).map((item) => ({
+        slug: slugify(item.businessName) || item.id,
+      }));
     }
     return [];
   }

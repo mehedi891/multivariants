@@ -52,6 +52,16 @@ export const getPricingContent = makeLoader<PricingContent>({
   pt: () => import("@/messages/pricing/pt.json"),
 });
 
+// --- bulk order form (/features/bulk-order-form) ----------------------------
+// English only for now: the Portuguese URL serves the English copy and
+// canonicals to the English page (see its generateMetadata).
+import type bulkFormEn from "@/messages/bulk-order-form/en.json";
+export type BulkFormContent = typeof bulkFormEn;
+export const getBulkFormContent = makeLoader<BulkFormContent>({
+  en: () => import("@/messages/bulk-order-form/en.json"),
+  pt: () => import("@/messages/bulk-order-form/en.json"),
+});
+
 // --- features ---------------------------------------------------------------
 import type featuresEn from "@/messages/features/en.json";
 export type FeaturesContent = typeof featuresEn;

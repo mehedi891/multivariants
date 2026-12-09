@@ -12,7 +12,7 @@
     "install": "Install app free",
     "demo": "Book a demo",
     "store": "Or try every feature on our live demo store",
-    "rating": "**5.0** from 377 reviews",
+    "rating": "**5.0** from 379 reviews",
     "bfs": "Built for Shopify",
     "free": "Free plan available"
   },
@@ -23,24 +23,32 @@
   "groups": {
     "rest": {
       "name": "Quantity rules",
-      "title": "Control how much gets ordered.",
-      "lead": "Five ways to shape quantities so every order matches how you sell, pack and ship."
+      "title": "Can buyers order full case packs?",
+      "lead": "Yes. Incremental quantity makes each variant step in packs of 6, 12 or 24, and mix and match lets buyers fill one case from several variants."
     },
     "disc": {
       "name": "Order value and pricing",
-      "title": "Protect margins and grow order value.",
-      "lead": "Set spend limits where they matter, and reward buyers who order more."
+      "title": "Can mixed sizes unlock a discount?",
+      "lead": "Yes. A tier discount based on total quantity counts every variant in the order, so 8 black and 4 navy count as 12 units. Base it on per-variant quantity if each variant should qualify on its own."
     },
     "opt": {
       "name": "Product options",
-      "title": "Personalise every order.",
-      "lead": "Collect choices and files right on the product page, priced and attached to the order."
+      "title": "Can buyers upload one logo?",
+      "lead": "Yes. A file upload option takes the artwork with the order, and paid options like print placement add their price to every item."
     },
     "bulk": {
       "name": "Bulk ordering and B2B",
-      "title": "The order form, and who gets to use it.",
-      "lead": "Every rule, discount and option above works inside one bulk order table, and you decide which buyers get it."
+      "title": "Can buyers order all variants from one page?",
+      "lead": "Yes, on the product page. Every size and color of a product sits in one grid or list, and one click adds them all to the cart. A catalog-wide quick order page isn't available yet."
     }
+  },
+  "ask": {
+    "plan": "Available from the {plan} plan",
+    "planFree": "On every plan, including the free Starter plan",
+    "demo": "Try it on the demo store",
+    "guide": "Read the setup guide",
+    "page": "See the bulk order form",
+    "label": "Where to see it"
   },
   "block": {
     "best": "Best for",
@@ -331,7 +339,7 @@
     ],
     "install": "Install on Shopify",
     "compare": "Compare plans",
-    "trust": "5.0 from 377 reviews · Built for Shopify · {demo}",
+    "trust": "5.0 from 379 reviews · Built for Shopify · {demo}",
     "demo": "Book a demo"
   },
   "agent": {
