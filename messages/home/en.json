@@ -445,8 +445,8 @@
     }
   },
   "why": {
-    "title": "One form for variant ordering, rules, discounts and options.",
-    "lead": "Separate apps mean separate settings that don't know about each other. For ordering on a product page, MultiVariants runs your rules, discounts and options from one setup. A specialist app can still go further in its own lane.",
+    "title": "One order form for variant ordering, limits, discounts and product options.",
+    "lead": "Separate apps mean separate settings that don't know about each other. For bulk ordering on a product page, MultiVariants runs your rules, discounts and product options (add-ons) from one setup. A specialist app can still go further in its own lane.",
     "old": {
       "title": "The usual stack",
       "badge": "4 apps",
