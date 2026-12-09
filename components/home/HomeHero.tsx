@@ -25,7 +25,7 @@ export default function HomeHero({
           <span>{hero.pill}</span>
         </a>
         {/* Leads with the result merchants buy; the "four tools in one app"
-            story sits below the live demo (ToolsSection, WhyOneApp). */}
+            story and its four-apps animation sit below the live demo (WhyOneApp). */}
         <h1 className="h1 h1--result">
           <span>{hero.title}</span> <span className="h1-color">{hero.titleColor}</span>
         </h1>
