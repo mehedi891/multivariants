@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { localeAlternates } from "@/lib/seo";
-import { toLocale, type Locale } from "@/i18n/config";
+import { localeAlternates, ogLocaleFields } from "@/lib/seo";
+import { cmsLocale, defaultLocale, localizePath, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 import Image from "next/image";
 import Link from "next/link";
+import LocaleLink from "@/components/LocaleLink";
 import { notFound } from "next/navigation";
 import { cookies, draftMode, headers } from "next/headers";
 import Navbar from "@/components/Navbar";
@@ -22,10 +23,7 @@ import {
 import CmsHtml from "@/components/CmsHtml";
 import { appStoreUrl } from "@/lib/app-store";
 import { RECIPES_PATH } from "@/lib/recipes/config";
-
-// CMS content is authored in English only, so hreflang advertises just `en`
-// and a localized URL canonicals back to the English page.
-const CMS_LOCALES: readonly Locale[] = ["en"];
+import { publishedLocales } from "@/lib/cms-locales";
 
 type PageProps = {
   params: Promise<{
@@ -222,16 +220,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     authorization: incomingHeaders.get("authorization"),
   };
   const { preview, locale: previewLocale } = await resolvePreviewContext();
-  const post = await getPublicRecipe(slug, requestHeaders, {
-    preview,
-    locale: previewLocale,
-  });
+  const [post, postLocales] = await Promise.all([
+    getPublicRecipe(slug, requestHeaders, {
+      preview,
+      locale: previewLocale ?? cmsLocale(locale),
+    }),
+    publishedLocales((cms) => getPublicRecipe(slug, requestHeaders, { locale: cms })),
+  ]);
 
   if (!post) {
     return {
       title: GENERIC_POST_TITLE,
       description: GENERIC_POST_DESCRIPTION,
-      alternates: localeAlternates(RECIPES_PATH, locale, CMS_LOCALES),
+      alternates: localeAlternates(RECIPES_PATH, locale, [defaultLocale]),
       robots: {
         index: false,
         follow: true,
@@ -240,8 +241,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const { title, description } = resolvePostSeo(post);
-  const canonicalPath = `${RECIPES_PATH}/${post.slug}`;
-  const canonicalUrl = toAbsoluteUrl(canonicalPath);
+  const alternates = localeAlternates(`${RECIPES_PATH}/${post.slug}`, locale, postLocales);
   const imageUrl = post.coverImage ? toAbsoluteUrl(post.coverImage) : undefined;
   const publishedTime = toIsoDate(post.publishedAt);
 
@@ -250,16 +250,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     category: post.category,
     keywords: [post.category, "Shopify", "MultiVariants", "Bulk ordering"],
-    alternates: localeAlternates(canonicalPath, locale, CMS_LOCALES),
+    alternates,
     // Unpublished content must never be indexed, even on the production domain.
     robots: preview
       ? { index: false, follow: false, nocache: true }
       : { index: true, follow: true },
     openGraph: {
       type: "article",
-      // CMS content is English-only and canonicals to the English URL.
-      locale: "en_US",
-      url: canonicalUrl,
+      ...ogLocaleFields(post.isTranslated ? locale : defaultLocale, postLocales),
+      url: alternates.canonical,
       siteName: "MultiVariants",
       title,
       description,
@@ -299,7 +298,7 @@ export default async function SpillTheSauceRecipePage({ params }: PageProps) {
   const { preview, locale: previewLocale } = await resolvePreviewContext();
   const post = await getPublicRecipe(slug, requestHeaders, {
     preview,
-    locale: previewLocale,
+    locale: previewLocale ?? cmsLocale(locale),
   });
 
   if (!post) notFound();
@@ -310,11 +309,15 @@ export default async function SpillTheSauceRecipePage({ params }: PageProps) {
     page: 1,
     limit: 4,
     category: post.categorySlug || post.category,
+    locale: cmsLocale(locale),
     requestHeaders,
   });
   const related = relatedRes.posts.filter((item) => item.slug !== post.slug).slice(0, 3);
   const { contentWithAnchors, tocItems } = buildContentWithToc(post.contentHtml);
-  const postCanonicalUrl = toAbsoluteUrl(`${RECIPES_PATH}/${post.slug}`);
+  // An untranslated recipe canonicals to its English URL, whatever the page locale.
+  const postCanonicalUrl = toAbsoluteUrl(
+    localizePath(`${RECIPES_PATH}/${post.slug}`, post.isTranslated ? locale : defaultLocale)
+  );
   const coverImageUrl = post.coverImage ? toAbsoluteUrl(post.coverImage) : undefined;
   const { title: seoTitle, description: seoDescription } = resolvePostSeo(post);
   const heroExcerpt =
@@ -433,9 +436,9 @@ export default async function SpillTheSauceRecipePage({ params }: PageProps) {
           <div className="relative z-10 mx-auto max-w-5xl">
             <AnimateIn direction="up">
               <div className="flex flex-wrap items-center gap-2 text-xs text-white/[0.55] sm:text-sm">
-                <Link href={RECIPES_PATH} className="hover:text-primary-light transition-colors">
+                <LocaleLink href={RECIPES_PATH} className="hover:text-primary-light transition-colors">
                   Spill The Sauce
-                </Link>
+                </LocaleLink>
                 <span>/</span>
                 <span className="text-white/[0.82]">{post.title}</span>
               </div>
@@ -650,12 +653,12 @@ export default async function SpillTheSauceRecipePage({ params }: PageProps) {
                   <h2 className="text-2xl font-black text-white sm:text-3xl">
                     Related Recipes
                   </h2>
-                  <Link
+                  <LocaleLink
                     href={RECIPES_PATH}
                     className="text-sm font-semibold text-primary-light hover:text-accent"
                   >
                     View all recipes
-                  </Link>
+                  </LocaleLink>
                 </div>
               </AnimateIn>
 
@@ -663,7 +666,7 @@ export default async function SpillTheSauceRecipePage({ params }: PageProps) {
                 {related.map((item, index) => (
                   <AnimateIn key={item.slug} direction="up" delay={index * 70}>
                     <li>
-                      <Link
+                      <LocaleLink
                         href={`${RECIPES_PATH}/${item.slug}`}
                         className="block h-full rounded-2xl border border-white/14 bg-white/[0.04] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/45"
                       >
@@ -684,7 +687,7 @@ export default async function SpillTheSauceRecipePage({ params }: PageProps) {
                             {formatDate(item.publishedAt)}
                           </p>
                         </div>
-                      </Link>
+                      </LocaleLink>
                     </li>
                   </AnimateIn>
                 ))}

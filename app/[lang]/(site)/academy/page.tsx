@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { toLocale } from "@/i18n/config";
+import { cmsLocale, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getAcademyContent } from "@/i18n/content";
 import Navbar from "@/components/Navbar";
@@ -62,7 +62,7 @@ export default async function AcademyPage({ params }: PageProps) {
   const [dict, content, { categories, error }] = await Promise.all([
     getDictionary(locale),
     getAcademyContent(locale),
-    getPublicAcademyCategories(),
+    getPublicAcademyCategories(cmsLocale(locale)),
   ]);
   // CMS FAQs when published (as on the PushBundle help centre); until then the
   // Help Center's own quick answers.

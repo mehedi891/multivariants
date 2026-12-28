@@ -44,11 +44,14 @@ export async function getPublicRecipes({
   page,
   limit,
   category,
+  locale,
   requestHeaders,
 }: {
   page: number;
   limit: number;
   category?: string;
+  /** CMS locale; untranslated recipes still come back, in English. Omit for English. */
+  locale?: string;
   requestHeaders?: BlogRequestHeaders;
 }): Promise<PublicBlogListResult> {
   try {
@@ -57,6 +60,7 @@ export async function getPublicRecipes({
     url.searchParams.set("page", String(page));
     url.searchParams.set("limit", String(limit));
     if (category && category !== "All") url.searchParams.set("category", category);
+    if (locale) url.searchParams.set("locale", locale);
 
     const res = await fetch(url.toString(), buildFetchInit(60, requestHeaders));
     if (!res.ok) throw new Error(`${url}: ${res.status}`);
@@ -131,12 +135,19 @@ export async function getPublicRecipe(
   }
 }
 
-/** Every published recipe's slug and dates (for the sitemap). */
-export async function getPublicRecipeSitemapEntries(limit = 100): Promise<SitemapEntry[]> {
+/**
+ * Every published recipe's slug and dates, for the sitemap. With a CMS `locale`,
+ * `isTranslated` marks the recipes published in that language.
+ */
+export async function getPublicRecipeSitemapEntries(
+  limit = 100,
+  locale?: string
+): Promise<SitemapEntry[]> {
   try {
     const url = LIST_URL();
     url.searchParams.set("site", BLOG_SITE);
     url.searchParams.set("limit", String(Math.min(limit, 100)));
+    if (locale) url.searchParams.set("locale", locale);
     const entries: SitemapEntry[] = [];
     // The CMS caps `limit` at 100, so walk the pages.
     for (let page = 1; page <= 50; page++) {
@@ -150,6 +161,7 @@ export async function getPublicRecipeSitemapEntries(limit = 100): Promise<Sitema
             slug: String(raw.slug ?? ""),
             updatedAt: isoDate(raw.updatedAt),
             publishedAt: isoDate(raw.publishedAt),
+            isTranslated: raw.isTranslated === true || undefined,
           }))
           .filter((entry) => Boolean(entry.slug))
       );

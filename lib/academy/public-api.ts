@@ -184,6 +184,7 @@ function mapApiDocListItem(raw: Record<string, unknown>): AcademyDoc {
     readingMinutes: Number.isFinite(minutes) && minutes > 0 ? Math.round(minutes) : undefined,
     updatedAt:
       typeof updated === "string" && !Number.isNaN(Date.parse(updated)) ? updated : undefined,
+    isTranslated: raw.isTranslated === true || undefined,
     sections: [],
   };
 }
@@ -305,10 +306,17 @@ function mapApiSingleDoc(payload: unknown): PublicAcademyDoc | null {
   };
 }
 
-export async function getPublicAcademyCategories(): Promise<PublicAcademyCategoriesResult> {
+/**
+ * Every topic with its docs. With a CMS `locale`, translated docs come back in
+ * that language and the rest in English; topic names are English either way.
+ */
+export async function getPublicAcademyCategories(
+  locale?: string
+): Promise<PublicAcademyCategoriesResult> {
   try {
     const url = buildListUrl();
     url.searchParams.set("site", DOCS_SITE);
+    if (locale) url.searchParams.set("locale", locale);
 
     const categories = normalizeListPayload(
       await fetchJson(url.toString(), 60, "docs list request")
@@ -324,10 +332,15 @@ export async function getPublicAcademyCategories(): Promise<PublicAcademyCategor
   }
 }
 
-export async function getPublicAcademyDoc(slug: string): Promise<PublicAcademyDoc | null> {
+/** One doc. With a CMS `locale`, an untranslated doc still comes back, in English. */
+export async function getPublicAcademyDoc(
+  slug: string,
+  locale?: string
+): Promise<PublicAcademyDoc | null> {
   try {
     const url = buildSingleDocUrl(slug);
     url.searchParams.set("site", DOCS_SITE);
+    if (locale) url.searchParams.set("locale", locale);
     const parsed = await fetchJson(url.toString(), 60, `docs single request (${slug})`);
     const doc = mapApiSingleDoc(parsed);
     if (doc) return doc;

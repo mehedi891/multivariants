@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { localizePath, toLocale } from "@/i18n/config";
+import { cmsLocale, localizePath, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getAcademyContent } from "@/i18n/content";
 import Navbar from "@/components/Navbar";
@@ -24,7 +24,7 @@ async function load(lang: string, slug: string) {
   const locale = toLocale(lang);
   const [content, { categories }] = await Promise.all([
     getAcademyContent(locale),
-    getPublicAcademyCategories(),
+    getPublicAcademyCategories(cmsLocale(locale)),
   ]);
   const topics = visibleTopics(categories, content.topics.otherTitle);
   const topic = topics.find((t) => t.slug === slug);

@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { localeAlternates } from "@/lib/seo";
-import { localeMeta, toLocale, type Locale } from "@/i18n/config";
+import { localeAlternates, ogImageFor, ogLocaleFields } from "@/lib/seo";
+import {
+  cmsLocale,
+  defaultLocale,
+  localeMeta,
+  localizePath,
+  toLocale,
+  type Locale,
+} from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getAcademyContent } from "@/i18n/content";
 import Navbar from "@/components/Navbar";
@@ -18,10 +25,8 @@ import { getPublicAcademyCategories, getPublicAcademyDoc } from "@/lib/academy/p
 import { enhanceDocBody } from "@/lib/academy/body";
 import { fill, plural } from "@/lib/academy/text";
 import { visibleTopics } from "@/lib/academy/topics";
+import { publishedLocales } from "@/lib/cms-locales";
 
-// CMS content is authored in English only, so hreflang advertises just `en`
-// and a localized URL canonicals back to the English page.
-const CMS_LOCALES: readonly Locale[] = ["en"];
 const SITE_URL = "https://multivariants.com";
 
 type PageProps = {
@@ -42,42 +47,46 @@ function withoutBrand(title: string) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang, slug } = await params;
   const locale = toLocale(lang);
-  const doc = await getPublicAcademyDoc(slug);
+  const [doc, docLocales] = await Promise.all([
+    getPublicAcademyDoc(slug, cmsLocale(locale)),
+    publishedLocales((cms) => getPublicAcademyDoc(slug, cms)),
+  ]);
 
   if (!doc) {
     return {
       title: "Help Center",
       description: "MultiVariants help documentation.",
-      alternates: localeAlternates("/academy", locale, CMS_LOCALES),
+      alternates: localeAlternates("/academy", locale, [defaultLocale]),
       robots: { index: false, follow: true },
     };
   }
 
   const title = withoutBrand(doc.seoTitle ?? doc.title);
   const description = doc.seoDescription ?? doc.excerpt;
-  const url = `${SITE_URL}/academy/${slug}`;
+  const alternates = localeAlternates(`/academy/${slug}`, locale, docLocales);
+  const contentLocale = doc.isTranslated ? locale : defaultLocale;
+  const image = ogImageFor(contentLocale);
 
   return {
     // `absolute` avoids the "| MultiVariants" template ALSO appending, which
     // would produce a double "… | Help Center | MultiVariants" suffix.
     title: { absolute: `${title} | MultiVariants Help Center` },
     description,
-    alternates: localeAlternates(`/academy/${slug}`, locale, CMS_LOCALES),
+    alternates,
     openGraph: {
       type: "article",
-      // CMS content is English-only and canonicals to the English URL.
-      locale: "en_US",
-      url,
+      ...ogLocaleFields(contentLocale, docLocales),
+      url: alternates.canonical,
       siteName: "MultiVariants",
       title,
       description,
-      images: [{ url: "/og-image", width: 1200, height: 630, alt: title }],
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og-image"],
+      images: [image],
       creator: "@multivariants",
     },
   };
@@ -99,8 +108,8 @@ export default async function AcademyDocPage({ params }: PageProps) {
   const [dict, content, { categories }, doc] = await Promise.all([
     getDictionary(locale),
     getAcademyContent(locale),
-    getPublicAcademyCategories(),
-    getPublicAcademyDoc(slug),
+    getPublicAcademyCategories(cmsLocale(locale)),
+    getPublicAcademyDoc(slug, cmsLocale(locale)),
   ]);
 
   if (!doc) notFound();
@@ -130,7 +139,11 @@ export default async function AcademyDocPage({ params }: PageProps) {
     meta.push({ icon: "calendar", text: fill(t.updated, { date: formatDate(updatedAt, locale) }) });
   }
 
-  const docUrl = `${SITE_URL}/academy/${doc.slug}`;
+  // An untranslated doc canonicals to its English URL, whatever the page locale.
+  const docUrl = `${SITE_URL}${localizePath(
+    `/academy/${doc.slug}`,
+    doc.isTranslated ? locale : defaultLocale
+  )}`;
   const crumbs = [
     { "@type": "ListItem", position: 1, name: content.home, item: SITE_URL },
     { "@type": "ListItem", position: 2, name: content.root, item: `${SITE_URL}/academy` },

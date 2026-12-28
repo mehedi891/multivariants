@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { localeAlternates } from "@/lib/seo";
-import { toLocale, type Locale } from "@/i18n/config";
+import { localeAlternates, ogLocaleFields } from "@/lib/seo";
+import { cmsLocale, defaultLocale, localizePath, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 import Image from "next/image";
-import Link from "next/link";
+import LocaleLink from "@/components/LocaleLink";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -12,10 +12,7 @@ import AnimateIn from "@/components/AnimateIn";
 import { getPublicClient, type PublicClient } from "@/lib/clients-showcase/public-api";
 import { buildContentWithToc, stripHtml } from "@/lib/content-html";
 import CmsHtml from "@/components/CmsHtml";
-
-// CMS content is authored in English only, so hreflang advertises just `en`
-// and a localized URL canonicals back to the English page.
-const CMS_LOCALES: readonly Locale[] = ["en"];
+import { publishedLocales } from "@/lib/cms-locales";
 
 type PageProps = {
   params: Promise<{
@@ -82,13 +79,16 @@ function getMetaDescription(client: PublicClient) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang, slug } = await params;
   const locale = toLocale(lang);
-  const client = await getPublicClient(slug);
+  const [client, clientLocales] = await Promise.all([
+    getPublicClient(slug, cmsLocale(locale)),
+    publishedLocales((cms) => getPublicClient(slug, cms)),
+  ]);
 
   if (!client) {
     return {
       title: GENERIC_TITLE,
       description: GENERIC_DESCRIPTION,
-      alternates: localeAlternates("/clients-showcase", locale, CMS_LOCALES),
+      alternates: localeAlternates("/clients-showcase", locale, [defaultLocale]),
       robots: {
         index: false,
         follow: true,
@@ -100,8 +100,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     client.metaTitle?.trim() ||
     `${client.title} | Client Story`;
   const description = getMetaDescription(client);
-  const canonicalPath = `/clients-showcase/${client.slug}`;
-  const canonicalUrl = toAbsoluteUrl(canonicalPath);
+  const alternates = localeAlternates(`/clients-showcase/${client.slug}`, locale, clientLocales);
   const imageUrl = client.ogImage || client.coverImage;
   const publishedTime = toIsoDate(client.publishedAt);
   const updatedTime = toIsoDate(client.updatedAt ?? client.publishedAt);
@@ -109,16 +108,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
-    alternates: localeAlternates(canonicalPath, locale, CMS_LOCALES),
+    alternates,
     robots: {
       index: true,
       follow: true,
     },
     openGraph: {
       type: "article",
-      // CMS content is English-only and canonicals to the English URL.
-      locale: "en_US",
-      url: canonicalUrl,
+      ...ogLocaleFields(client.isTranslated ? locale : defaultLocale, clientLocales),
+      url: alternates.canonical,
       siteName: "MultiVariants",
       title,
       description,
@@ -148,7 +146,7 @@ export default async function ClientDetailsPage({ params }: PageProps) {
   const locale = toLocale(lang);
   const dict = await getDictionary(locale);
   const { slug } = await params;
-  const client = await getPublicClient(slug);
+  const client = await getPublicClient(slug, cmsLocale(locale));
 
   if (!client) notFound();
 
@@ -158,7 +156,10 @@ export default async function ClientDetailsPage({ params }: PageProps) {
   const { contentWithAnchors, tocItems } = buildContentWithToc(
     client.contentHtml ?? "<p>No details available.</p>"
   );
-  const canonicalUrl = toAbsoluteUrl(`/clients-showcase/${client.slug}`);
+  // An untranslated story canonicals to its English URL, whatever the page locale.
+  const canonicalUrl = toAbsoluteUrl(
+    localizePath(`/clients-showcase/${client.slug}`, client.isTranslated ? locale : defaultLocale)
+  );
   const imageUrl = client.ogImage || client.coverImage;
   const clientJsonLd = {
     "@context": "https://schema.org",
@@ -215,12 +216,12 @@ export default async function ClientDetailsPage({ params }: PageProps) {
           <div className="relative z-10 mx-auto max-w-5xl">
             <AnimateIn direction="up">
               <div className="flex flex-wrap items-center gap-2 text-xs text-white/[0.55] sm:text-sm">
-                <Link
+                <LocaleLink
                   href="/clients-showcase"
                   className="transition-colors hover:text-primary-light"
                 >
                   Clients Showcase
-                </Link>
+                </LocaleLink>
                 <span>/</span>
                 <span className="text-white/[0.82]">{client.title}</span>
               </div>

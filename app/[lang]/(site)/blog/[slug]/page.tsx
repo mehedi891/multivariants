@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
 import { localeAlternates, ogLocaleFields } from "@/lib/seo";
-import {
-  cmsLocale,
-  defaultLocale,
-  locales,
-  localizePath,
-  toLocale,
-  type Locale,
-} from "@/i18n/config";
+import { cmsLocale, defaultLocale, localizePath, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 import Image from "next/image";
@@ -23,7 +16,6 @@ import { PREVIEW_LOCALE_COOKIE } from "@/app/api/preview/route";
 import {
   getPublicBlogPost,
   getPublicBlogPosts,
-  type BlogRequestHeaders,
   type PublicBlogPost,
 } from "@/lib/blog/public-api";
 import {
@@ -33,26 +25,7 @@ import {
 } from "@/lib/content-html";
 import CmsHtml from "@/components/CmsHtml";
 import { appStoreUrl } from "@/lib/app-store";
-
-/**
- * The languages this post is published in. Only these are advertised in
- * hreflang; any other localized URL shows the English post and canonicals back
- * to it. Costs no extra request on a localized URL: it is the page's own fetch.
- */
-async function getPostLocales(
-  slug: string,
-  requestHeaders: BlogRequestHeaders
-): Promise<Locale[]> {
-  const published = await Promise.all(
-    locales.map(async (locale) => {
-      const requested = cmsLocale(locale);
-      if (!requested) return true;
-      const post = await getPublicBlogPost(slug, requestHeaders, { locale: requested });
-      return post?.isTranslated === true;
-    })
-  );
-  return locales.filter((_, i) => published[i]);
-}
+import { publishedLocales } from "@/lib/cms-locales";
 
 type PageProps = {
   params: Promise<{
@@ -254,7 +227,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       preview,
       locale: previewLocale ?? cmsLocale(locale),
     }),
-    getPostLocales(slug, requestHeaders),
+    publishedLocales((cms) => getPublicBlogPost(slug, requestHeaders, { locale: cms })),
   ]);
 
   if (!post) {

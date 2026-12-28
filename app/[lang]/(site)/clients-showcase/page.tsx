@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { toLocale } from "@/i18n/config";
+import { cmsLocale, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getCommonContent } from "@/i18n/content";
 import { getClientsContent } from "@/i18n/content";
 import Image from "next/image";
-import Link from "next/link";
+import LocaleLink from "@/components/LocaleLink";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AnimateIn from "@/components/AnimateIn";
@@ -87,6 +87,7 @@ export default async function ClientsShowcasePage({
   const { clients: clientItems, totalPages, currentPage, error } = await getPublicClients({
     page: requestedPage,
     limit: PAGE_SIZE,
+    locale: cmsLocale(locale),
   });
 
   return (
@@ -189,14 +190,14 @@ export default async function ClientsShowcasePage({
                             </ul>
                           )}
                           <div className="mt-auto pt-4">
-                            <Link
+                            <LocaleLink
                               href={`/clients-showcase/${client.slug}`}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center justify-center rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/85 transition-all hover:border-primary hover:text-primary-light"
                             >
                               {content.readMore}
-                            </Link>
+                            </LocaleLink>
                           </div>
                         </div>
                       </article>
@@ -209,7 +210,7 @@ export default async function ClientsShowcasePage({
 
             {totalPages > 1 && (
               <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-                <Link
+                <LocaleLink
                   href={toShowcaseHref(Math.max(1, currentPage - 1))}
                   aria-disabled={currentPage === 1}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-all ${
@@ -219,10 +220,10 @@ export default async function ClientsShowcasePage({
                   }`}
                 >
                   {common.pagination.prev}
-                </Link>
+                </LocaleLink>
 
                 {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((p) => (
-                  <Link
+                  <LocaleLink
                     key={p}
                     href={toShowcaseHref(p)}
                     aria-current={p === currentPage ? "page" : undefined}
@@ -233,10 +234,10 @@ export default async function ClientsShowcasePage({
                     }`}
                   >
                     {p}
-                  </Link>
+                  </LocaleLink>
                 ))}
 
-                <Link
+                <LocaleLink
                   href={toShowcaseHref(Math.min(totalPages, currentPage + 1))}
                   aria-disabled={currentPage === totalPages}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-all ${
@@ -246,7 +247,7 @@ export default async function ClientsShowcasePage({
                   }`}
                 >
                   {common.pagination.next}
-                </Link>
+                </LocaleLink>
               </div>
             )}
           </div>

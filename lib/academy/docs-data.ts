@@ -14,6 +14,8 @@ export type AcademyDoc = {
   readingMinutes?: number;
   /** ISO timestamp of the last edit (CMS `updatedAt`), when known. */
   updatedAt?: string;
+  /** True when the CMS returned this doc in the requested locale, not in English. */
+  isTranslated?: boolean;
   sections: AcademySection[];
 };
 

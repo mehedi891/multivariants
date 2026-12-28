@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPublicAcademyCategories } from "@/lib/academy/public-api";
+import { flattenDocs } from "@/lib/academy/topics";
 import { getPublicBlogSitemapEntries } from "@/lib/blog/public-api";
 import { getPublicChangelogs } from "@/lib/changelog/public-api";
 import { getPublicRecipeSitemapEntries } from "@/lib/recipes/public-api";
@@ -46,14 +47,27 @@ const itemDate = (entry: SitemapEntry) => newest([entry.updatedAt]);
 const indexDate = (entries: SitemapEntry[]) =>
   newest(entries.flatMap((e) => [e.updatedAt, e.publishedAt]));
 
-/** Blog posts published in another language, whose localized URL is its own canonical. */
-async function translatedPosts() {
+/**
+ * The CMS items under `basePath` published in another language, whose localized
+ * URL is its own canonical. `fetchEntries` lists them all in one CMS locale.
+ */
+async function translatedItems(
+  basePath: string,
+  fetchEntries: (locale: string) => Promise<SitemapEntry[]>,
+) {
   const perLocale = await Promise.all(
     locales.map(async (locale) => {
       const requested = cmsLocale(locale);
       if (!requested) return [];
-      const posts = await getPublicBlogSitemapEntries(1000, requested);
-      return posts.filter((post) => post.isTranslated).map((post) => ({ ...post, locale }));
+      const entries = await fetchEntries(requested);
+      return entries
+        .filter((entry) => entry.isTranslated)
+        .map((entry) => ({
+          url: absUrl(`${basePath}/${entry.slug}`, locale),
+          ...lastMod(itemDate(entry)),
+          changeFrequency: "monthly" as const,
+          priority: 0.7,
+        }));
     }),
   );
   return perLocale.flat();
@@ -63,19 +77,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [
     { categories: academyTopics },
     posts,
-    localizedPosts,
     recipes,
     clients,
     landingPages,
     { changelogs },
+    ...translated
   ] = await Promise.all([
     getPublicAcademyCategories(),
     getPublicBlogSitemapEntries(1000),
-    translatedPosts(),
     getPublicRecipeSitemapEntries(1000),
     getPublicClientSitemapEntries(1000),
     getPublicLandingPages(),
     getPublicChangelogs({ page: 1, limit: 5 }),
+    translatedItems("/academy", async (locale) =>
+      flattenDocs((await getPublicAcademyCategories(locale)).categories),
+    ),
+    translatedItems("/blog", (locale) => getPublicBlogSitemapEntries(1000, locale)),
+    translatedItems(RECIPES_PATH, (locale) => getPublicRecipeSitemapEntries(1000, locale)),
+    translatedItems("/clients-showcase", (locale) => getPublicClientSitemapEntries(1000, locale)),
   ]);
 
   // Help docs, once each, with their last edit (the docs list does send updatedAt).
@@ -118,10 +137,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       modified: newest(topic.docs.map((doc) => doc.updatedAt)),
     }));
 
-  // CMS content (academy docs, blog posts, client stories) is listed in English
-  // only — its localized URLs canonical back to English, and a sitemap must
-  // never list a non-canonical URL. The exception is a blog post published in
-  // another language, which is listed there too.
+  // CMS items (help docs, blog posts, recipes, client stories) are listed in
+  // English, plus in each other language they are published in. An untranslated
+  // item's localized URL canonicals back to English, and a sitemap must never
+  // list a non-canonical URL.
   return [
     ...staticRoutes.flatMap((r) =>
       locales.map((locale) => ({
@@ -158,13 +177,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...localizedPosts.map((post) => ({
-      url: absUrl(`/blog/${post.slug}`, post.locale),
-      ...lastMod(itemDate(post)),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-    // Recipe Contents (Spill The Sauce) — English-only like blog posts.
+    // Recipe Contents (Spill The Sauce).
     ...recipes.map((recipe) => ({
       url: `${SITE_URL}${RECIPES_PATH}/${recipe.slug}`,
       ...lastMod(itemDate(recipe)),
@@ -177,6 +190,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
+    ...translated.flat(),
     // CMS landing pages at the site root — English only; noIndex pages are left out.
     ...landingPages
       .filter((page) => !page.noIndex)

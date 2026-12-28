@@ -58,6 +58,8 @@ export type PublicClient = {
   metaDescription?: string;
   ogImage?: string;
   tags: ClientTag[];
+  /** True when the CMS returned this story in the requested locale, not in English. */
+  isTranslated?: boolean;
 };
 
 export type PublicClientsResult = {
@@ -229,6 +231,7 @@ function mapApiClient(raw: Record<string, unknown>, fallbackSlug?: string): Publ
     ogImage:
       String(seoObject?.image ?? raw.ogImage ?? raw.og_image ?? "").trim() || undefined,
     tags: mapTags(raw.tags),
+    isTranslated: raw.isTranslated === true || undefined,
   };
 }
 
@@ -312,9 +315,12 @@ function fallbackClients(page: number, limit: number): PublicClientsResult {
 export async function getPublicClients({
   page,
   limit,
+  locale,
 }: {
   page: number;
   limit: number;
+  /** CMS locale; untranslated stories still come back, in English. Omit for English. */
+  locale?: string;
 }): Promise<PublicClientsResult> {
   try {
     const errors: string[] = [];
@@ -325,6 +331,7 @@ export async function getPublicClients({
         url.searchParams.set("site", CLIENTS_SITE);
         url.searchParams.set("page", String(page));
         url.searchParams.set("limit", String(limit));
+        if (locale) url.searchParams.set("locale", locale);
 
         const res = await fetch(url.toString(), {
           next: { revalidate: 60 },
@@ -414,7 +421,11 @@ function fallbackClientBySlug(slug: string): PublicClient | null {
   };
 }
 
-export async function getPublicClient(slug: string): Promise<PublicClient | null> {
+/** One story. With a CMS `locale`, an untranslated story still comes back, in English. */
+export async function getPublicClient(
+  slug: string,
+  locale?: string
+): Promise<PublicClient | null> {
   try {
     const errors: string[] = [];
 
@@ -422,6 +433,7 @@ export async function getPublicClient(slug: string): Promise<PublicClient | null
       try {
         const url = new URL(baseUrl.toString());
         url.searchParams.set("site", CLIENTS_SITE);
+        if (locale) url.searchParams.set("locale", locale);
 
         const res = await fetch(url.toString(), {
           next: { revalidate: 60 },
@@ -470,47 +482,61 @@ export async function getPublicClient(slug: string): Promise<PublicClient | null
   }
 }
 
-/** Every published client story's slug and dates, for the sitemap. */
-export async function getPublicClientSitemapEntries(limit = 100): Promise<SitemapEntry[]> {
+/**
+ * Every published client story's slug and dates, for the sitemap. With a CMS
+ * `locale`, `isTranslated` marks the stories published in that language.
+ */
+export async function getPublicClientSitemapEntries(
+  limit = 100,
+  locale?: string
+): Promise<SitemapEntry[]> {
   try {
     const errors: string[] = [];
 
     for (const baseUrl of buildListUrlCandidates()) {
+      const entries: SitemapEntry[] = [];
       try {
         const url = new URL(baseUrl.toString());
         url.searchParams.set("site", CLIENTS_SITE);
-        url.searchParams.set("limit", String(limit));
-        url.searchParams.set("page", "1");
+        url.searchParams.set("limit", String(Math.min(limit, 100)));
+        if (locale) url.searchParams.set("locale", locale);
 
-        const res = await fetch(url.toString(), {
-          next: { revalidate: 60 },
-          headers: {
-            Accept: "application/json",
-          },
-        });
+        // The CMS caps `limit` at 100, so walk the pages.
+        for (let page = 1; page <= 50; page++) {
+          url.searchParams.set("page", String(page));
+          const res = await fetch(url.toString(), {
+            next: { revalidate: 60 },
+            headers: {
+              Accept: "application/json",
+            },
+          });
+          if (!res.ok) throw new Error(`${url}: ${res.status}`);
 
-        if (!res.ok) {
-          errors.push(`${url}: ${res.status}`);
-          continue;
+          const contentType = res.headers.get("content-type") ?? "";
+          const rawText = await res.text();
+          const payload = parseJsonPayload(rawText, contentType, "client slugs request");
+          const normalized = normalizePayload(payload);
+
+          entries.push(
+            ...normalized.clients
+              .filter(
+                (item): item is Record<string, unknown> =>
+                  typeof item === "object" && item !== null
+              )
+              .map((item) => ({
+                slug: String(item.slug ?? "").trim(),
+                updatedAt: isoDate(item.updatedAt),
+                publishedAt: isoDate(item.publishedAt),
+                isTranslated: item.isTranslated === true || undefined,
+              }))
+              .filter((entry) => Boolean(entry.slug))
+          );
+          if (page >= normalized.totalPages || entries.length >= limit) break;
         }
-
-        const contentType = res.headers.get("content-type") ?? "";
-        const rawText = await res.text();
-        const payload = parseJsonPayload(rawText, contentType, "client slugs request");
-        const normalized = normalizePayload(payload);
-
-        return normalized.clients
-          .filter(
-            (item): item is Record<string, unknown> =>
-              typeof item === "object" && item !== null
-          )
-          .map((item) => ({
-            slug: String(item.slug ?? "").trim(),
-            updatedAt: isoDate(item.updatedAt),
-            publishedAt: isoDate(item.publishedAt),
-          }))
-          .filter((entry) => Boolean(entry.slug));
+        return entries.slice(0, limit);
       } catch (attemptError) {
+        // A later page failed: the stories already read beat the local copy.
+        if (entries.length) return entries;
         errors.push(toErrorMessage(attemptError));
       }
     }

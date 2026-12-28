@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { toLocale } from "@/i18n/config";
+import { cmsLocale, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getAcademyContent } from "@/i18n/content";
 import Navbar from "@/components/Navbar";
@@ -31,7 +31,7 @@ export default async function AcademySearchPage({ params }: PageProps) {
   const [dict, content, { categories }] = await Promise.all([
     getDictionary(locale),
     getAcademyContent(locale),
-    getPublicAcademyCategories(),
+    getPublicAcademyCategories(cmsLocale(locale)),
   ]);
   const index: HelpIndexEntry[] = flattenDocs(
     visibleTopics(categories, content.topics.otherTitle),

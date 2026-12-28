@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import LocaleLink from "@/components/LocaleLink";
 import Image from "next/image";
 import { headers } from "next/headers";
 import Navbar from "@/components/Navbar";
@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import AnimateIn from "@/components/AnimateIn";
 import ApiEmptyState from "@/components/ApiEmptyState";
 import { pageMetadata } from "@/lib/seo";
-import { toLocale } from "@/i18n/config";
+import { cmsLocale, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getCommonContent } from "@/i18n/content";
 import { getRecipeContent } from "@/i18n/content";
@@ -150,6 +150,7 @@ export default async function SpillTheSaucePage({
     page: requestedPage,
     limit: PAGE_SIZE,
     category: selectedCategory.toLowerCase() === "all" ? undefined : selectedCategory,
+    locale: cmsLocale(locale),
     requestHeaders: {
       cookie: incomingHeaders.get("cookie"),
       authorization: incomingHeaders.get("authorization"),
@@ -240,7 +241,7 @@ export default async function SpillTheSaucePage({
                       selectedCategory === categoryValue ||
                       selectedCategory.toLowerCase() === category.name.toLowerCase();
                     return (
-                      <Link
+                      <LocaleLink
                         key={category.slug || category.name}
                         href={toRecipesHref(1, categoryValue)}
                         aria-current={isActive ? "page" : undefined}
@@ -252,7 +253,7 @@ export default async function SpillTheSaucePage({
                       >
                         {category.name}
                         {typeof category.count === "number" ? ` (${category.count})` : ""}
-                      </Link>
+                      </LocaleLink>
                     );
                   })}
                 </div>
@@ -277,7 +278,7 @@ export default async function SpillTheSaucePage({
               <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" role="list">
                 {posts.map((post) => (
                   <li key={post.slug} className="h-full">
-                    <Link
+                    <LocaleLink
                       href={`${RECIPES_PATH}/${post.slug}`}
                       className="group/card block h-full overflow-hidden rounded-[20px] border border-white/[0.11] bg-[#0d1730]/76 transition-all duration-300 hover:-translate-y-1 hover:border-primary/45 hover:shadow-[0_18px_44px_rgba(42,121,212,0.26)]"
                     >
@@ -321,7 +322,7 @@ export default async function SpillTheSaucePage({
                           </span>
                         </div>
                       </article>
-                    </Link>
+                    </LocaleLink>
                   </li>
                 ))}
               </ul>
@@ -329,7 +330,7 @@ export default async function SpillTheSaucePage({
 
             {totalPages > 1 && (
               <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-                <Link
+                <LocaleLink
                   href={toRecipesHref(Math.max(1, currentPage - 1), selectedCategory)}
                   aria-disabled={currentPage === 1}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-all ${
@@ -339,7 +340,7 @@ export default async function SpillTheSaucePage({
                   }`}
                 >
                   {common.pagination.prev}
-                </Link>
+                </LocaleLink>
 
                 {getPageItems(currentPage, totalPages).map((item, idx) =>
                   item === "ellipsis" ? (
@@ -351,7 +352,7 @@ export default async function SpillTheSaucePage({
                       …
                     </span>
                   ) : (
-                    <Link
+                    <LocaleLink
                       key={item}
                       href={toRecipesHref(item, selectedCategory)}
                       aria-current={item === currentPage ? "page" : undefined}
@@ -363,11 +364,11 @@ export default async function SpillTheSaucePage({
                       }`}
                     >
                       {item}
-                    </Link>
+                    </LocaleLink>
                   )
                 )}
 
-                <Link
+                <LocaleLink
                   href={toRecipesHref(Math.min(totalPages, currentPage + 1), selectedCategory)}
                   aria-disabled={currentPage === totalPages}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-all ${
@@ -377,7 +378,7 @@ export default async function SpillTheSaucePage({
                   }`}
                 >
                   {common.pagination.next}
-                </Link>
+                </LocaleLink>
               </div>
             )}
           </div>
