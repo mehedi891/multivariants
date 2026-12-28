@@ -650,33 +650,43 @@ export async function getPublicBlogSitemapEntries(limit = 100): Promise<SitemapE
   try {
     const errors: string[] = [];
     for (const baseUrl of buildListUrlCandidates()) {
+      const entries: SitemapEntry[] = [];
       try {
         const url = new URL(baseUrl.toString());
         url.searchParams.set("site", BLOG_SITE);
-        url.searchParams.set("limit", String(limit));
-        url.searchParams.set("page", "1");
+        url.searchParams.set("limit", String(Math.min(limit, 100)));
 
-        const res = await fetch(url.toString(), { next: { revalidate: 60 } });
-        if (!res.ok) {
-          errors.push(`${url}: ${res.status}`);
-          continue;
+        // The CMS caps `limit` at 100, so walk the pages.
+        for (let page = 1; page <= 50; page++) {
+          url.searchParams.set("page", String(page));
+          const res = await fetch(url.toString(), { next: { revalidate: 60 } });
+          if (!res.ok) throw new Error(`${url}: ${res.status}`);
+
+          const payload = normalizeListPayload(
+            await parseJsonPayload(res, "slug request")
+          );
+          entries.push(
+            ...payload.posts
+              .filter(
+                (raw): raw is Record<string, unknown> =>
+                  typeof raw === "object" && raw !== null
+              )
+              .map((raw) => ({
+                slug: String(raw.slug ?? ""),
+                updatedAt: isoDate(raw.updatedAt),
+                publishedAt: isoDate(raw.publishedAt),
+              }))
+              .filter((entry) => Boolean(entry.slug))
+          );
+          if (page >= payload.totalPages || entries.length >= limit) break;
         }
-
-        const payload = normalizeListPayload(
-          await parseJsonPayload(res, "slug request")
-        );
-        return payload.posts
-          .filter(
-            (raw): raw is Record<string, unknown> =>
-              typeof raw === "object" && raw !== null
-          )
-          .map((raw) => ({
-            slug: String(raw.slug ?? ""),
-            updatedAt: isoDate(raw.updatedAt),
-            publishedAt: isoDate(raw.publishedAt),
-          }))
-          .filter((entry) => Boolean(entry.slug));
+        return entries.slice(0, limit);
       } catch (attemptError) {
+        // A later page failed: the newest posts, already read, beat the local copy.
+        if (entries.length) {
+          logApiError("slug fetch incomplete", attemptError);
+          return entries;
+        }
         errors.push(toErrorMessage(attemptError));
       }
     }

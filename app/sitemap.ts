@@ -9,10 +9,14 @@ import { getPublicLandingPages } from "@/lib/landing-pages/public-api";
 import { newest, type SitemapEntry } from "@/lib/sitemap-dates";
 import { locales, localizePath } from "@/i18n/config";
 
-// Regenerate the sitemap every 15 min so new CMS content (blog posts, academy
-// docs, client showcases) appears quickly, and a one-off failed/empty
-// generation self-heals fast instead of persisting for an hour (C11).
-export const revalidate = 900;
+// Build the sitemap on every request, from fresh CMS data, so a new post is
+// listed as soon as it is published and a one-off failed generation is gone on
+// the next request (C11). It used to be cached with `revalidate = 900`, but on
+// production it stayed frozen at the last deploy. `fetchCache` is needed too:
+// without it the CMS fetchers' own `revalidate` still applies, and an expired
+// entry is served stale once more before it refreshes.
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
 const SITE_URL = "https://multivariants.com";
 

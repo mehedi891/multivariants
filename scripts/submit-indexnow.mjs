@@ -60,21 +60,30 @@ async function getJson(path) {
   }
 }
 
+/** Every item of a paginated CMS list. The CMS caps `limit` at 100, so walk the pages. */
+async function getAllItems(endpoint, key) {
+  const items = [];
+  for (let page = 1; page <= 50; page++) {
+    const data = await getJson(`${endpoint}?site=${CMS_SITE}&page=${page}&limit=100`);
+    items.push(...(data?.[key] ?? []));
+    if (page >= (data?.totalPages ?? 1)) break;
+  }
+  return items;
+}
+
 async function collectPaths() {
   const paths = new Set(staticPaths);
 
-  // Blog posts: { posts: [{ slug }] }
-  const blog = await getJson(`/api/public/posts?site=${CMS_SITE}&page=1&limit=1000`);
-  for (const p of blog?.posts ?? []) if (p?.slug) paths.add(`/blog/${p.slug}`);
+  // Blog posts: { posts: [{ slug }], totalPages }
+  for (const p of await getAllItems("/api/public/posts", "posts")) if (p?.slug) paths.add(`/blog/${p.slug}`);
 
   // Academy docs: { categories: [{ docs: [{ slug }] }], uncategorized: [{ slug }] }
   const docs = await getJson(`/api/public/docs?site=${CMS_SITE}`);
   for (const cat of docs?.categories ?? []) for (const d of cat?.docs ?? []) if (d?.slug) paths.add(`/academy/${d.slug}`);
   for (const d of docs?.uncategorized ?? []) if (d?.slug) paths.add(`/academy/${d.slug}`);
 
-  // Clients: { clients: [{ slug }] }
-  const clients = await getJson(`/api/public/clients?site=${CMS_SITE}&page=1&limit=1000`);
-  for (const c of clients?.clients ?? []) if (c?.slug) paths.add(`/clients-showcase/${c.slug}`);
+  // Clients: { clients: [{ slug }], totalPages }
+  for (const c of await getAllItems("/api/public/clients", "clients")) if (c?.slug) paths.add(`/clients-showcase/${c.slug}`);
 
   return [...paths];
 }
