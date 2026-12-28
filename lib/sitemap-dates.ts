@@ -11,6 +11,8 @@ export type SitemapEntry = {
   /** Last edit. The posts/clients/recipes list endpoints don't send it yet. */
   updatedAt?: string;
   publishedAt?: string;
+  /** Set when the list was requested in a locale this item is published in. */
+  isTranslated?: boolean;
 };
 
 /** The value as an ISO date string, or undefined if it isn't a valid date. */

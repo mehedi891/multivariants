@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
-import { localeAlternates } from "@/lib/seo";
-import { toLocale, type Locale } from "@/i18n/config";
+import { localeAlternates, ogLocaleFields } from "@/lib/seo";
+import {
+  cmsLocale,
+  defaultLocale,
+  locales,
+  localizePath,
+  toLocale,
+  type Locale,
+} from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 import Image from "next/image";
 import Link from "next/link";
+import LocaleLink from "@/components/LocaleLink";
 import { notFound } from "next/navigation";
 import { cookies, draftMode, headers } from "next/headers";
 import Navbar from "@/components/Navbar";
@@ -15,6 +23,7 @@ import { PREVIEW_LOCALE_COOKIE } from "@/app/api/preview/route";
 import {
   getPublicBlogPost,
   getPublicBlogPosts,
+  type BlogRequestHeaders,
   type PublicBlogPost,
 } from "@/lib/blog/public-api";
 import {
@@ -25,9 +34,25 @@ import {
 import CmsHtml from "@/components/CmsHtml";
 import { appStoreUrl } from "@/lib/app-store";
 
-// CMS content is authored in English only, so hreflang advertises just `en`
-// and a localized URL canonicals back to the English page.
-const CMS_LOCALES: readonly Locale[] = ["en"];
+/**
+ * The languages this post is published in. Only these are advertised in
+ * hreflang; any other localized URL shows the English post and canonicals back
+ * to it. Costs no extra request on a localized URL: it is the page's own fetch.
+ */
+async function getPostLocales(
+  slug: string,
+  requestHeaders: BlogRequestHeaders
+): Promise<Locale[]> {
+  const published = await Promise.all(
+    locales.map(async (locale) => {
+      const requested = cmsLocale(locale);
+      if (!requested) return true;
+      const post = await getPublicBlogPost(slug, requestHeaders, { locale: requested });
+      return post?.isTranslated === true;
+    })
+  );
+  return locales.filter((_, i) => published[i]);
+}
 
 type PageProps = {
   params: Promise<{
@@ -224,16 +249,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     authorization: incomingHeaders.get("authorization"),
   };
   const { preview, locale: previewLocale } = await resolvePreviewContext();
-  const post = await getPublicBlogPost(slug, requestHeaders, {
-    preview,
-    locale: previewLocale,
-  });
+  const [post, postLocales] = await Promise.all([
+    getPublicBlogPost(slug, requestHeaders, {
+      preview,
+      locale: previewLocale ?? cmsLocale(locale),
+    }),
+    getPostLocales(slug, requestHeaders),
+  ]);
 
   if (!post) {
     return {
       title: GENERIC_POST_TITLE,
       description: GENERIC_POST_DESCRIPTION,
-      alternates: localeAlternates("/blog", locale, CMS_LOCALES),
+      alternates: localeAlternates("/blog", locale, [defaultLocale]),
       robots: {
         index: false,
         follow: true,
@@ -242,8 +270,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const { title, description } = resolvePostSeo(post);
-  const canonicalPath = `/blog/${post.slug}`;
-  const canonicalUrl = toAbsoluteUrl(canonicalPath);
+  const alternates = localeAlternates(`/blog/${post.slug}`, locale, postLocales);
   const imageUrl = post.coverImage ? toAbsoluteUrl(post.coverImage) : undefined;
   const publishedTime = toIsoDate(post.publishedAt);
 
@@ -252,16 +279,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     category: post.category,
     keywords: [post.category, "Shopify", "MultiVariants", "Bulk ordering"],
-    alternates: localeAlternates(canonicalPath, locale, CMS_LOCALES),
+    alternates,
     // Unpublished content must never be indexed, even on the production domain.
     robots: preview
       ? { index: false, follow: false, nocache: true }
       : { index: true, follow: true },
     openGraph: {
       type: "article",
-      // CMS content is English-only and canonicals to the English URL.
-      locale: "en_US",
-      url: canonicalUrl,
+      ...ogLocaleFields(post.isTranslated ? locale : defaultLocale, postLocales),
+      url: alternates.canonical,
       siteName: "MultiVariants",
       title,
       description,
@@ -300,7 +326,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const { preview, locale: previewLocale } = await resolvePreviewContext();
   const post = await getPublicBlogPost(slug, requestHeaders, {
     preview,
-    locale: previewLocale,
+    locale: previewLocale ?? cmsLocale(locale),
   });
 
   if (!post) notFound();
@@ -311,11 +337,15 @@ export default async function BlogPostPage({ params }: PageProps) {
     page: 1,
     limit: 4,
     category: post.categorySlug || post.category,
+    locale: cmsLocale(locale),
     requestHeaders,
   });
   const related = relatedRes.posts.filter((item) => item.slug !== post.slug).slice(0, 3);
   const { contentWithAnchors, tocItems } = buildContentWithToc(post.contentHtml);
-  const postCanonicalUrl = toAbsoluteUrl(`/blog/${post.slug}`);
+  // An untranslated post canonicals to its English URL, whatever the page locale.
+  const postCanonicalUrl = toAbsoluteUrl(
+    localizePath(`/blog/${post.slug}`, post.isTranslated ? locale : defaultLocale)
+  );
   const coverImageUrl = post.coverImage ? toAbsoluteUrl(post.coverImage) : undefined;
   const { title: seoTitle, description: seoDescription } = resolvePostSeo(post);
   const heroExcerpt =
@@ -434,9 +464,9 @@ export default async function BlogPostPage({ params }: PageProps) {
           <div className="relative z-10 mx-auto max-w-5xl">
             <AnimateIn direction="up">
               <div className="flex flex-wrap items-center gap-2 text-xs text-white/[0.55] sm:text-sm">
-                <Link href="/blog" className="hover:text-primary-light transition-colors">
+                <LocaleLink href="/blog" className="hover:text-primary-light transition-colors">
                   Blog
-                </Link>
+                </LocaleLink>
                 <span>/</span>
                 <span className="text-white/[0.82]">{post.title}</span>
               </div>
@@ -651,12 +681,12 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <h2 className="text-2xl font-black text-white sm:text-3xl">
                     Related Posts
                   </h2>
-                  <Link
+                  <LocaleLink
                     href="/blog"
                     className="text-sm font-semibold text-primary-light hover:text-accent"
                   >
                     View all posts
-                  </Link>
+                  </LocaleLink>
                 </div>
               </AnimateIn>
 
@@ -664,7 +694,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 {related.map((item, index) => (
                   <AnimateIn key={item.slug} direction="up" delay={index * 70}>
                     <li>
-                      <Link
+                      <LocaleLink
                         href={`/blog/${item.slug}`}
                         className="block h-full rounded-2xl border border-white/14 bg-white/[0.04] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/45"
                       >
@@ -685,7 +715,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                             {formatDate(item.publishedAt)}
                           </p>
                         </div>
-                      </Link>
+                      </LocaleLink>
                     </li>
                   </AnimateIn>
                 ))}

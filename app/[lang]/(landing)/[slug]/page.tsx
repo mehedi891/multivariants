@@ -12,7 +12,7 @@ import { ogImageFor } from "@/lib/seo";
 
 /**
  * CMS landing pages at the site root: `/{slug}` (proxy.ts rewrites it to
- * `/en/{slug}`). English only — `/pt/{slug}` renders the same English page and
+ * `/en/{slug}`). English only — `/pt-br/{slug}` renders the same English page and
  * canonicals to `/{slug}`.
  *
  * Static routes (`/pricing`, `/blog`, …) take precedence over this `[slug]`, so

@@ -81,6 +81,8 @@ export type PublicBlogListItem = {
   authorBio?: string;
   category: string;
   categorySlug?: string;
+  /** True when the CMS returned this post in the requested locale, not in English. */
+  isTranslated?: boolean;
 };
 
 export type PublicBlogPost = PublicBlogListItem & {
@@ -329,6 +331,7 @@ export function mapApiPostToListItem(raw: Record<string, unknown>): PublicBlogLi
 
   return {
     slug: String(raw.slug ?? ""),
+    isTranslated: raw.isTranslated === true || undefined,
     title: String(raw.title ?? "Untitled Post"),
     excerpt: String(raw.excerpt ?? raw.summary ?? ""),
     seoTitle:
@@ -468,11 +471,14 @@ export async function getPublicBlogPosts({
   page,
   limit,
   category,
+  locale,
   requestHeaders,
 }: {
   page: number;
   limit: number;
   category?: string;
+  /** CMS locale; untranslated posts still come back, in English. Omit for English. */
+  locale?: string;
   requestHeaders?: BlogRequestHeaders;
 }): Promise<PublicBlogListResult> {
   try {
@@ -487,6 +493,7 @@ export async function getPublicBlogPosts({
         if (category && category !== "All") {
           url.searchParams.set("category", category);
         }
+        if (locale) url.searchParams.set("locale", locale);
 
         const res = await fetch(
           url.toString(),
@@ -567,7 +574,7 @@ function fallbackPost(slug: string): PublicBlogPost | null {
 export type BlogPostFetchOptions = {
   /** Send the shared secret so unpublished drafts are returned. */
   preview?: boolean;
-  /** Optional CMS locale — previews a draft translation. */
+  /** CMS locale; an untranslated post still comes back, in English. Omit for English. */
   locale?: string;
 };
 
@@ -645,8 +652,14 @@ export async function getPublicBlogPost(
   }
 }
 
-/** Every published post's slug and dates, for the sitemap. */
-export async function getPublicBlogSitemapEntries(limit = 100): Promise<SitemapEntry[]> {
+/**
+ * Every published post's slug and dates, for the sitemap. With a CMS `locale`,
+ * `isTranslated` marks the posts published in that language.
+ */
+export async function getPublicBlogSitemapEntries(
+  limit = 100,
+  locale?: string
+): Promise<SitemapEntry[]> {
   try {
     const errors: string[] = [];
     for (const baseUrl of buildListUrlCandidates()) {
@@ -655,6 +668,7 @@ export async function getPublicBlogSitemapEntries(limit = 100): Promise<SitemapE
         const url = new URL(baseUrl.toString());
         url.searchParams.set("site", BLOG_SITE);
         url.searchParams.set("limit", String(Math.min(limit, 100)));
+        if (locale) url.searchParams.set("locale", locale);
 
         // The CMS caps `limit` at 100, so walk the pages.
         for (let page = 1; page <= 50; page++) {
@@ -675,6 +689,7 @@ export async function getPublicBlogSitemapEntries(limit = 100): Promise<SitemapE
                 slug: String(raw.slug ?? ""),
                 updatedAt: isoDate(raw.updatedAt),
                 publishedAt: isoDate(raw.publishedAt),
+                isTranslated: raw.isTranslated === true || undefined,
               }))
               .filter((entry) => Boolean(entry.slug))
           );

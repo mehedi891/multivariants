@@ -17,6 +17,10 @@ const envUploadPatterns = [
 ].filter((value): value is URL => Boolean(value));
 
 const nextConfig: NextConfig = {
+  // Never stream metadata. When generateMetadata finishes after the page, Next
+  // sends the canonical and hreflang tags after </head>, where they don't count
+  // in the raw HTML. Every page waits for the same CMS data anyway.
+  htmlLimitedBots: /.*/,
   images: {
     remotePatterns: [
       new URL("http://localhost:3000/uploads/**"),
@@ -51,6 +55,10 @@ const nextConfig: NextConfig = {
 
       // --- Batch 5: legacy /docs -> academy ----------------------------
       { source: "/docs", destination: "/academy", permanent: true },
+
+      // --- Portuguese moved from /pt to /pt-br ---------------------------
+      // /pt was live and indexed; /pt-br matches the CMS's locale code.
+      { source: "/pt/:path*", destination: "/pt-br/:path*", permanent: true },
 
       // --- CMS landing pages -------------------------------------------
       // CMS landing pages only live at the root (/{slug}), so the BFCM offer

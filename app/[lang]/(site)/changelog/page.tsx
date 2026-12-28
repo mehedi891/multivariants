@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { defaultLocale, toLocale } from "@/i18n/config";
+import { cmsLocale, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getCommonContent } from "@/i18n/content";
 import { getChangelogContent } from "@/i18n/content";
 import Image from "next/image";
-import Link from "next/link";
+import LocaleLink from "@/components/LocaleLink";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AnimateIn from "@/components/AnimateIn";
@@ -91,7 +91,7 @@ export default async function ChangelogPage({
   const { changelogs, totalPages, currentPage, error } = await getPublicChangelogs({
     page: requestedPage,
     limit: PAGE_SIZE,
-    locale: locale === defaultLocale ? undefined : locale,
+    locale: cmsLocale(locale),
   });
 
   return (
@@ -232,7 +232,7 @@ export default async function ChangelogPage({
 
               {totalPages > 1 && (
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-                  <Link
+                  <LocaleLink
                     href={toChangelogHref(Math.max(1, currentPage - 1))}
                     aria-disabled={currentPage === 1}
                     className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-all ${
@@ -242,10 +242,10 @@ export default async function ChangelogPage({
                     }`}
                   >
                     {common.pagination.prev}
-                  </Link>
+                  </LocaleLink>
 
                   {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((p) => (
-                    <Link
+                    <LocaleLink
                       key={p}
                       href={toChangelogHref(p)}
                       aria-current={p === currentPage ? "page" : undefined}
@@ -256,10 +256,10 @@ export default async function ChangelogPage({
                       }`}
                     >
                       {p}
-                    </Link>
+                    </LocaleLink>
                   ))}
 
-                  <Link
+                  <LocaleLink
                     href={toChangelogHref(Math.min(totalPages, currentPage + 1))}
                     aria-disabled={currentPage === totalPages}
                     className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-all ${
@@ -269,7 +269,7 @@ export default async function ChangelogPage({
                     }`}
                   >
                     {common.pagination.next}
-                  </Link>
+                  </LocaleLink>
                 </div>
               )}
             </div>

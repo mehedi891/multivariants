@@ -458,7 +458,7 @@ export default function BulkFormPage({ locale, dict, t, shared }: Props) {
         path={BULK_FORM_PATH}
         medium="bulk-order-form"
       />
-      {/* The copy is English only for now, also under /pt. */}
+      {/* The copy is English only for now, also under /pt-br. */}
       <main id="main-content" lang="en">
         <Hero locale={locale} dict={dict} t={t} a11y={a11y} />
         <Demo t={t.demo} a11y={a11y} />

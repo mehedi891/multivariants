@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ lang: string }> };
 
-/** Written in English only so far: /pt serves the English copy and canonicals here. */
+/** Written in English only so far: /pt-br serves the English copy and canonicals here. */
 const AVAILABLE = ["en"] as const;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

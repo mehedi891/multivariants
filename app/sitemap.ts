@@ -7,7 +7,7 @@ import { RECIPES_PATH } from "@/lib/recipes/config";
 import { getPublicClientSitemapEntries } from "@/lib/clients-showcase/public-api";
 import { getPublicLandingPages } from "@/lib/landing-pages/public-api";
 import { newest, type SitemapEntry } from "@/lib/sitemap-dates";
-import { locales, localizePath } from "@/i18n/config";
+import { cmsLocale, locales, localizePath } from "@/i18n/config";
 
 // Build the sitemap on every request, from fresh CMS data, so a new post is
 // listed as soon as it is published and a one-off failed generation is gone on
@@ -46,16 +46,37 @@ const itemDate = (entry: SitemapEntry) => newest([entry.updatedAt]);
 const indexDate = (entries: SitemapEntry[]) =>
   newest(entries.flatMap((e) => [e.updatedAt, e.publishedAt]));
 
+/** Blog posts published in another language, whose localized URL is its own canonical. */
+async function translatedPosts() {
+  const perLocale = await Promise.all(
+    locales.map(async (locale) => {
+      const requested = cmsLocale(locale);
+      if (!requested) return [];
+      const posts = await getPublicBlogSitemapEntries(1000, requested);
+      return posts.filter((post) => post.isTranslated).map((post) => ({ ...post, locale }));
+    }),
+  );
+  return perLocale.flat();
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [{ categories: academyTopics }, posts, recipes, clients, landingPages, { changelogs }] =
-    await Promise.all([
-      getPublicAcademyCategories(),
-      getPublicBlogSitemapEntries(1000),
-      getPublicRecipeSitemapEntries(1000),
-      getPublicClientSitemapEntries(1000),
-      getPublicLandingPages(),
-      getPublicChangelogs({ page: 1, limit: 5 }),
-    ]);
+  const [
+    { categories: academyTopics },
+    posts,
+    localizedPosts,
+    recipes,
+    clients,
+    landingPages,
+    { changelogs },
+  ] = await Promise.all([
+    getPublicAcademyCategories(),
+    getPublicBlogSitemapEntries(1000),
+    translatedPosts(),
+    getPublicRecipeSitemapEntries(1000),
+    getPublicClientSitemapEntries(1000),
+    getPublicLandingPages(),
+    getPublicChangelogs({ page: 1, limit: 5 }),
+  ]);
 
   // Help docs, once each, with their last edit (the docs list does send updatedAt).
   const docDates = new Map<string, Date | undefined>();
@@ -97,9 +118,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       modified: newest(topic.docs.map((doc) => doc.updatedAt)),
     }));
 
-  // CMS content (academy docs, blog posts, client stories) is authored in
-  // English only — its localized URLs canonical back to English, and a sitemap
-  // must never list a non-canonical URL, so those stay English-only.
+  // CMS content (academy docs, blog posts, client stories) is listed in English
+  // only — its localized URLs canonical back to English, and a sitemap must
+  // never list a non-canonical URL. The exception is a blog post published in
+  // another language, which is listed there too.
   return [
     ...staticRoutes.flatMap((r) =>
       locales.map((locale) => ({
@@ -110,7 +132,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     ),
     // The bulk order form product page is written in English only for now;
-    // its /pt URL canonicals to this one.
+    // its /pt-br URL canonicals to this one.
     {
       url: `${SITE_URL}/features/bulk-order-form`,
       changeFrequency: "monthly" as const,
@@ -132,6 +154,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...posts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
+      ...lastMod(itemDate(post)),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...localizedPosts.map((post) => ({
+      url: absUrl(`/blog/${post.slug}`, post.locale),
       ...lastMod(itemDate(post)),
       changeFrequency: "monthly" as const,
       priority: 0.7,

@@ -245,7 +245,7 @@ export default function LiveDemo({ locale, demo }: { locale: Locale; demo: HomeC
     track("demo_started", { page: currentPage(), placement: "live-demo", demo: s.tab }, { pixel: false });
   };
 
-  const numberLocale = locale === "pt" ? "pt-BR" : "en-IE";
+  const numberLocale = locale === "pt-br" ? "pt-BR" : "en-IE";
   const eur = (n: number) =>
     "€" + n.toLocaleString(numberLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
