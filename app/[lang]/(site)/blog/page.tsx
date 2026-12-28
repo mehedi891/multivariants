@@ -364,8 +364,17 @@ export default async function BlogPage({
                           sizes="(min-width: 1024px) 31vw, (min-width: 768px) 46vw, 92vw"
                         />
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                        <span className="absolute left-3 top-3 rounded-full border border-accent/45 bg-accent/18 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-accent">
-                          {post.category}
+                        <span className="absolute left-3 top-3 flex max-w-[calc(100%-1.5rem)] flex-col items-start gap-1.5">
+                          {[post.category, post.industry, post.topic]
+                            .filter(Boolean)
+                            .map((name, i) => (
+                              <span
+                                key={i}
+                                className="max-w-full truncate rounded-full border border-accent/45 bg-[#0d1730]/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-accent"
+                              >
+                                {name}
+                              </span>
+                            ))}
                         </span>
                         <span className="absolute right-3 top-3 rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white/[0.85]">
                           {post.readingTimeMinutes} min read

@@ -672,7 +672,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                         className="block h-full rounded-2xl border border-white/14 bg-white/[0.04] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/45"
                       >
                         <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">
-                          {item.category}
+                          {[item.category, item.industry, item.topic].filter(Boolean).join(" · ")}
                         </p>
                         <p className="mt-2 text-base font-bold leading-snug text-white">
                           {item.title}

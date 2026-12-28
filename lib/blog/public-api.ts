@@ -87,6 +87,9 @@ export type PublicBlogListItem = {
   authorBio?: string;
   category: string;
   categorySlug?: string;
+  /** The first industry and topic by name, for the card. Blog posts only. */
+  industry?: string;
+  topic?: string;
   /** True when the CMS returned this post in the requested locale, not in English. */
   isTranslated?: boolean;
 };
@@ -321,6 +324,12 @@ function localPostToListItem(post: BlogPost): PublicBlogListItem {
   };
 }
 
+/** Name of the first entry in a `[{ name, slug }]` list from the CMS. */
+function firstTermName(value: unknown) {
+  const first = Array.isArray(value) ? (value[0] as Record<string, unknown> | undefined) : undefined;
+  return String(first?.name ?? "").trim() || undefined;
+}
+
 export function mapApiPostToListItem(raw: Record<string, unknown>): PublicBlogListItem {
   const categoryObject =
     typeof raw.category === "object" && raw.category !== null
@@ -379,6 +388,8 @@ export function mapApiPostToListItem(raw: Record<string, unknown>): PublicBlogLi
     ),
     categorySlug:
       String(categoryObject?.slug ?? raw.categorySlug ?? "").trim() || undefined,
+    industry: firstTermName(raw.industries),
+    topic: firstTermName(raw.topics),
   };
 }
 
