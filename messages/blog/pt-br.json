@@ -14,6 +14,9 @@
   "subtitle": "Guias, casos de uso e novidades do produto sobre pedidos em massa e venda de variantes na Shopify. Filtre por categoria para achar o que precisa.",
   "listing": "Publicações",
   "filterByCategory": "Filtrar por categoria",
+  "filterByIndustry": "Filtrar por setor",
+  "filterByTopic": "Filtrar por tema",
+  "emptyFilters": "Ainda não há artigos com esses filtros.",
   "empty": {
     "title": "Nenhum artigo disponível",
     "descriptionCategory": "Ainda não há artigos publicados nesta categoria.",

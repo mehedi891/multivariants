@@ -14,6 +14,9 @@
   "subtitle": "Guides, use cases, and product updates on Shopify bulk ordering and variant selling. Filter by category to find what you need.",
   "listing": "Listing",
   "filterByCategory": "Filter by Category",
+  "filterByIndustry": "Filter by Industry",
+  "filterByTopic": "Filter by Topic",
+  "emptyFilters": "No articles match these filters yet.",
   "empty": {
     "title": "No blog posts available",
     "descriptionCategory": "No articles are published in this category yet.",

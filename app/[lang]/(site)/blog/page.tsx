@@ -11,7 +11,7 @@ import { cmsLocale, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getCommonContent } from "@/i18n/content";
 import { getBlogContent } from "@/i18n/content";
-import { getPublicBlogPosts } from "@/lib/blog/public-api";
+import { getPublicBlogPosts, getPublicBlogTerms, type BlogTerm } from "@/lib/blog/public-api";
 
 export async function generateMetadata({
   params: routeParams,
@@ -24,14 +24,24 @@ export async function generateMetadata({
   const categoryRaw = pickFirst(params.category);
   const category =
     categoryRaw && categoryRaw.toLowerCase() !== "all" ? categoryRaw : undefined;
+  const industry = pickFirst(params.industry) || undefined;
+  const topic = pickFirst(params.topic) || undefined;
 
-  const { meta } = await getBlogContent(locale);
+  const [{ meta }, industries, topics] = await Promise.all([
+    getBlogContent(locale),
+    industry ? getPublicBlogTerms("industry") : [],
+    topic ? getPublicBlogTerms("topic") : [],
+  ]);
   const baseTitle = meta.title;
   const baseDesc = meta.description;
 
-  const prettyCategory = category
-    ? category.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
-    : undefined;
+  // The active filters by name, e.g. "Use Case" or "Use Case, Fashion".
+  const activeFilters = [
+    category && prettifySlug(category),
+    industry && termName(industries, industry),
+    topic && termName(topics, topic),
+  ].filter(Boolean);
+  const prettyCategory = activeFilters.join(", ") || undefined;
 
   let title = prettyCategory
     ? meta.categoryTitle.replace("{category}", prettyCategory)
@@ -54,13 +64,14 @@ export async function generateMetadata({
 
   // Self-referencing canonical per page/category (Google discourages pointing
   // paginated pages' canonical back at page 1).
-  const query = new URLSearchParams();
-  if (page > 1) query.set("page", String(page));
-  if (category) query.set("category", category);
-  const qs = query.toString();
-  const path = qs ? `/blog?${qs}` : "/blog";
+  const path = toBlogHref(page, { category, industry, topic });
 
-  return pageMetadata({ title, description, path, ogTitle, locale });
+  return {
+    ...pageMetadata({ title, description, path, ogTitle, locale }),
+    // One filter is an archive worth indexing. Combinations are near-endless
+    // subsets of those same archives, so they stay out of the index.
+    ...(activeFilters.length > 1 && { robots: { index: false, follow: true } }),
+  };
 }
 
 type PageProps = {
@@ -68,6 +79,8 @@ type PageProps = {
   searchParams: Promise<{
     page?: string | string[];
     category?: string | string[];
+    industry?: string | string[];
+    topic?: string | string[];
   }>;
 };
 
@@ -103,12 +116,32 @@ function initials(name: string) {
     .join("");
 }
 
-function toBlogHref(page: number, category: string) {
+type BlogFilters = { category?: string; industry?: string; topic?: string };
+
+function toBlogHref(page: number, { category, industry, topic }: BlogFilters) {
   const query = new URLSearchParams();
   if (page > 1) query.set("page", String(page));
   if (category && category.toLowerCase() !== "all") query.set("category", category);
+  if (industry) query.set("industry", industry);
+  if (topic) query.set("topic", topic);
   const qs = query.toString();
   return qs ? `/blog?${qs}` : "/blog";
+}
+
+function prettifySlug(slug: string) {
+  return slug.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function termName(terms: BlogTerm[], slug: string) {
+  return terms.find((term) => term.slug === slug)?.name ?? prettifySlug(slug);
+}
+
+function chipClass(isActive: boolean) {
+  return `rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-all ${
+    isActive
+      ? "border-primary/70 bg-gradient-to-r from-primary/32 to-[#7482e0]/32 text-white shadow-[0_0_0_1px_rgba(92,106,196,0.55),0_0_18px_rgba(92,106,196,0.34)]"
+      : "border-white/18 bg-white/[0.05] text-white/[0.78] hover:border-white/35 hover:text-white"
+  }`;
 }
 
 // Condensed page list: first, last, and a window around the current page,
@@ -143,17 +176,33 @@ export default async function BlogPage({
   const incomingHeaders = await headers();
   const selectedCategory = pickFirst(params.category) ?? "all";
   const requestedPage = safePage(pickFirst(params.page));
+  const industry = pickFirst(params.industry) || undefined;
+  const topic = pickFirst(params.topic) || undefined;
+  const filters: BlogFilters = { category: selectedCategory, industry, topic };
 
-  const { posts, totalPages, currentPage, categories, error } = await getPublicBlogPosts({
-    page: requestedPage,
-    limit: PAGE_SIZE,
-    category: selectedCategory.toLowerCase() === "all" ? undefined : selectedCategory,
-    locale: cmsLocale(locale),
-    requestHeaders: {
-      cookie: incomingHeaders.get("cookie"),
-      authorization: incomingHeaders.get("authorization"),
-    },
-  });
+  const [{ posts, totalPages, currentPage, categories, error }, industries, topics] =
+    await Promise.all([
+      getPublicBlogPosts({
+        page: requestedPage,
+        limit: PAGE_SIZE,
+        category: selectedCategory.toLowerCase() === "all" ? undefined : selectedCategory,
+        industry,
+        topic,
+        locale: cmsLocale(locale),
+        requestHeaders: {
+          cookie: incomingHeaders.get("cookie"),
+          authorization: incomingHeaders.get("authorization"),
+        },
+      }),
+      getPublicBlogTerms("industry"),
+      getPublicBlogTerms("topic"),
+    ]);
+
+  // A row with nothing in it is left out.
+  const termRows = [
+    { param: "industry", label: content.filterByIndustry, terms: industries, active: industry },
+    { param: "topic", label: content.filterByTopic, terms: topics, active: topic },
+  ].filter((row) => row.terms.length > 0);
 
   const categoriesWithAll = [
     { name: "All", slug: "all", count: undefined as number | undefined },
@@ -241,13 +290,9 @@ export default async function BlogPage({
                     return (
                       <LocaleLink
                         key={category.slug || category.name}
-                        href={toBlogHref(1, categoryValue)}
+                        href={toBlogHref(1, { ...filters, category: categoryValue })}
                         aria-current={isActive ? "page" : undefined}
-                        className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-all ${
-                          isActive
-                            ? "border-primary/70 bg-gradient-to-r from-primary/32 to-[#7482e0]/32 text-white shadow-[0_0_0_1px_rgba(92,106,196,0.55),0_0_18px_rgba(92,106,196,0.34)]"
-                            : "border-white/18 bg-white/[0.05] text-white/[0.78] hover:border-white/35 hover:text-white"
-                        }`}
+                        className={chipClass(isActive)}
                       >
                         {category.name}
                         {typeof category.count === "number" ? ` (${category.count})` : ""}
@@ -255,6 +300,33 @@ export default async function BlogPage({
                     );
                   })}
                 </div>
+
+                {termRows.map(({ param, label, terms, active }) => (
+                  <div key={param} className="mt-5 border-t border-white/[0.08] pt-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary-light">
+                      {label}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2.5">
+                      <LocaleLink
+                        href={toBlogHref(1, { ...filters, [param]: undefined })}
+                        aria-current={active ? undefined : "page"}
+                        className={chipClass(!active)}
+                      >
+                        All
+                      </LocaleLink>
+                      {terms.map((term) => (
+                        <LocaleLink
+                          key={term.slug}
+                          href={toBlogHref(1, { ...filters, [param]: term.slug })}
+                          aria-current={term.slug === active ? "page" : undefined}
+                          className={chipClass(term.slug === active)}
+                        >
+                          {term.name} ({term.count})
+                        </LocaleLink>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             </AnimateIn>
 
@@ -263,9 +335,11 @@ export default async function BlogPage({
                 <ApiEmptyState
                   title={content.empty.title}
                   description={
-                    selectedCategory.toLowerCase() !== "all"
-                      ? content.empty.descriptionCategory
-                      : content.empty.descriptionAll
+                    industry || topic
+                      ? content.emptyFilters
+                      : selectedCategory.toLowerCase() !== "all"
+                        ? content.empty.descriptionCategory
+                        : content.empty.descriptionAll
                   }
                   helpText={content.empty.helpText}
                   error={error}
@@ -329,7 +403,7 @@ export default async function BlogPage({
             {totalPages > 1 && (
               <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
                 <LocaleLink
-                  href={toBlogHref(Math.max(1, currentPage - 1), selectedCategory)}
+                  href={toBlogHref(Math.max(1, currentPage - 1), filters)}
                   aria-disabled={currentPage === 1}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-all ${
                     currentPage === 1
@@ -352,7 +426,7 @@ export default async function BlogPage({
                   ) : (
                     <LocaleLink
                       key={item}
-                      href={toBlogHref(item, selectedCategory)}
+                      href={toBlogHref(item, filters)}
                       aria-current={item === currentPage ? "page" : undefined}
                       aria-label={common.pagination.pageAria.replace("{page}", String(item))}
                       className={`h-9 w-9 rounded-full border text-center text-xs font-semibold leading-9 transition-all ${
@@ -367,7 +441,7 @@ export default async function BlogPage({
                 )}
 
                 <LocaleLink
-                  href={toBlogHref(Math.min(totalPages, currentPage + 1), selectedCategory)}
+                  href={toBlogHref(Math.min(totalPages, currentPage + 1), filters)}
                   aria-disabled={currentPage === totalPages}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition-all ${
                     currentPage === totalPages

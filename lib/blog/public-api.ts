@@ -65,6 +65,12 @@ export type BlogCategoryStat = {
   count?: number;
 };
 
+/** The two extra category-style groups on blog posts, and their API paths. */
+export type BlogTermKind = "industry" | "topic";
+const BLOG_TERM_KEY = { industry: "industries", topic: "topics" } as const;
+
+export type BlogTerm = { name: string; slug: string; count: number };
+
 export type PublicBlogListItem = {
   slug: string;
   title: string;
@@ -471,12 +477,17 @@ export async function getPublicBlogPosts({
   page,
   limit,
   category,
+  industry,
+  topic,
   locale,
   requestHeaders,
 }: {
   page: number;
   limit: number;
   category?: string;
+  /** Industry and topic slugs. They combine with `category` and each other. */
+  industry?: string;
+  topic?: string;
   /** CMS locale; untranslated posts still come back, in English. Omit for English. */
   locale?: string;
   requestHeaders?: BlogRequestHeaders;
@@ -493,6 +504,8 @@ export async function getPublicBlogPosts({
         if (category && category !== "All") {
           url.searchParams.set("category", category);
         }
+        if (industry) url.searchParams.set("industry", industry);
+        if (topic) url.searchParams.set("topic", topic);
         if (locale) url.searchParams.set("locale", locale);
 
         const res = await fetch(
@@ -546,7 +559,9 @@ export async function getPublicBlogPosts({
     logApiError("list fetch failed", error);
     const errorMessage = toErrorMessage(error);
 
-    if (BLOG_API_FALLBACK_ENABLED) {
+    // The local copies have no industry or topic, so a list filtered by one is
+    // empty during an outage rather than padded with posts that don't match.
+    if (BLOG_API_FALLBACK_ENABLED && !industry && !topic) {
       return fallbackList({ page, limit, category });
     }
 
@@ -557,6 +572,33 @@ export async function getPublicBlogPosts({
       categories: [],
       error: errorMessage,
     };
+  }
+}
+
+/**
+ * Industries or topics with at least one published post, in the order arranged
+ * in the CMS. Empty on any error, which hides that filter row.
+ */
+export async function getPublicBlogTerms(kind: BlogTermKind): Promise<BlogTerm[]> {
+  const key = BLOG_TERM_KEY[kind];
+  try {
+    const url = buildApiUrl(`/api/public/${key}`);
+    url.searchParams.set("site", BLOG_SITE);
+    const res = await fetch(url.toString(), buildFetchInit(60));
+    if (!res.ok) throw new Error(`${url}: ${res.status}`);
+
+    const payload = (await parseJsonPayload(res, `${key} request`)) as Record<string, unknown>;
+    const rows = Array.isArray(payload[key]) ? (payload[key] as Record<string, unknown>[]) : [];
+    return rows
+      .map((row) => ({
+        name: String(row.name ?? ""),
+        slug: String(row.slug ?? ""),
+        count: asNumber(row.postCount, 0),
+      }))
+      .filter((term) => term.name && term.slug && term.count > 0);
+  } catch (error) {
+    logApiError(`${key} fetch failed`, error);
+    return [];
   }
 }
 
